@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "target": "CheeseCut4D",
+  "verify_file": "CheeseCut4D/Verify.lean",
+  "source_files": 8,
+  "declarations_verified": 142,
+  "allow_native_decide": false,
+  "axioms_stdout_sha256": "e8fea440875af35445c107473c5ae3633a3bd9a64dc9555dfb625b863cbe20ce"
+}

@@ -1,0 +1,74 @@
+# `CheeseCut4D` — Lean 4 + Mathlib Formalization of the 4D Cheese-Cut Law (Z4 / ZO02)
+
+Formalizes **Top-20 Rank #18 (`Z4-ZO02-4D-CheeseCut`)**: the 4-dimensional hypercube-slicing problem asking for the maximum number $N^4(n)$ of open unit 4-cubes of $[0, n]^4$ intersected by a single real hyperplane $\{x \in \mathbb{R}^4 : v \cdot x = t\}$ ($v \ne 0$).
+
+Every theorem in this library is **100% unconditionally proved over $\mathbb{R}^4$** using only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and zero external computational assumptions.
+
+## Headline Results Proved Unconditionally
+
+1. **Unconditional Lower Bound for All $n \ge 4$ (`lower_bound_F4_all_n`, Lemma A):**
+   $$N^4(n) \ge F_4(n) = \frac{8n^3 + 3n^2 - 26n + 21}{3} \qquad (\forall n \ge 4),$$
+   with exact divisibility $3 \mid (8n^3 + 3n^2 - 26n + 21)$ (`three_dvd_F4_num`), explicit witness normal $v = (n - 1, n - 1, n - 1, n)$ and offset $t = 2n^2 - 3n + \frac{5}{2}$ (`lemmaA_hyperplane_count`), and exact small-value corollaries $F_4(4) = 159$, $F_4(5) = 322$, $F_4(6) = 567$, $F_4(7) = 910$ (`F4_small_values`, `lower_bound_small_4_to_7`).
+2. **Unconditional Exact Small Values ($n = 1, 2, 3$):**
+   $$N^4(1) = 1, \qquad N^4(2) = 15, \qquad N^4(3) = 63$$
+   (`maxCutCount4_1`, `maxCutCount4_2`, `witness_n3_63`, `maxCutCount4_3`).
+3. **Exact 4-Slab Identity (Lemma K) & 4D Diagonal-Line Decomposition:**
+   For every $v > 0$ and generic offset $t$, `cutCount4 n v t` equals the exact sum of four 3D slab counts (`lemmaK_four_slabs`, `lemmaK_tail_form`, `lemmaK_alpha_add_beta`), and the $n^4$ cells partition into $n^4 - (n-1)^4 = 4n^3 - 6n^2 + 4n - 1$ diagonal lines parallel to $(1, 1, 1, 1)$ satisfying `#cut + #A + #A' = n^4 - (n-1)^4` (`diag_line_partition_4`, `diag_line_cut_identity`, `cutCount4_le_diag_lines`).
+4. **Self-Contained 1D Proof of Aliev's Section Bound (Theorem V):**
+   Proved completely from scratch via 1D Lebesgue convolution of symmetric unimodal densities — with **zero** Brunn–Minkowski or Busemann intersection-body input:
+   - Wintner SU closure via layer-cake decomposition (`conv_isSU`, `densityList_isSU`, `densityList_le_zero`);
+   - Exact 2-weight symmetric CDF & Robin Hood monotonicity (`integral_twoWeightDensity`, `twoWeightCdf_antitone`, `transfer_central_le`);
+   - General $d$-dimensional maximum at uniform weights $e / d$ (`densityList_le_uniform`);
+   - Exact constants $V_2 = 2$, $V_3 = \frac{9}{4}$, $V_4 = \frac{8}{3}$ (`theoremV_val_2`, `theoremV_val_3`, `theoremV_val_4`), general bounds (`theoremV_bound_2`, `theoremV_bound_3`, `theoremV_bound_4`), and the far-field 4D bound $W f_v(y) \le \frac{5}{2}$ when $v_0 / W < \frac{1}{10}$ (`theoremV_4D_far_field`).
+5. **Unconditional Explicit 4D Upper Bounds (Theorem D & Theorem E) and Two-Sided Sandwich:**
+   - **Theorem D (`theoremD_4D_upper_bound`, `maxCutCount4_le_theoremD`):** for all $n \ge 1$,
+     $$N^4(n) \le \frac{8}{3} n^3 + 6 n^2 - 8 n + 3.$$
+   - **Theorem E (`theoremE_4D_upper_bound`, `maxCutCount4_le_theoremE`):** for all $n \ge 1$,
+     $$N^4(n) \le \frac{8}{3} n^3 + 2 n^2 + 24 n - 22.$$
+   - **Two-Sided 4D Sandwich (`zo02_4D_sandwich`):** for all $n \ge 4$,
+     $$\frac{8}{3} n^3 + n^2 - \frac{26}{3} n + 7 \le N^4(n) \le \frac{8}{3} n^3 + 2 n^2 + 24 n - 22.$$
+
+## Module Layout
+
+| File | Public Decls | Role |
+|---|---|---|
+| [`Defs.lean`](Defs.lean) | 21 | Faithful $\mathbb{R}^4$ open-unit-cube definitions (`OpenCube4`, `hyperplane4`, `IsNormal4`, `Meets4`, `cutSet4`, `cutCount4`, `maxCutCount4`), open-interval criterion (`meets4_iff_range`, `meets4_iff_nonneg`), symmetry reduction (`wlog_ordered_nonneg_4`), open generic perturbation (`exists_pos_generic_ge`), and `F4` divisibility/values (`three_dvd_F4_num`, `F4_real_eq`, `F4_small_values`). |
+| [`SlabAndDiag.lean`](SlabAndDiag.lean) | 24 | Exact 4-slab identity **Lemma K** (`lemmaK_four_slabs`, `lemmaK_tail_form`, `lemmaK_alpha_add_beta`) and 4D diagonal-line decomposition (`card_lowerBdry`, `card_upperBdry`, `diag_line_partition_4`, `diag_line_cut_identity`, `cutCount4_le_diag_lines`). |
+| [`LowerBound.lean`](LowerBound.lean) | 14 | Simplex/box layer counting, **Lemma A** exact count `F4 n` for all $n \ge 4$ (`lemmaA_hyperplane_count`, `lower_bound_F4_all_n`, `lower_bound_small_4_to_7`), and unconditional exact small values $N^4(1)=1$, $N^4(2)=15$, $N^4(3)=63$ (`maxCutCount4_1`, `maxCutCount4_2`, `witness_n3_63`, `maxCutCount4_3`). |
+| [`LemmaG.lean`](LemmaG.lean) | 30 | Elementary 1D trapezoid calculus (`ramp_trap_bounds`, `lam_trap_bound`, `ar_trap_bound`), 3D box volume (`vol3Box_eq_measure`, `vol3Box_perm`), **Lemma G** (`lemmaG_ordered`), Theorem D counting step (`theoremD_counting_step`), and **Proposition S** (`weighted_facets_le_missed`, `propositionS_4D`). |
+| [`TheoremV1D.lean`](TheoremV1D.lean) | 33 | Self-contained 1D proof of **Theorem V** (`conv_isSU`, `densityList_isSU`, `integral_twoWeightDensity`, `twoWeightCdf_antitone`, `transfer_central_le`, `densityList_le_uniform`, `theoremV_val_2/3/4`, `theoremV_bound_2/3/4`, `theoremV_4D_far_field`). |
+| [`TheoremV.lean`](TheoremV.lean) | 20 | 4D cube-slab density bridge (`volume_unit_cube_slab_le`, `volume_box_slab_le`), 12-sector upper-to-lower boundary volume transfer (`upper_facet_sum_eq`), diagonal shear bound (`vol_Kprime_le_of_density_bound`), unconditional **Theorem D** (`theoremD_4D_upper_bound`, `maxCutCount4_le_theoremD`), unconditional **Theorem E** (`cutCount4_le_two_cube_of_half`, `theoremE_4D_upper_bound`, `maxCutCount4_le_theoremE`), and **`zo02_4D_sandwich`**. |
+| [`Verify.lean`](Verify.lean) | 142/142 | Prints `#print axioms` for every single public `theorem` and `lemma` in `CheeseCut4D`. |
+
+## Theorem Mapping
+
+| English Statement (`phase5/B-4D`, `phase5/B-cheese` §3.7, `phase6/C-4D`) | Lean Declaration | Status |
+|---|---|---|
+| Exact open-cube hyperplane intersection criterion | `CheeseCut4D.meets4_iff_range`, `CheeseCut4D.meets4_iff_nonneg` | Unconditional over $\mathbb{R}^4$ |
+| WLOG $0 \le v_0 \le v_1 \le v_2 \le v_3$, $\sum v_i = 1$ | `CheeseCut4D.wlog_ordered_nonneg_4` | Unconditional over $\mathbb{R}^4$ |
+| Open perturbation to $0 < v_0 \le \dots \le v_3$, generic $t$ | `CheeseCut4D.exists_pos_generic_ge` | Unconditional over $\mathbb{R}^4$ |
+| Exact divisibility $3 \mid (8n^3 + 3n^2 - 26n + 21)$ and small values | `CheeseCut4D.three_dvd_F4_num`, `CheeseCut4D.F4_real_eq`, `CheeseCut4D.F4_small_values` | Unconditional |
+| Lemma K: exact 4-slab identity | `CheeseCut4D.lemmaK_four_slabs`, `CheeseCut4D.lemmaK_tail_form`, `CheeseCut4D.lemmaK_alpha_add_beta` | Unconditional over $\mathbb{R}^4$ |
+| 4D diagonal-line partition & cut identity `#cut + #A + #A' = n^4 - (n-1)^4` | `CheeseCut4D.diag_line_partition_4`, `CheeseCut4D.diag_line_cut_identity`, `CheeseCut4D.cutCount4_le_diag_lines` | Unconditional over $\mathbb{R}^4$ |
+| Lemma A: $N^4(n) \ge F_4(n) = (8n^3 + 3n^2 - 26n + 21)/3$ for all $n \ge 4$ | `CheeseCut4D.lemmaA_hyperplane_count`, `CheeseCut4D.lower_bound_F4_all_n` | Unconditional ($\forall n \ge 4$) |
+| Small-value lower bounds $N^4(4) \ge 159$, $N^4(5) \ge 322$, $N^4(6) \ge 567$, $N^4(7) \ge 910$ | `CheeseCut4D.lower_bound_small_4_to_7` | Unconditional |
+| Exact small values $N^4(1) = 1$, $N^4(2) = 15$, $N^4(3) = 63$ | `CheeseCut4D.maxCutCount4_1`, `CheeseCut4D.maxCutCount4_2`, `CheeseCut4D.witness_n3_63`, `CheeseCut4D.maxCutCount4_3` | Unconditional |
+| Lemma G: 3D weighted lattice-point lower bound with gained coordinate faces | `CheeseCut4D.lemmaG_ordered`, `CheeseCut4D.vol3Box_eq_measure`, `CheeseCut4D.vol3Box_perm` | Unconditional over $\mathbb{R}^3$ |
+| Proposition S: 4D boundary-gain upper bound in terms of `vol(K')` and strip/error terms | `CheeseCut4D.theoremD_counting_step`, `CheeseCut4D.weighted_facets_le_missed`, `CheeseCut4D.propositionS_4D` | Unconditional over $\mathbb{R}^4$ |
+| Theorem V (1D): Wintner SU closure, 2-weight Robin Hood transfer, $V_2 = 2$, $V_3 = 9/4$, $V_4 = 8/3$, far-field $5/2$ | `CheeseCut4D.conv_isSU`, `CheeseCut4D.twoWeightCdf_antitone`, `CheeseCut4D.transfer_central_le`, `CheeseCut4D.densityList_le_uniform`, `CheeseCut4D.theoremV_val_2`, `CheeseCut4D.theoremV_val_3`, `CheeseCut4D.theoremV_val_4`, `CheeseCut4D.theoremV_bound_2`, `CheeseCut4D.theoremV_bound_3`, `CheeseCut4D.theoremV_bound_4`, `CheeseCut4D.theoremV_4D_far_field` | Unconditional over $\mathbb{R}$ |
+| 4D cube-slab density bridge & diagonal shear volume inequality | `CheeseCut4D.volume_unit_cube_slab_le`, `CheeseCut4D.volume_box_slab_le`, `CheeseCut4D.upper_facet_sum_eq`, `CheeseCut4D.vol_Kprime_le_of_density_bound` | Unconditional over $\mathbb{R}^4$ |
+| **Theorem D:** $N^4(n) \le \frac{8}{3} n^3 + 6 n^2 - 8 n + 3$ for all $n \ge 1$ | `CheeseCut4D.theoremD_4D_upper_bound`, `CheeseCut4D.maxCutCount4_le_theoremD` | **100% Unconditional ($\forall n \ge 1$)** |
+| **Theorem E:** $N^4(n) \le \frac{8}{3} n^3 + 2 n^2 + 24 n - 22$ for all $n \ge 1$ | `CheeseCut4D.cutCount4_le_two_cube_of_half`, `CheeseCut4D.theoremE_4D_upper_bound`, `CheeseCut4D.maxCutCount4_le_theoremE` | **100% Unconditional ($\forall n \ge 1$)** |
+| **Two-Sided 4D Sandwich:** $\frac{8}{3}n^3 + n^2 - \frac{26}{3}n + 7 \le N^4(n) \le \frac{8}{3}n^3 + 2n^2 + 24n - 22$ for all $n \ge 4$ | `CheeseCut4D.zo02_4D_sandwich` | **100% Unconditional ($\forall n \ge 4$)** |
+
+## Trust Boundary & Open Scope
+
+- **Zero external axioms / assumptions:** All 142 public theorems and lemmas in `CheeseCut4D` depend exclusively on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), audited in [`Verify.lean`](Verify.lean).
+- **What remains open / external:** Matching upper bounds $N^4(n) \le F_4(n)$ for $n = 4, 5, 6, 7$ (`159, 322, 567, 910`) were established externally by exact C/Python hyperplane enumeration in Phase 5, and exact equality $N^4(n) = F_4(n)$ for $n \ge 8$ remains an open conjecture (the unconditional sandwich `zo02_4D_sandwich` pins down the leading term $\frac{8}{3} n^3$ exactly and narrows the $n^2$-coefficient gap to $[1, 2]$).
+
+## Verification
+
+```bash
+cd lean && lake build CheeseCut4D
+python3 tools/check_lean_top10.py -t CheeseCut4D -o lean/CheeseCut4D/receipt.json
+```
