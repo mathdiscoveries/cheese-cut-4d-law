@@ -24,6 +24,25 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cheese-cut-4d-law."
+  - title: "Cells in the box and a hyperplane"
+    authors:
+      - "Imre Bárány"
+      - "Péter Frankl"
+    id: "https://arxiv.org/abs/2004.12306"
+    type: paper
+    location: "Journal of the European Mathematical Society 25 (2023), 2863–2877"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Recounts the 3D cheese-cut origin and defines N^d(n) and V_d in ; Theorem 1.1 establishes N^d(n) = V_d n^{d-1}(1+o(1)) using lattice-basis well-positioning (Theorem 2.2, after Bárány and Vershik)."
+  - title: "On the volume of hyperplane sections of a d-cube"
+    authors:
+      - "Iskander Aliev"
+    id: "https://arxiv.org/abs/2004.00873"
+    type: paper
+    location: "Acta Mathematica Hungarica 163 (2021), 547–551"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1 confirms Bárány and Frankl's conjecture that the diagonal normal attains V_d, via Busemann's theorem on the intersection body of the cube (Lemma 4) and a planar projection argument."
 
 related_formalizations: []
 
