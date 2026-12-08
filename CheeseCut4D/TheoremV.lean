@@ -20,7 +20,7 @@ import Mathlib.Tactic.SplitIfs
 /-!
 # 4D Slab Volume Bridge, Unconditional Theorem D, Theorem E, and Two-Sided Sandwich
 
-Connects the self-contained 1D proof of Aliev's section bound (`TheoremV1D.lean`) with
+Connects the self-contained 1D convolution-density bounds (`TheoremV1D.lean`) with
 the 4D diagonal-line decomposition (`SlabAndDiag.lean`), Lemma G / Proposition S (`LemmaG.lean`),
 and Lemma A (`LowerBound.lean`) to prove 100% unconditionally over `ℝ⁴`:
 
@@ -31,7 +31,8 @@ and Lemma A (`LowerBound.lean`) to prove 100% unconditionally over `ℝ⁴`:
   Zero-matrix 12-sector fiberwise-translation transfer proving
   `∑ m, vol3Box h (dropCoord m v) (t - W - h v_m) = ∑ l, volume (UpperMissCont h v t l)`.
 * **Diagonal Shear & `ε → 0⁺` Bound (`vol_Kprime_le_of_density_bound`):**
-  Zero-determinant fiberwise-translation shear proving `4 h³ - volUL ≤ C (h + 1)³`
+  Determinant-free proof (using fiberwise translation invariance rather than determinant
+  computations; the invertible shear itself has determinant `1`) proving `4 h³ - volUL ≤ C (h + 1)³`
   whenever `∀ y, densityList [v₀, v₁, v₂, v₃] y ≤ C / W`.
 * **Unconditional Theorem D (`theoremD_4D_upper_bound`, `maxCutCount4_le_theoremD`):**
   For all `n ≥ 1`, `N⁴(n) ≤ (8/3) n³ + 6 n² - 8 n + 3`.

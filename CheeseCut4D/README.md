@@ -14,8 +14,8 @@ Every theorem in this library is **100% unconditionally proved over $\mathbb{R}^
    (`maxCutCount4_1`, `maxCutCount4_2`, `witness_n3_63`, `maxCutCount4_3`).
 3. **Exact 4-Slab Identity (Lemma K) & 4D Diagonal-Line Decomposition:**
    For every $v > 0$ and generic offset $t$, `cutCount4 n v t` equals the exact sum of four 3D slab counts (`lemmaK_four_slabs`, `lemmaK_tail_form`, `lemmaK_alpha_add_beta`), and the $n^4$ cells partition into $n^4 - (n-1)^4 = 4n^3 - 6n^2 + 4n - 1$ diagonal lines parallel to $(1, 1, 1, 1)$ satisfying `#cut + #A + #A' = n^4 - (n-1)^4` (`diag_line_partition_4`, `diag_line_cut_identity`, `cutCount4_le_diag_lines`).
-4. **Self-Contained 1D Proof of Aliev's Section Bound (Theorem V):**
-   Proved completely from scratch via 1D Lebesgue convolution of symmetric unimodal densities — with **zero** Brunn–Minkowski or Busemann intersection-body input:
+4. **Self-Contained 1D Convolution-Density Formulation of Aliev's Constants (Theorem V, 1D):**
+   Proved completely from scratch via 1D Lebesgue convolution of symmetric unimodal densities for strictly positive weights (`∀ i, 0 < v i`) — establishing the exact density constants `V₂ = 2`, `V₃ = 9/4`, `V₄ = 8/3` and far-field bound `5/2` with **zero** Brunn–Minkowski or Busemann intersection-body input (distinct from Aliev's full geometric hyperplane-section theorem, which also identifies the density with normalized hyperplane-section measure and covers normals with zero coordinates):
    - Wintner SU closure via layer-cake decomposition (`conv_isSU`, `densityList_isSU`, `densityList_le_zero`);
    - Exact 2-weight symmetric CDF & Robin Hood monotonicity (`integral_twoWeightDensity`, `twoWeightCdf_antitone`, `transfer_central_le`);
    - General $d$-dimensional maximum at uniform weights $e / d$ (`densityList_le_uniform`);
@@ -41,7 +41,7 @@ Every theorem in this library is **100% unconditionally proved over $\mathbb{R}^
 | [`TheoremV.lean`](TheoremV.lean) | 20 | 4D cube-slab density bridge (`volume_unit_cube_slab_le`, `volume_box_slab_le`), 12-sector upper-to-lower boundary volume transfer (`upper_facet_sum_eq`), diagonal shear bound (`vol_Kprime_le_of_density_bound`), unconditional **Theorem D** (`theoremD_4D_upper_bound`, `maxCutCount4_le_theoremD`), unconditional **Theorem E** (`cutCount4_le_two_cube_of_half`, `theoremE_4D_upper_bound`, `maxCutCount4_le_theoremE`), and **`zo02_4D_sandwich`**. |
 | [`Window.lean`](Window.lean) | 2 | Second-order ratio bounds (`secondOrderRatio_bounds`) and the asymptotic window (`asymptotic_window`). |
 | [`Verify.lean`](Verify.lean) | 144/144 | Prints `#print axioms` for every single public `theorem` and `lemma` in `CheeseCut4D`. |
-| [`Sanity.lean`](Sanity.lean) | 234 (not imported by `CheeseCut4D`) | Kernel sanity file: 134 non-vacuity witnesses for compared theorems with hypotheses, plus a positive and a negative test for each of the 50 compared definitions. |
+| [`Sanity.lean`](Sanity.lean) | 234 (not imported by `CheeseCut4D`) | Kernel sanity file: 134 non-vacuity witnesses for compared theorems with hypotheses, plus a positive and a negative test for each of the 50 specification definitions tracked by the local fidelity/sanity suite (`comparator.json` selects 143 theorems and 0 standalone definitions). |
 
 ## Theorem Mapping
 

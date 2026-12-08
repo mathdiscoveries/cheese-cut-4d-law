@@ -25,9 +25,12 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.SplitIfs
 
 /-!
-# Theorem V (Self-Contained 1D Proof of Aliev's Section Bound `V₂ = 2, V₃ = 9/4, V₄ = 8/3`)
+# Theorem V (1D Convolution-Density Formulation of Aliev's Constants `V₂ = 2, V₃ = 9/4, V₄ = 8/3`)
 
-Formalizes Section 3.1 of `phase6/C-4D/report.md` completely from scratch over `ℝ`, with
+Formalizes the 1D convolution-density maximality bounds for strictly positive weights (`∀ i, 0 < v i`)
+from Section 3.1 of the companion analysis completely from scratch over `ℝ` (distinct from Aliev's
+full geometric hyperplane-section theorem, which also identifies the density with normalized
+hyperplane-section measure and includes normals with zero coordinates), with
 ZERO Brunn–Minkowski or Busemann intersection-body input — only 1D Lebesgue integration
 and convolution of symmetric unimodal densities:
 
