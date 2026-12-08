@@ -10,13 +10,15 @@ public import CheeseCut4D
 /-!
 # Axiom Verification Audit for `CheeseCut4D`
 
-Prints the Lean 4 kernel axioms used by every single public `theorem` and `lemma` in
-`CheeseCut4D` (144/144 = 100% coverage across all 7 modules). A clean audit must show ONLY
+Prints the Lean 4 kernel axioms used by `144` explicitly listed public `theorem` and `lemma`
+declarations across `CheeseCut4D` (covering all `143` compared theorems in `comparator.json`
+plus `F4_small_values`; public definitions/structures are tracked separately in the verification
+receipt). A clean audit must show ONLY
 Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
 `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
 
--- Defs.lean (21 public declarations)
+-- Defs.lean (21 listed theorems/lemmas)
 #print axioms CheeseCut4D.three_dvd_F4_num_int
 #print axioms CheeseCut4D.three_dvd_F4_num
 #print axioms CheeseCut4D.three_mul_F4
@@ -39,7 +41,7 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `
 #print axioms CheeseCut4D.wlog_ordered_nonneg_4
 #print axioms CheeseCut4D.exists_pos_generic_ge
 
--- SlabAndDiag.lean (24 public declarations)
+-- SlabAndDiag.lean (24 listed theorems/lemmas)
 #print axioms CheeseCut4D.prefixSum4_zero
 #print axioms CheeseCut4D.prefixSum4_last
 #print axioms CheeseCut4D.prefixSum4_succ
@@ -65,7 +67,7 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `
 #print axioms CheeseCut4D.diag_line_cut_identity
 #print axioms CheeseCut4D.cutCount4_le_diag_lines
 
--- LowerBound.lean (14 public declarations)
+-- LowerBound.lean (14 listed theorems/lemmas)
 #print axioms CheeseCut4D.mem_simplexSet
 #print axioms CheeseCut4D.card_simplexSet_one
 #print axioms CheeseCut4D.card_simplexSet_two
@@ -81,7 +83,7 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `
 #print axioms CheeseCut4D.witness_n3_63
 #print axioms CheeseCut4D.maxCutCount4_3
 
--- LemmaG.lean (30 public declarations)
+-- LemmaG.lean (30 listed theorems/lemmas)
 #print axioms CheeseCut4D.sum_wHalf_eq_trapSum
 #print axioms CheeseCut4D.hasDerivAt_quadRamp
 #print axioms CheeseCut4D.lam1_eq_diff
@@ -113,7 +115,7 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `
 #print axioms CheeseCut4D.weighted_facets_le_missed
 #print axioms CheeseCut4D.propositionS_4D
 
--- TheoremV1D.lean (33 public declarations)
+-- TheoremV1D.lean (33 listed theorems/lemmas)
 #print axioms CheeseCut4D.isBddCompact_integrable
 #print axioms CheeseCut4D.unifDensity_isSU
 #print axioms CheeseCut4D.unifDensity_isBddCompact
@@ -148,7 +150,7 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `
 #print axioms CheeseCut4D.theoremV_bound_4
 #print axioms CheeseCut4D.theoremV_4D_far_field
 
--- TheoremV.lean (20 public declarations)
+-- TheoremV.lean (20 listed theorems/lemmas)
 #print axioms CheeseCut4D.lintegral_comp_mul_left_pos
 #print axioms CheeseCut4D.lintegral_unif_base
 #print axioms CheeseCut4D.lintegral_unif_conv
@@ -170,6 +172,6 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `
 #print axioms CheeseCut4D.maxCutCount4_le_theoremE
 #print axioms CheeseCut4D.zo02_4D_sandwich
 
--- Window.lean (2 public declarations)
+-- Window.lean (2 listed theorems/lemmas)
 #print axioms CheeseCut4D.secondOrderRatio_bounds
 #print axioms CheeseCut4D.asymptotic_window

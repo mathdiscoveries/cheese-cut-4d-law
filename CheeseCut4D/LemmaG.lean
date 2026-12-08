@@ -1746,7 +1746,9 @@ lemma weighted_facets_le_missed (h : ℕ) {v : Fin 4 → ℝ} (t : ℝ) :
       _ = ((missedUpper (h + 1) v t).card : ℝ) := by simp
 
 /-- **Proposition S (`propositionS_4D`):** For `h ≥ 1`, `0 < v 0 ≤ v 1 ≤ v 2 ≤ v 3`,
-`W = ∑ v`, and generic `t`, writing `volUL = ∑ l, (vol3Box h (dropCoord l v) α_l + vol3Box h (dropCoord l v) β_l)`:
+`W = ∑ v`, and generic `t`, writing
+`volUL = ∑ l, (vol3Box h (dropCoord l v) (h * (W - v l) - t) + vol3Box h (dropCoord l v) (t - W - h * v l))`
+(using the boundary-miss thresholds `h * (W - v l) - t` and `t - W - h * v l`, distinct from Lemma K's prefix-shifted thresholds):
 `cutCount4 (h+1) v t ≤ (4*h^3 - volUL) + 2*h^2 + 4*h + 1 + 2*h*W*(1/v 3 + 1/v 2) + 2*(E_0 + E_1 + E_2 + E_3)`. -/
 theorem propositionS_4D {h : ℕ} (hh : 1 ≤ h) {v : Fin 4 → ℝ} {t : ℝ}
     (hv : ∀ i, 0 < v i) (h01 : v 0 ≤ v 1) (h12 : v 1 ≤ v 2) (h23 : v 2 ≤ v 3)

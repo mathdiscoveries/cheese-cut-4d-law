@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "CheeseCut4D",
   "spec_module": "Challenge",
-  "sources_sha256": "f4fc3526b2f93deb26e5eb09a3b6ffe489ea1540e2a7c7e34b9f336f379ac491",
+  "sources_sha256": "67c0faea2a28e9ab70b04a434cdada9591849b2d430971deabb25420eb58cd46",
   "verdict": "PASS",
   "blocking_reds": 0,
   "claims": [
@@ -1912,5 +1912,6 @@
       "justification": "The subtraction in the signed polynomial bounding the count takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
     }
   ],
-  "external_hypotheses": []
+  "external_hypotheses": [],
+  "shipped_source_files": 11
 }

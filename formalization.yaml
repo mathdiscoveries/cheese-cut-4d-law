@@ -47,7 +47,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "All 11 of 11 proved claims (3 of 3 main theorems, 143 compared Lean 4 declarations across 7 modules; Solution.lean and the audited CheeseCut4D library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the intentional Palomar Comparator sorry placeholders verified after submission); exact formula N^4(n) = F_4(n) for n >= 4 stays open."
+  scope: "All 11 of 11 proved claims (3 of 3 main theorems; comparator.json selects 143 compared theorems and 0 standalone definitions across 7 modules, while Verify.lean queries 144 explicitly listed theorems/lemmas including F4_small_values and the local receipt separately tracks 50 specification definitions; Solution.lean and the audited CheeseCut4D library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 143 intentional Palomar Comparator sorry placeholders checked after submission); exact formula N^4(n) = F_4(n) for n >= 4 stays open."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -176,7 +176,7 @@ alignment:
     - name: "weighted_facets_le_missed"
       informal: "Weighted facet lower bounds for `missedLower` and `missedUpper`."
     - name: "propositionS_4D"
-      informal: "**Proposition S (`propositionS_4D`):** For `h ≥ 1`, `0 < v 0 ≤ v 1 ≤ v 2 ≤ v 3`, `W = ∑ v`, and generic `t`, writing `volUL = ∑ l, (vol3Box h (dropCoord l v) α_l + vol3Box h (dropCoord l v) β_l)`: `cutCount4 (h+1) v t ≤ (4*h^3 - volUL) + 2*h^2 + 4*h + 1 + 2*h*W*(1/v 3 + 1/v 2) + 2*(E_0 + E_1 + E_2 + E_3)`."
+      informal: "**Proposition S (`propositionS_4D`):** For `h ≥ 1`, `0 < v 0 ≤ v 1 ≤ v 2 ≤ v 3`, `W = ∑ v`, and generic `t`, writing `volUL = ∑ l, (vol3Box h (dropCoord l v) (h*(W - v l) - t) + vol3Box h (dropCoord l v) (t - W - h*v l))` (boundary-miss thresholds distinct from Lemma K): `cutCount4 (h+1) v t ≤ (4*h^3 - volUL) + 2*h^2 + 4*h + 1 + 2*h*W*(1/v 3 + 1/v 2) + 2*(E_0 + E_1 + E_2 + E_3)`."
     - name: "mem_simplexSet"
       informal: "Formalized theorem `mem_simplexSet` ({k s : ℕ} {z : Fin k → ℕ} : z ∈ simplexSet k s ↔ ∑ i, z i = s)."
     - name: "card_simplexSet_one"
@@ -262,7 +262,7 @@ alignment:
     - name: "volume_unit_cube_slab_le"
       informal: "**Unit-cube slab volume bound (`volume_unit_cube_slab_le`):** If `v > 0` and `densityList [v 0, v 1, v 2, v 3] y ≤ M` (`M ≥ 0`) for all `y : ℝ`, then `volume {u ∈ [-1/2, 1/2]⁴ | α < v·u < β} ≤ ENNReal.ofReal ((β - α) * M)`."
     - name: "volume_box_slab_le"
-      informal: "**Scaled & centered cube-slab volume bound (`volume_box_slab_le`):** For any center `c : ℝ`, side length `L > 0`, and density bound `M ≥ 0`: `volume {x ∈ [c - L/2, c + L/2]⁴ | α < v·x < β} ≤ ENNReal.ofReal (L³ * (β - α) * M)`."
+      informal: "**Scaled & centered cube-slab volume bound (`volume_box_slab_le`):** For any strictly positive normal `v > 0` (`∀ i, 0 < v i`), center `c : ℝ`, side length `L > 0`, and density bound `M ≥ 0` (`∀ y, densityList [v 0, v 1, v 2, v 3] y ≤ M`): `volume {x ∈ [c - L/2, c + L/2]⁴ | α < v·x < β} ≤ ENNReal.ofReal (L³ * (β - α) * M)`."
     - name: "measure_hyperplane3_eq_zero"
       informal: "Any affine hyperplane `{y : Fin 3 → ℝ | ∑ j, p j * y j = c}` with `p ≠ 0` has 3D volume `0`."
     - name: "measurableSet_lowerMissCont"

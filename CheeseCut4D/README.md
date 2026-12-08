@@ -8,7 +8,7 @@ Every theorem in this library is **100% unconditionally proved over $\mathbb{R}^
 
 1. **Unconditional Lower Bound for All $n \ge 4$ (`lower_bound_F4_all_n`, Lemma A):**
    $$N^4(n) \ge F_4(n) = \frac{8n^3 + 3n^2 - 26n + 21}{3} \qquad (\forall n \ge 4),$$
-   with exact divisibility $3 \mid (8n^3 + 3n^2 - 26n + 21)$ (`three_dvd_F4_num`), explicit witness normal $v = (n - 1, n - 1, n - 1, n)$ and offset $t = 2n^2 - 3n + \frac{5}{2}$ (`lemmaA_hyperplane_count`), and exact small-value corollaries $F_4(4) = 159$, $F_4(5) = 322$, $F_4(6) = 567$, $F_4(7) = 910$ (`F4_small_values`, `lower_bound_small_4_to_7`).
+   with exact divisibility $3 \mid (8n^3 + 3n^2 - 26n + 21)$ (`three_dvd_F4_num`), explicit witness normal $v = (n - 1, n - 1, n - 1, n)$ and offset $t = 2n(n - 1) + \frac{1}{2}$ (`lemmaA_hyperplane_count`), and exact small-value corollaries $F_4(4) = 159$, $F_4(5) = 322$, $F_4(6) = 567$, $F_4(7) = 910$ (`F4_small_values`, `lower_bound_small_4_to_7`).
 2. **Unconditional Exact Small Values ($n = 1, 2, 3$):**
    $$N^4(1) = 1, \qquad N^4(2) = 15, \qquad N^4(3) = 63$$
    (`maxCutCount4_1`, `maxCutCount4_2`, `witness_n3_63`, `maxCutCount4_3`).
@@ -30,7 +30,7 @@ Every theorem in this library is **100% unconditionally proved over $\mathbb{R}^
 
 ## Module Layout
 
-| File | Public Decls | Role |
+| File | Listed Theorems | Role |
 |---|---|---|
 | [`RealDefs.lean`](RealDefs.lean) | 0 theorems (5 defs) | Real-valued definitions shared by Lemma G and Theorem V (1D): `wHalf`, `trapSum`, `quadRamp`, `unifDensity`, `twoWeightCdf`. Kept in one Mathlib-only module so that the auxiliary proof terms Lean abstracts from their numerals have the same owner as in the one-file `Challenge.lean`. |
 | [`Defs.lean`](Defs.lean) | 21 | Faithful $\mathbb{R}^4$ open-unit-cube definitions (`OpenCube4`, `hyperplane4`, `IsNormal4`, `Meets4`, `cutSet4`, `cutCount4`, `maxCutCount4`), open-interval criterion (`meets4_iff_range`, `meets4_iff_nonneg`), symmetry reduction (`wlog_ordered_nonneg_4`), open generic perturbation (`exists_pos_generic_ge`), and `F4` divisibility/values (`three_dvd_F4_num`, `F4_real_eq`, `F4_small_values`). |
@@ -66,8 +66,8 @@ Every theorem in this library is **100% unconditionally proved over $\mathbb{R}^
 
 ## Trust Boundary & Open Scope
 
-- **Zero external axioms / assumptions:** All 144 explicitly listed public theorems and lemmas in `CheeseCut4D` depend exclusively on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), audited in [`Verify.lean`](Verify.lean) (distinct from public definitions and structures).
-- **What remains open / external:** Matching upper bounds $N^4(n) \le F_4(n)$ for $n = 4, 5, 6, 7$ (`159, 322, 567, 910`) were established externally by exact C/Python hyperplane enumeration in Phase 5, and exact equality $N^4(n) = F_4(n)$ for $n \ge 8$ remains an open conjecture (the unconditional sandwich `zo02_4D_sandwich` pins down the leading term $\frac{8}{3} n^3$ exactly and narrows the $n^2$-coefficient gap to $[1, 2]$).
+- **Zero external axioms / assumptions:** All 144 explicitly listed public theorems and lemmas in `CheeseCut4D` (including `F4_small_values` alongside the 143 theorems selected in `comparator.json`, while the local receipt separately tracks 50 specification definitions — `comparator.json` lists 143 compared theorems and 0 standalone definitions) depend exclusively on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), audited in [`Verify.lean`](Verify.lean).
+- **What remains open / external:** Matching upper bounds $N^4(n) \le F_4(n)$ for $n = 4, 5, 6, 7$ (`159, 322, 567, 910`) are reported in the companion preprint/archive as external C/Python hyperplane enumeration results outside this standalone Lean package (not replayed or certified by this repository), and exact equality $N^4(n) = F_4(n)$ for $n \ge 8$ remains an open conjecture (the unconditional Lean sandwich `zo02_4D_sandwich` pins down the leading term $\frac{8}{3} n^3$ exactly and narrows the $n^2$-coefficient gap to $[1, 2]$).
 
 ## Verification
 

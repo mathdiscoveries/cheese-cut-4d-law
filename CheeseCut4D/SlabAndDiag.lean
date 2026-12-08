@@ -26,8 +26,10 @@ Proves unconditionally over `ℝ⁴`:
   `cutCount4 n v t + ∑ k, (tailCount3 n (dropCoord k v) α_k + tailCount3 n (dropCoord k v) β_k) = 4 n³`
   with `α_k + β_k = (n - 1) W - (2n - 1) v_k` independent of `t`.
 * `diag_line_partition_4`: partition of `(Fin 4 → Fin n)` into `n⁴ - (n - 1)⁴` diagonal
-  lines parallel to `(1, 1, 1, 1)`, each cut at most once.
-* `diag_line_cut_identity` (Identity (7.1)):
+  lines parallel to `(1, 1, 1, 1)`; for any coordinatewise nonnegative normal `v ≥ 0` with
+  positive coordinate sum `∑ i, v i > 0`, each diagonal line is cut at most once.
+* `diag_line_cut_identity` (Identity (7.1)): for `v ≥ 0` with `∑ i, v i > 0` and generic
+  offset `t` (`IsGeneric4 n v t`),
   `cutCount4 n v t + (missedLower n v t).card + (missedUpper n v t).card = n⁴ - (n - 1)⁴`.
 * `cutCount4_le_diag_lines`: for every nonzero hyperplane `(v, t)` and `n ≥ 1`,
   `cutCount4 n v t ≤ n⁴ - (n - 1)⁴`.

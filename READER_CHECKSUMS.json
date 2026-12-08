@@ -6,15 +6,15 @@
       "path": "CheeseCut4D/fidelity.json",
       "source_sha256": "72c97d9d526b05a5666018b95be77965c989649473e018b98ca963adbe694555",
       "source_lines": 1962,
-      "reader_sha256": "5ff4dfad88b3733efa9aa24f1b86bc01246b1c4194fa6f046fa0f83463b26e0b",
-      "reader_lines": 1916,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "8587fb8f106d2318a70b52469e088d4d139e3bd58965a57a302eb011e559c44e",
+      "reader_lines": 1917,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CheeseCut4D/receipt.json",
-      "source_sha256": "8d03a8c611410972a4396d2abf55890753a80ea3a48d36c76947bf8473871a30",
-      "source_lines": 9085,
-      "reader_sha256": "f7bba209f33378f40976e937c1bf461ef9954fdbc255a5119b53e60cb1274d24",
+      "source_sha256": "5b5ad1dde471f1aead0d5e163447697d3baa8e7d2418d5adbc337c33f23f9239",
+      "source_lines": 9093,
+      "reader_sha256": "41b61da023bf9d382679099b83aa9d43b37ae909d8c01ff0a7f6a83ba2879742",
       "reader_lines": 8765,
       "summary": "standalone reader metadata export"
     },

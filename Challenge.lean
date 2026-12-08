@@ -567,7 +567,9 @@ theorem weighted_facets_le_missed (h : ℕ) {v : Fin 4 → ℝ} (t : ℝ) :
     (∑ l : Fin 4, weightedCount3 h (dropCoord l v) (t - W - (h : ℝ) * v l) ≤
         ((missedUpper (h + 1) v t).card : ℝ)) := by sorry
 /-- **Proposition S (`propositionS_4D`):** For `h ≥ 1`, `0 < v 0 ≤ v 1 ≤ v 2 ≤ v 3`,
-`W = ∑ v`, and generic `t`, writing `volUL = ∑ l, (vol3Box h (dropCoord l v) α_l + vol3Box h (dropCoord l v) β_l)`:
+`W = ∑ v`, and generic `t`, writing
+`volUL = ∑ l, (vol3Box h (dropCoord l v) (h * (W - v l) - t) + vol3Box h (dropCoord l v) (t - W - h * v l))`
+(using the boundary-miss thresholds `h * (W - v l) - t` and `t - W - h * v l`, distinct from Lemma K's prefix-shifted thresholds):
 `cutCount4 (h+1) v t ≤ (4*h^3 - volUL) + 2*h^2 + 4*h + 1 + 2*h*W*(1/v 3 + 1/v 2) + 2*(E_0 + E_1 + E_2 + E_3)`. -/
 theorem propositionS_4D {h : ℕ} (hh : 1 ≤ h) {v : Fin 4 → ℝ} {t : ℝ}
     (hv : ∀ i, 0 < v i) (h01 : v 0 ≤ v 1) (h12 : v 1 ≤ v 2) (h23 : v 2 ≤ v 3)
@@ -739,7 +741,7 @@ theorem volume_unit_cube_slab_le {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i)
         α < ∑ i : Fin 4, v i * u i ∧ ∑ i : Fin 4, v i * u i < β} ≤
       ENNReal.ofReal ((β - α) * M) := by sorry
 /-- **Scaled & centered cube-slab volume bound (`volume_box_slab_le`):**
-For any center `c : ℝ`, side length `L > 0`, and density bound `M ≥ 0`:
+For any strictly positive normal `v : Fin 4 → ℝ` (`∀ i, 0 < v i`), center `c : ℝ`, side length `L > 0`, and density bound `M ≥ 0` (`∀ y, densityList [v 0, v 1, v 2, v 3] y ≤ M`):
 `volume {x ∈ [c - L/2, c + L/2]⁴ | α < v·x < β} ≤ ENNReal.ofReal (L³ * (β - α) * M)`. -/
 theorem volume_box_slab_le {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i)
     {M : ℝ} (hM : 0 ≤ M) (hbd : ∀ y : ℝ, densityList [v 0, v 1, v 2, v 3] y ≤ M)
