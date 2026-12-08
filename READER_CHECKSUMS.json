@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "CheeseCut4D/fidelity.json",
+      "source_sha256": "72c97d9d526b05a5666018b95be77965c989649473e018b98ca963adbe694555",
+      "source_lines": 1962,
+      "reader_sha256": "5ff4dfad88b3733efa9aa24f1b86bc01246b1c4194fa6f046fa0f83463b26e0b",
+      "reader_lines": 1916,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CheeseCut4D/receipt.json",
+      "source_sha256": "8d03a8c611410972a4396d2abf55890753a80ea3a48d36c76947bf8473871a30",
+      "source_lines": 9085,
+      "reader_sha256": "f7bba209f33378f40976e937c1bf461ef9954fdbc255a5119b53e60cb1274d24",
+      "reader_lines": 8765,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "c8b25d260feb233b9d51204c0808fad83925f333ac8bd258135dcf94814fefa4",
+      "source_lines": 23,
+      "reader_sha256": "40fd39d1c4a27b5c901bee4444a579573c465d2deea6eaefcf5629c88923d12f",
+      "reader_lines": 25,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "32928fb2875b02a47441eea35656ae488b41a2ea02cb573793cc42d35c0b6ae6",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

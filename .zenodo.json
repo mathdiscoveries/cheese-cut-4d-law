@@ -1,0 +1,28 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Explicit Two-Sided Bounds for the 4D Cheese-Cut Count N^4(n)",
+  "description": "Let N^4(n) be the largest number of open unit cells of [0,n]^4 that one hyperplane of R^4 can meet. Building on the leading term (8/3)n^3 of Bárány–Frankl and Aliev, this Lean 4 + Mathlib package formalizes explicit all-n two-sided bounds: (8/3)n^3 + n^2 - (26/3)n + 7 <= N^4(n) <= (8/3)n^3 + 2n^2 + 24n - 22 for every n >= 4 (with the upper bound for all n >= 1), using an explicit witness hyperplane and a four-uniform convolution density bound (8/3)/W. As a corollary, R(n) = (N^4(n) - (8/3)n^3)/n^2 satisfies 1 <= liminf R(n) <= limsup R(n) <= 2, alongside exact values N^4(1) = 1, N^4(2) = 15, and N^4(3) = 63 (exceeding F_4(3) = 62). All 11 of 11 proved claims (143 compared theorems, zero sorry, zero native_decide, standard axioms only) are machine-checked; whether N^4(n) = F_4(n) for n >= 4 stays open. Companion page and verification archive: https://mathdiscoveries.org/results/cheese-cut-4d-law.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/cheese-cut-4d-law",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
+}

@@ -1,0 +1,1916 @@
+{
+  "schema_version": 2,
+  "target": "CheeseCut4D",
+  "spec_module": "Challenge",
+  "sources_sha256": "f4fc3526b2f93deb26e5eb09a3b6ffe489ea1540e2a7c7e34b9f336f379ac491",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "claims": [
+    {
+      "claim_id": "thm_sandwich",
+      "informal_statement": "For every natural number n with 4 <= n, `(8/3)n^3 + n^2 - (26/3)n + 7 <= N^4(n)` and `N^4(n) <= (8/3)n^3 + 2n^2 + 24n - 22`, where N^4(n) is `maxCutCount4 n` cast to ℝ, n is cast to ℝ, and both inequalities are between real numbers.",
+      "lean_theorem": "CheeseCut4D.zo02_4D_sandwich",
+      "fidelity": "exact",
+      "justification": "Both real polynomial bounds constrain the same maximum for every n ≥ 4. The lower correction is n²−26n/3+7.",
+      "nonvacuous_witness": "CheeseCut4D.zo02_4D_sandwich_nonvacuous",
+      "lean_statement_sha256": "1346462ec7cff09c4cd454c618584a083153719517f4a7a459ec5186e65c8b1c"
+    },
+    {
+      "claim_id": "thm_upper",
+      "informal_statement": "For every natural number n with 1 <= n, `N^4(n) <= (8/3)n^3 + 2n^2 + 24n - 22`, where N^4(n) is `maxCutCount4 n` cast to ℝ, n is cast to ℝ, and the inequality is between real numbers.",
+      "lean_theorem": "CheeseCut4D.maxCutCount4_le_theoremE",
+      "fidelity": "exact",
+      "justification": "The maximum satisfies the sharper quadratic correction at every n ≥ 1 with no genericity or ordering premise.",
+      "nonvacuous_witness": "CheeseCut4D.maxCutCount4_le_theoremE_nonvacuous",
+      "lean_statement_sha256": "a2f7cde9c6be862908d0e3393e981ac6f076b535d21f4a8f580e42833d1a7896"
+    },
+    {
+      "claim_id": "thm_n3",
+      "informal_statement": "N^4(3) = 63, that is, `maxCutCount4 3 = 63` in ℕ.",
+      "lean_theorem": "CheeseCut4D.maxCutCount4_3",
+      "fidelity": "exact",
+      "justification": "The closed equality gives the maximum 63 on the 81-cell grid, beyond existence of a slice attaining 63.",
+      "lean_statement_sha256": "648a90a170a92a708cdb5c532dbdf013ec2555e8a86576f3b6b3c83164fe82ca"
+    },
+    {
+      "claim_id": "lem_criterion",
+      "informal_statement": "For every v : Fin 4 → ℝ with `0 <= v i` for every i and positive coordinate sum `W = v 0 + v 1 + v 2 + v 3 > 0`, every real t and every corner z : Fin 4 → ℕ (any vector of four natural numbers), the hyperplane H(v,t) meets the open cell at z (`Meets4 v t z`) if and only if `dot4 v z < t` and `t < dot4 v z + W`.",
+      "lean_theorem": "CheeseCut4D.meets4_iff_nonneg",
+      "fidelity": "exact",
+      "justification": "The open interval is strict at both ends for every natural corner. Individual zeros are allowed since the total is positive.",
+      "nonvacuous_witness": "CheeseCut4D.meets4_iff_nonneg_nonvacuous",
+      "lean_statement_sha256": "6a178f2e3ec29b7b67db90f60ffbafdce1347bd3056c5bf2cbc8acd79ec073ed"
+    },
+    {
+      "claim_id": "prop_diag",
+      "informal_statement": "For every natural number n with 1 <= n, every v : Fin 4 → ℝ with `IsNormal4 v` (v nonzero) and every real t, `cut_n(v,t) = cutCount4 n v t <= n^4 - (n - 1)^4` in ℕ, where both subtractions are truncated ℕ subtractions.",
+      "lean_theorem": "CheeseCut4D.cutCount4_le_diag_lines",
+      "fidelity": "exact",
+      "justification": "The diagonal bound holds for every nonzero normal and offset. Monotonicity of fourth powers guards the outer natural subtraction.",
+      "nonvacuous_witness": "CheeseCut4D.cutCount4_le_diag_lines_nonvacuous",
+      "lean_statement_sha256": "a486d786bcaae3b52ca2576e5a681822e10b9e3b6b910967be95ac37d2392e2d"
+    },
+    {
+      "claim_id": "prop_lower",
+      "informal_statement": "For every natural number n with 4 <= n, `F4 n <= maxCutCount4 n` in ℕ, where `F4 n` is the ℕ floor quotient `(8n^3 + 3n^2 - 26n + 21) / 3` with truncated subtraction (see Notation).",
+      "lean_theorem": "CheeseCut4D.lower_bound_F4_all_n",
+      "fidelity": "exact",
+      "justification": "Attainment gives a lower bound in natural numbers for n ≥ 4. The universal equality conjecture is stronger.",
+      "nonvacuous_witness": "CheeseCut4D.lower_bound_F4_all_n_nonvacuous",
+      "lean_statement_sha256": "88fb3e1dd70f64b936e672e88ef7b423fa45d3f18b8c97995dcfa1a0a3076550"
+    },
+    {
+      "claim_id": "prop_n1",
+      "informal_statement": "N^4(1) = 1, that is, `maxCutCount4 1 = 1` in ℕ.",
+      "lean_theorem": "CheeseCut4D.maxCutCount4_1",
+      "fidelity": "exact",
+      "justification": "The maximum counts the single open cell at size 1. an interior axis slice attains it.",
+      "lean_statement_sha256": "0cd2ec3154642d10852c9617348339adc6acf017f45242ed96c526f6d966fb73"
+    },
+    {
+      "claim_id": "prop_n2",
+      "informal_statement": "N^4(2) = 15, that is, `maxCutCount4 2 = 15` in ℕ.",
+      "lean_theorem": "CheeseCut4D.maxCutCount4_2",
+      "fidelity": "exact",
+      "justification": "The maximum on the sixteen-cell grid is exactly fifteen.",
+      "lean_statement_sha256": "7bfbbbfe7bed51a55a35a950d0fe6cf52ddc086d4b69dfb37467a4692dbe1997"
+    },
+    {
+      "claim_id": "prop_V4",
+      "informal_statement": "For every v : Fin 4 → ℝ with `0 < v i` for every i and every real y, `f_v(y) <= (8/3) / (v 0 + v 1 + v 2 + v 3)`, where f_v = `densityList [v 0, v 1, v 2, v 3]` (the paper's weights v_1, ..., v_4 are the Lean v 0, ..., v 3) and both divisions are real divisions.",
+      "lean_theorem": "CheeseCut4D.theoremV_bound_4",
+      "fidelity": "exact",
+      "justification": "The constant 8/3 divides by the sum of all four positive widths. the list uses indices 0 through 3.",
+      "nonvacuous_witness": "CheeseCut4D.theoremV_bound_4_nonvacuous",
+      "lean_statement_sha256": "49ed8b17459527ef178f97a9ebd38ddd3fe640e57b66f46c1e9b71cdc0e547a2"
+    },
+    {
+      "claim_id": "prop_D",
+      "informal_statement": "For every natural number n with 1 <= n, `N^4(n) <= (8/3)n^3 + 6n^2 - 8n + 3`, where N^4(n) is `maxCutCount4 n` cast to ℝ, n is cast to ℝ, and the inequality is between real numbers.",
+      "lean_theorem": "CheeseCut4D.maxCutCount4_le_theoremD",
+      "fidelity": "exact",
+      "justification": "The same real bound holds for the maximum over all eligible hyperplanes at each n ≥ 1.",
+      "nonvacuous_witness": "CheeseCut4D.maxCutCount4_le_theoremD_nonvacuous",
+      "lean_statement_sha256": "fc2597b691264419844857e55c49fb836e69be0e6add5942e098620fe543f3a7"
+    },
+    {
+      "claim_id": "cor_window",
+      "informal_statement": "With R(n) = `secondOrderRatio n` = `((maxCutCount4 n : ℝ) - (8/3)n^3) / n^2` in ℝ, the following three statements hold. (1) For every natural number n with 4 <= n, `1 - 26/(3n) + 7/n^2 <= R(n)` and `R(n) <= 2 + 24/n - 22/n^2`, with n cast to ℝ and real division. (2) The real sequence `n ↦ (maxCutCount4 n : ℝ) - (8/3)n^3` is big-O of the sequence `n ↦ (n : ℝ)^2` along `Filter.atTop` on ℕ (`=O[atTop]`: there are a real constant C and a natural number N0 with `|N^4(n) - (8/3)n^3| <= C * n^2` for every n >= N0). (3) `1 <= liminf R`, `liminf R <= limsup R` and `limsup R <= 2`, where `liminf R` and `limsup R` are Mathlib's `Filter.liminf` and `Filter.limsup` of the real sequence `secondOrderRatio` along `Filter.atTop`.",
+      "lean_theorem": "CheeseCut4D.asymptotic_window",
+      "fidelity": "exact",
+      "justification": "The single conjunction includes both pointwise bounds, the quadratic big-O remainder, and all three liminf/limsup inequalities along natural numbers tending to infinity.",
+      "lean_statement_sha256": "5bbd003e3cbb10e1e4339ee80b790bc740db52aea7864102ccb2f1910bb2318a"
+    },
+    {
+      "claim_id": "helper_three_dvd_F4_num_int",
+      "informal_statement": "For every integer n, 3 divides `8n^3 + 3n^2 - 26n + 21` in ℤ.",
+      "lean_theorem": "CheeseCut4D.three_dvd_F4_num_int",
+      "fidelity": "exact",
+      "justification": "The congruence uses integer operations throughout, so it includes negative n.",
+      "nonvacuous_witness": "CheeseCut4D.three_dvd_F4_num_int_nonvacuous",
+      "lean_statement_sha256": "e3301f9f644b008d317ae8735cfce20d9ff8798d8886e077ebba317356df5a5e"
+    },
+    {
+      "claim_id": "helper_three_dvd_F4_num",
+      "informal_statement": "For every natural number n with 1 <= n, 3 divides the natural number `8 * n^3 + 3 * n^2 - 26 * n + 21` computed in ℕ as `((8n^3 + 3n^2) - 26n) + 21` with the subtraction truncated at 0 (the numerator of `F4 n`).",
+      "lean_theorem": "CheeseCut4D.three_dvd_F4_num",
+      "fidelity": "exact",
+      "justification": "At n = 1 the natural subtraction clips to zero before 21 is added. The resulting 21 is divisible by 3.",
+      "nonvacuous_witness": "CheeseCut4D.three_dvd_F4_num_nonvacuous",
+      "lean_statement_sha256": "b0211de528ef25a807095109a44e097e84a59aefbc0c40ec1b293e805116c4fe"
+    },
+    {
+      "claim_id": "helper_three_mul_F4",
+      "informal_statement": "For every natural number n with 2 <= n, `3 * F4 n = 8n^3 + 3n^2 - 26n + 21` in ℤ, where `F4 n` and n are cast from ℕ to ℤ and the right-hand side is computed in ℤ.",
+      "lean_theorem": "CheeseCut4D.three_mul_F4",
+      "fidelity": "exact",
+      "justification": "The equality moves to integers only after evaluating F₄. For n ≥ 2 the positive cubic and quadratic terms dominate 26n.",
+      "nonvacuous_witness": "CheeseCut4D.three_mul_F4_nonvacuous",
+      "lean_statement_sha256": "fd8d6729567f80b988c0710ed2052b497d3d5c1cab8fed9df773f20f2aad9183"
+    },
+    {
+      "claim_id": "helper_F4_real_eq",
+      "informal_statement": "For every natural number n with 2 <= n, `F4 n` cast to ℝ equals `(8/3)n^3 + n^2 - (26/3)n + 7` computed in ℝ with n cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.F4_real_eq",
+      "fidelity": "exact",
+      "justification": "For n ≥ 2 the numerator subtracts exactly and is divisible by 3, which justifies the cast to the real polynomial.",
+      "nonvacuous_witness": "CheeseCut4D.F4_real_eq_nonvacuous",
+      "lean_statement_sha256": "69c96025a392687b706cedfb696fb9ef51aa8862186b8144b57af5cc70190347"
+    },
+    {
+      "claim_id": "helper_isNormal4_iff",
+      "informal_statement": "For every v : Fin 4 → ℝ, `IsNormal4 v` holds if and only if `v i != 0` for some i : Fin 4.",
+      "lean_theorem": "CheeseCut4D.isNormal4_iff",
+      "fidelity": "exact",
+      "justification": "Vector inequality with zero means at least one of the four real coordinates differs from zero.",
+      "nonvacuous_witness": "CheeseCut4D.isNormal4_iff_nonvacuous",
+      "lean_statement_sha256": "e177e9b6698f31f61fd2cfebfbaf73ce25437f3fa21e2ac629ae359617ff5659"
+    },
+    {
+      "claim_id": "helper_mem_cutSet4",
+      "informal_statement": "For every natural number n, every v : Fin 4 → ℝ, every real t and every cell z : Fin 4 → Fin n, z belongs to `cutSet4 n v t` if and only if `Meets4 v t ↑z`, where `↑z` is the corner `fun i => (z i : ℕ)`.",
+      "lean_theorem": "CheeseCut4D.mem_cutSet4",
+      "fidelity": "exact",
+      "justification": "The filtered universe contains precisely the cells with an interior point on the plane. The corner cast preserves all four coordinates.",
+      "nonvacuous_witness": "CheeseCut4D.mem_cutSet4_nonvacuous",
+      "lean_statement_sha256": "123e7ada1dec5afeaf61a13ebd78e3ec564ff6970c4bcc67cde93a820dbb4895"
+    },
+    {
+      "claim_id": "helper_cutCount4_le_pow4",
+      "informal_statement": "For every natural number n, every v : Fin 4 → ℝ and every real t, `cutCount4 n v t <= n^4` in ℕ.",
+      "lean_theorem": "CheeseCut4D.cutCount4_le_pow4",
+      "fidelity": "exact",
+      "justification": "There are n⁴ cells before filtering, including zero cells at n = 0. This count bound permits every normal vector, including zero.",
+      "nonvacuous_witness": "CheeseCut4D.cutCount4_le_pow4_nonvacuous",
+      "lean_statement_sha256": "700623306cec7bf5156293db42d5a8e6382c34c3e60d24df6551e551adc60732"
+    },
+    {
+      "claim_id": "helper_bddAbove_counts4",
+      "informal_statement": "For every natural number n, the set of natural numbers k for which there exist v : Fin 4 → ℝ and a real t with `IsNormal4 v` and `cutCount4 n v t = k` is bounded above in ℕ.",
+      "lean_theorem": "CheeseCut4D.bddAbove_counts4",
+      "fidelity": "exact",
+      "justification": "The set bounded here is the image of actual nonzero normals and offsets. The cell-universe bound works uniformly.",
+      "nonvacuous_witness": "CheeseCut4D.bddAbove_counts4_nonvacuous",
+      "lean_statement_sha256": "71a49b5033836c63f3d1c428d3a634c5a2b7a8a4b720d650ecd4dac00537564e"
+    },
+    {
+      "claim_id": "helper_cutCount4_le_maxCutCount4",
+      "informal_statement": "For every natural number n, every v : Fin 4 → ℝ with `IsNormal4 v` and every real t, `cutCount4 n v t <= maxCutCount4 n` in ℕ.",
+      "lean_theorem": "CheeseCut4D.cutCount4_le_maxCutCount4",
+      "fidelity": "exact",
+      "justification": "Membership in the bounded count set uses the nonzero hypothesis on this particular normal.",
+      "nonvacuous_witness": "CheeseCut4D.cutCount4_le_maxCutCount4_nonvacuous",
+      "lean_statement_sha256": "a71715d3096f6e3f901c6c72f0e2a8a77586068d75de803044aec8541ebf7fb2"
+    },
+    {
+      "claim_id": "helper_maxCutCount4_le_of_forall",
+      "informal_statement": "For all natural numbers n and B, if `cutCount4 n v t <= B` for every v : Fin 4 → ℝ and every real t with `IsNormal4 v`, then `maxCutCount4 n <= B`.",
+      "lean_theorem": "CheeseCut4D.maxCutCount4_le_of_forall",
+      "fidelity": "exact",
+      "justification": "The premise ranges over every nonzero normal and every real offset. Taking B = n⁴ satisfies it.",
+      "nonvacuous_witness": "CheeseCut4D.maxCutCount4_le_of_forall_nonvacuous",
+      "lean_statement_sha256": "4404e478cd4b8db8cf3858d657c88ace562cbcbe1a6698db30143f1e56b21742"
+    },
+    {
+      "claim_id": "helper_normal4_pos_sum",
+      "informal_statement": "For every v : Fin 4 → ℝ with `IsNormal4 v`, `0 < posSum4 v + negSum4 v`.",
+      "lean_theorem": "CheeseCut4D.normal4_pos_sum",
+      "fidelity": "exact",
+      "justification": "Positive and negative parts together sum absolute coordinate magnitudes, positive for a nonzero normal.",
+      "nonvacuous_witness": "CheeseCut4D.normal4_pos_sum_nonvacuous",
+      "lean_statement_sha256": "88c5baa70a95f339205205d53349c443039cf61357a10184027f717b76572c61"
+    },
+    {
+      "claim_id": "helper_meets4_iff_range",
+      "informal_statement": "For every v : Fin 4 → ℝ with `IsNormal4 v`, every real t and every z : Fin 4 → ℕ, `Meets4 v t z` holds if and only if `dot4 v z - negSum4 v < t` and `t < dot4 v z + posSum4 v`.",
+      "lean_theorem": "CheeseCut4D.meets4_iff_range",
+      "fidelity": "exact",
+      "justification": "The open cell excludes both extremal dot products. Mixed signs subtract the negative-part sum at the lower end.",
+      "nonvacuous_witness": "CheeseCut4D.meets4_iff_range_nonvacuous",
+      "lean_statement_sha256": "49925c53ae272d2b00f470987b62f43e1fd6dc2a0dba3908bac80069461d357d"
+    },
+    {
+      "claim_id": "helper_isNormal4_of_nonneg_pos_sum",
+      "informal_statement": "For every v : Fin 4 → ℝ with `0 <= v i` for every i and `0 < v 0 + v 1 + v 2 + v 3`, `IsNormal4 v` holds.",
+      "lean_theorem": "CheeseCut4D.isNormal4_of_nonneg_pos_sum",
+      "fidelity": "exact",
+      "justification": "The strictly positive four-term sum excludes the zero vector, including when some individual coordinates vanish.",
+      "nonvacuous_witness": "CheeseCut4D.isNormal4_of_nonneg_pos_sum_nonvacuous",
+      "lean_statement_sha256": "bc52ec973c49ec6aa3fcdef8f6fed391cd557d83a7262bfdbe2eea253b2e1657"
+    },
+    {
+      "claim_id": "helper_cutCount4_eq_of_equiv",
+      "informal_statement": "For every natural number n, all v, v' : Fin 4 → ℝ, all reals t, t', and every bijection e from the set of cells Fin 4 → Fin n to itself such that, for every cell z, `Meets4 v t ↑z` holds if and only if `Meets4 v' t' ↑(e z)` holds, `cutCount4 n v t = cutCount4 n v' t'`.",
+      "lean_theorem": "CheeseCut4D.cutCount4_eq_of_equiv",
+      "fidelity": "exact",
+      "justification": "The equivalence ranges over the entire cell universe and its meeting condition is an iff at corresponding cells.",
+      "nonvacuous_witness": "CheeseCut4D.cutCount4_eq_of_equiv_nonvacuous",
+      "lean_statement_sha256": "3a8c20605ddd4dda951a07c9437e551698748f28a73bdb1411eae8aba5dbba0c"
+    },
+    {
+      "claim_id": "helper_cutCount4_flip",
+      "informal_statement": "For every natural number n, every k : Fin 4, every v : Fin 4 → ℝ and every real t, `cutCount4 n v t = cutCount4 n v' (t - n * v k)`, where v' = `Function.update v k (-v k)` is v with its k-th coordinate negated and n is cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.cutCount4_flip",
+      "fidelity": "exact",
+      "justification": "Negating coordinate k changes the offset by minus n times its old weight. This is reflection across the box midpoint.",
+      "nonvacuous_witness": "CheeseCut4D.cutCount4_flip_nonvacuous",
+      "lean_statement_sha256": "d7573b0f0ab6ada216bcff74d6037a074e7710f67deb80112c30bfd50ededf1f"
+    },
+    {
+      "claim_id": "helper_cutCount4_perm",
+      "informal_statement": "For every natural number n, every permutation σ of Fin 4, every v : Fin 4 → ℝ and every real t, `cutCount4 n v t = cutCount4 n (v ∘ σ) t`, where `(v ∘ σ) i = v (σ i)`.",
+      "lean_theorem": "CheeseCut4D.cutCount4_perm",
+      "fidelity": "exact",
+      "justification": "Composition with an arbitrary permutation of four positions permutes the normal at fixed offset.",
+      "nonvacuous_witness": "CheeseCut4D.cutCount4_perm_nonvacuous",
+      "lean_statement_sha256": "441c36bb6ba54905b0bfb8e20e2668a00ff985f89c61b64e3a4e58fbe7af62d9"
+    },
+    {
+      "claim_id": "helper_cutCount4_scale",
+      "informal_statement": "For every natural number n, every v : Fin 4 → ℝ and all reals t and lam with `lam != 0`, `cutCount4 n (fun i => lam * v i) (lam * t) = cutCount4 n v t`.",
+      "lean_theorem": "CheeseCut4D.cutCount4_scale",
+      "fidelity": "exact",
+      "justification": "The same nonzero real scales the normal and offset, including negative scales.",
+      "nonvacuous_witness": "CheeseCut4D.cutCount4_scale_nonvacuous",
+      "lean_statement_sha256": "50a9cc32b5d3306447691efd8c8c71b24b7f52ddf40fe8703b5234aa6b2f7590"
+    },
+    {
+      "claim_id": "helper_wlog_ordered_nonneg_4",
+      "informal_statement": "For every natural number n, every v : Fin 4 → ℝ with `IsNormal4 v` and every real t, there exist v' : Fin 4 → ℝ and a real t' such that `0 <= v' i` for every i, `v' 0 <= v' 1`, `v' 1 <= v' 2`, `v' 2 <= v' 3`, `v' 0 + v' 1 + v' 2 + v' 3 = 1` and `cutCount4 n v t = cutCount4 n v' t'`.",
+      "lean_theorem": "CheeseCut4D.wlog_ordered_nonneg_4",
+      "fidelity": "exact",
+      "justification": "The existential output satisfies all three adjacent order relations, nonnegativity, unit sum and equality of counts.",
+      "nonvacuous_witness": "CheeseCut4D.wlog_ordered_nonneg_4_nonvacuous",
+      "lean_statement_sha256": "781c006276fc80f9af4ba77cb65d5392c0df3a2ff7c867ac092d4c4ee2aba9d0"
+    },
+    {
+      "claim_id": "helper_exists_pos_generic_ge",
+      "informal_statement": "For every natural number n, every v : Fin 4 → ℝ with `IsNormal4 v`, every real t and every function Bad assigning to each w : Fin 4 → ℝ a finite set `Bad w` of reals, there exist v' : Fin 4 → ℝ and a real t' such that `0 < v' i` for every i, `v' 0 <= v' 1`, `v' 1 <= v' 2`, `v' 2 <= v' 3`, `v' 0 + v' 1 + v' 2 + v' 3 = 1`, t' is not in `Bad v'`, and `cutCount4 n v t <= cutCount4 n v' t'`.",
+      "lean_theorem": "CheeseCut4D.exists_pos_generic_ge",
+      "fidelity": "exact",
+      "justification": "The forbidden finite set may depend on the new normal. The output is strictly positive and normalized, and only count domination is promised.",
+      "nonvacuous_witness": "CheeseCut4D.exists_pos_generic_ge_nonvacuous",
+      "lean_statement_sha256": "745faf5ccf5a68ba5ee8580643a470daf7a2e0f801797ee4108be75ce9ad5a1e"
+    },
+    {
+      "claim_id": "helper_sum_wHalf_eq_trapSum",
+      "informal_statement": "For every natural number h and every f : ℝ → ℝ, the sum over s = 0, ..., h of `wHalf h s * f s` (s cast to ℝ) equals `trapSum h f + f 0 / 2`.",
+      "lean_theorem": "CheeseCut4D.sum_wHalf_eq_trapSum",
+      "fidelity": "exact",
+      "justification": "Only the right endpoint receives half weight. At h = 0 the sum and the correction both give f(0)/2.",
+      "nonvacuous_witness": "CheeseCut4D.sum_wHalf_eq_trapSum_nonvacuous",
+      "lean_statement_sha256": "4ca71e2b541dca30d2d8e84f10eecc4c7f2bb641392ab22102a564d7f57a7981"
+    },
+    {
+      "claim_id": "helper_hasDerivAt_quadRamp",
+      "informal_statement": "For every real u, `quadRamp` has derivative `max u 0` at u (`HasDerivAt quadRamp (max u 0) u`).",
+      "lean_theorem": "CheeseCut4D.hasDerivAt_quadRamp",
+      "fidelity": "exact",
+      "justification": "At the kink u = 0 the squared positive part has derivative zero, as the all-real statement requires.",
+      "nonvacuous_witness": "CheeseCut4D.hasDerivAt_quadRamp_nonvacuous",
+      "lean_statement_sha256": "30866da5d8563d1b73f9e8e450b9725804af7988cd4f5add49756d3c35c591fb"
+    },
+    {
+      "claim_id": "helper_lam1_eq_diff",
+      "informal_statement": "For every natural number h, every real p with 0 < p and every real u, `lam1 h p u = (max u 0 - max (u - h * p) 0) / p` with h cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.lam1_eq_diff",
+      "fidelity": "exact",
+      "justification": "For positive p the difference of the two ramps equals the clipped length, including outside the interval of transition.",
+      "nonvacuous_witness": "CheeseCut4D.lam1_eq_diff_nonvacuous",
+      "lean_statement_sha256": "0d31b27b0ecc7f913718ace438f30789080947af91cb17a7988ed2a7592d9325"
+    },
+    {
+      "claim_id": "helper_lam1_nonneg",
+      "informal_statement": "For every natural number h, every real p with 0 < p and every real u, `0 <= lam1 h p u`.",
+      "lean_theorem": "CheeseCut4D.lam1_nonneg",
+      "fidelity": "exact",
+      "justification": "Nonnegative h and positive p make each argument of the clipping minimum nonnegative.",
+      "nonvacuous_witness": "CheeseCut4D.lam1_nonneg_nonvacuous",
+      "lean_statement_sha256": "3861dcc7fe642d314b56e5e38da6aaaf910fbb4de52a7a446e6222360975d025"
+    },
+    {
+      "claim_id": "helper_continuous_lam1",
+      "informal_statement": "For every natural number h and every real p (with no sign condition), the function `u ↦ lam1 h p u` from ℝ to ℝ is continuous.",
+      "lean_theorem": "CheeseCut4D.continuous_lam1",
+      "fidelity": "exact",
+      "justification": "Continuity concerns u with p fixed. At p = 0 the totalized quotient is constant zero.",
+      "nonvacuous_witness": "CheeseCut4D.continuous_lam1_nonvacuous",
+      "lean_statement_sha256": "ac509d9bb6cdbc313b345b7b6e5db1ce18448aeeadbd7ff4595ce0407fc0f81d"
+    },
+    {
+      "claim_id": "helper_lam1_eq_intervalIntegral",
+      "informal_statement": "For every natural number h, every real p with 0 < p and every real u, `lam1 h p u` equals `∫ x in 0..h, g x` (h cast to ℝ), where g x is 1 when `p * x < u` and 0 otherwise.",
+      "lean_theorem": "CheeseCut4D.lam1_eq_intervalIntegral",
+      "fidelity": "exact",
+      "justification": "The indicator uses a strict threshold within the interval integral. The line of equality contributes no length.",
+      "nonvacuous_witness": "CheeseCut4D.lam1_eq_intervalIntegral_nonvacuous",
+      "lean_statement_sha256": "d912cd63a94cb5c24e3f9bff181604bfe35eda467fdef0f1b9876c244102eb0c"
+    },
+    {
+      "claim_id": "helper_integral_max_linear",
+      "informal_statement": "For all reals a, b, α and β with 0 < β, `∫ x in a..b, max (α - β * x) 0` equals `(quadRamp (α - β * a) - quadRamp (α - β * b)) / β`.",
+      "lean_theorem": "CheeseCut4D.integral_max_linear",
+      "fidelity": "exact",
+      "justification": "The signed interval integral allows either order of endpoints. The real slope β is strictly positive.",
+      "nonvacuous_witness": "CheeseCut4D.integral_max_linear_nonvacuous",
+      "lean_statement_sha256": "4d2a7f5060735ec51d871cf31454ba07d899a43cafd8a3884e58e4ec4d0c58de"
+    },
+    {
+      "claim_id": "helper_Ar_closed_form",
+      "informal_statement": "For every natural number h, all reals p1, p2 with 0 < p1 and 0 < p2, and every real u, `Ar h p1 p2 u` equals `(quadRamp u - quadRamp (u - h * p1) - quadRamp (u - h * p2) + quadRamp (u - h * p1 - h * p2)) / (p1 * p2)` with h cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.Ar_closed_form",
+      "fidelity": "exact",
+      "justification": "The alternating four quadratic ramps have the indicated two single shifts and joint shift, over p₁p₂ > 0.",
+      "nonvacuous_witness": "CheeseCut4D.Ar_closed_form_nonvacuous",
+      "lean_statement_sha256": "3114fba207c39781ccc8be8d68469e025fb057767c24baca6b686cc209cac7bf"
+    },
+    {
+      "claim_id": "helper_Ar_symm",
+      "informal_statement": "For every natural number h, all reals p1, p2 with 0 < p1 and 0 < p2, and every real u, `Ar h p1 p2 u = Ar h p2 p1 u`.",
+      "lean_theorem": "CheeseCut4D.Ar_symm",
+      "fidelity": "exact",
+      "justification": "The two positive weights exchange positions while the height and threshold stay fixed.",
+      "nonvacuous_witness": "CheeseCut4D.Ar_symm_nonvacuous",
+      "lean_statement_sha256": "41ec99539f3c88a04abdfc4dc0198c2e7464d12b265d633e36f9a702bf5a17fd"
+    },
+    {
+      "claim_id": "helper_Ar_compl",
+      "informal_statement": "For every natural number h, all reals p1, p2 with 0 < p1 and 0 < p2, and every real u, `Ar h p1 p2 (h * (p1 + p2) - u) + Ar h p1 p2 u = h^2` with h cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.Ar_compl",
+      "fidelity": "exact",
+      "justification": "The reflected threshold is h(p₁+p₂)−u and the two areas add to the full h².",
+      "nonvacuous_witness": "CheeseCut4D.Ar_compl_nonvacuous",
+      "lean_statement_sha256": "6fd8234c40eb80c0ab39c40d31948cbe9cef1556beb5b48ebd9082487a4006d4"
+    },
+    {
+      "claim_id": "helper_chordDown_mono",
+      "informal_statement": "For every natural number h and all reals p1, p2 with 0 < p1 and 0 < p2, the function `chordDown h p1 p2` from ℝ to ℝ is monotone (non-decreasing).",
+      "lean_theorem": "CheeseCut4D.chordDown_mono",
+      "fidelity": "exact",
+      "justification": "The shifted capped ramp is nondecreasing in u for positive weights.",
+      "nonvacuous_witness": "CheeseCut4D.chordDown_mono_nonvacuous",
+      "lean_statement_sha256": "cb00236191eb93d5337d69451bb61dc1f5aa2602231fb196a42484c38be41a0f"
+    },
+    {
+      "claim_id": "helper_chordUp_mono",
+      "informal_statement": "For every natural number h and all reals p1, p2 with 0 < p1 and 0 < p2, the function `chordUp h p1 p2` from ℝ to ℝ is monotone (non-decreasing).",
+      "lean_theorem": "CheeseCut4D.chordUp_mono",
+      "fidelity": "exact",
+      "justification": "The unshifted capped ramp is nondecreasing in u for positive weights.",
+      "nonvacuous_witness": "CheeseCut4D.chordUp_mono_nonvacuous",
+      "lean_statement_sha256": "ec9c6c1821916bf188aa1b09519384f4f7ea65fa27540a7bdae2450b8a0678b2"
+    },
+    {
+      "claim_id": "helper_chordDown_bounds",
+      "informal_statement": "For every natural number h, all reals p1, p2 with 0 < p1 and 0 < p2, and every real u, `0 <= chordDown h p1 p2 u` and `chordDown h p1 p2 u <= h / max p1 p2` with h cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.chordDown_bounds",
+      "fidelity": "exact",
+      "justification": "Both bounds occur, with the larger weight in the denominator of the ceiling.",
+      "nonvacuous_witness": "CheeseCut4D.chordDown_bounds_nonvacuous",
+      "lean_statement_sha256": "2a83c025662e1bd26bfe76b07d008e675f7c66e9466c67bdd7411c33394be9be"
+    },
+    {
+      "claim_id": "helper_chordLen_le",
+      "informal_statement": "For every natural number h, all reals p1, p2 with 0 < p1 and 0 < p2, and every real u, `chordLen h p1 p2 u <= h / max p1 p2` with h cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.chordLen_le",
+      "fidelity": "exact",
+      "justification": "The difference of the chord ramps is bounded above by the same ceiling for every threshold.",
+      "nonvacuous_witness": "CheeseCut4D.chordLen_le_nonvacuous",
+      "lean_statement_sha256": "442d9ec55f384e21053ee67a81b73b225514919ff5973a17a9395002da8b4ec5"
+    },
+    {
+      "claim_id": "helper_hasDerivAt_Ar",
+      "informal_statement": "For every natural number h, all reals p1, p2 with 0 < p1 and 0 < p2, and every real u, the function `Ar h p1 p2` has derivative `chordLen h p1 p2 u` at u.",
+      "lean_theorem": "CheeseCut4D.hasDerivAt_Ar",
+      "fidelity": "exact",
+      "justification": "The derivative is exactly the difference of the two capped ramps, including at the breakpoints.",
+      "nonvacuous_witness": "CheeseCut4D.hasDerivAt_Ar_nonvacuous",
+      "lean_statement_sha256": "9164dcf0e002fd9eab2ba1cd10589a08caa76db4455bda04384b5c54bcc36350"
+    },
+    {
+      "claim_id": "helper_continuous_chordLen",
+      "informal_statement": "For every natural number h and all reals p1, p2 (with no sign condition), the function `chordLen h p1 p2` from ℝ to ℝ is continuous.",
+      "lean_theorem": "CheeseCut4D.continuous_chordLen",
+      "fidelity": "exact",
+      "justification": "Both weight parameters are fixed and arbitrary. Zero denominators are constant under variation of u.",
+      "nonvacuous_witness": "CheeseCut4D.continuous_chordLen_nonvacuous",
+      "lean_statement_sha256": "89e6c1d565eb65d276feaf3405404f8f424f378f00a40ea9bd417e95e8d3d25d"
+    },
+    {
+      "claim_id": "helper_Ar_sub_le_strip",
+      "informal_statement": "For every natural number h, all reals p1, p2, W with 0 < p1, 0 < p2 and 0 <= W, and every real u, `Ar h p1 p2 u - Ar h p1 p2 (u - W) <= W * (h / max p1 p2)` with h cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.Ar_sub_le_strip",
+      "fidelity": "exact",
+      "justification": "The strip has nonnegative width W and the area difference is bounded by W times the chord ceiling.",
+      "nonvacuous_witness": "CheeseCut4D.Ar_sub_le_strip_nonvacuous",
+      "lean_statement_sha256": "42d7772cef5d5b6eb44e5310c1602724f3f400a99866af0bd01c814e9bbfcb62"
+    },
+    {
+      "claim_id": "helper_ramp_unit_trap",
+      "informal_statement": "For all reals α and β with 0 < β and every natural number s, let r be the function `r x = max (α - β * x) 0` on ℝ and let `D = (r s + r (s + 1)) / 2 - ∫ x in s..(s + 1), r x` (s and s + 1 cast to ℝ); then `0 <= D`, and `D <= β / 8` if `s < α / β` and `α / β < s + 1`, while `D <= 0` otherwise.",
+      "lean_theorem": "CheeseCut4D.ramp_unit_trap",
+      "fidelity": "exact",
+      "justification": "The case split is strict on both sides of the crossing. At an endpoint the trapezoid is exact.",
+      "nonvacuous_witness": "CheeseCut4D.ramp_unit_trap_nonvacuous",
+      "lean_statement_sha256": "7cbdc2276c8b731fa93aff6723efa2be5e5e35f5d30a1469143e492371e98bb7"
+    },
+    {
+      "claim_id": "helper_ramp_trap_bounds",
+      "informal_statement": "For every natural number h and all reals α and β with 0 < β, let r be the function `r x = max (α - β * x) 0` on ℝ; then `0 <= trapSum h r - ∫ x in 0..h, r x` and `trapSum h r - ∫ x in 0..h, r x <= β / 8` (h cast to ℝ).",
+      "lean_theorem": "CheeseCut4D.ramp_trap_bounds",
+      "fidelity": "exact",
+      "justification": "The total trapezoidal excess is between zero and β/8 for all integer heights, including zero.",
+      "nonvacuous_witness": "CheeseCut4D.ramp_trap_bounds_nonvacuous",
+      "lean_statement_sha256": "21a81f73e43f0eb3bd4b42a84984ea136729c2c3804e8bec4b9a7c4c070ddf34"
+    },
+    {
+      "claim_id": "helper_lam_trap_bound",
+      "informal_statement": "For every natural number h, all reals p_m, p_i with 0 < p_m and 0 < p_i, and every real c, with f the function `f x = lam1 h p_i (c - p_m * x)`, `(∫ x in 0..h, f x) - p_m / (8 * p_i) <= trapSum h f` (h cast to ℝ).",
+      "lean_theorem": "CheeseCut4D.lam_trap_bound",
+      "fidelity": "exact",
+      "justification": "The lower trapezoidal estimate subtracts the slope ratio pₘ/(8pᵢ) from the integral.",
+      "nonvacuous_witness": "CheeseCut4D.lam_trap_bound_nonvacuous",
+      "lean_statement_sha256": "ddfd16d0a01edf369739e3c88e335fb2906513071f4e1d6cd26b34bd8ae12c7f"
+    },
+    {
+      "claim_id": "helper_ar_trap_bound",
+      "informal_statement": "For every natural number h, all reals p_o, p_m, p_i with 0 < p_o, 0 < p_m and 0 < p_i, and every real c, with g the function `g x = Ar h p_m p_i (c - p_o * x)`, `(∫ x in 0..h, g x) - (h / 8) * (p_o / max p_m p_i) <= trapSum h g` (h cast to ℝ).",
+      "lean_theorem": "CheeseCut4D.ar_trap_bound",
+      "fidelity": "exact",
+      "justification": "The area estimate subtracts (h/8)pₒ/max(pₘ,pᵢ), with both denominator candidates positive.",
+      "nonvacuous_witness": "CheeseCut4D.ar_trap_bound_nonvacuous",
+      "lean_statement_sha256": "7a5cab473149cae4564fa3daa9eb6d78fd2313fdb3cc1acefad6d153a65e6933"
+    },
+    {
+      "claim_id": "helper_lemmaG_step1",
+      "informal_statement": "For every natural number h, every real p_i with 0 < p_i and every real c', `lam1 h p_i c'` is at most the sum over a = 0, ..., h of the term equal to `wHalf h a` when `p_i * a < c'` (a cast to ℝ) and to 0 otherwise.",
+      "lean_theorem": "CheeseCut4D.lemmaG_step1",
+      "fidelity": "exact",
+      "justification": "The discrete lengths use a strict threshold and sum over 0 through h inclusive, with the final point half-weighted.",
+      "nonvacuous_witness": "CheeseCut4D.lemmaG_step1_nonvacuous",
+      "lean_statement_sha256": "2b3d3b070d6690d7b01cb6ceddeda2f54593295a185792c972c7b58d000f8d58"
+    },
+    {
+      "claim_id": "helper_lemmaG_ordered",
+      "informal_statement": "For every natural number h, all reals p_o, p_m, p_i with 0 < p_o, 0 < p_m and 0 < p_i, and every real c, `vol3Box h ![p_o, p_m, p_i] c + Ar h p_m p_i c / 2 + Ar h p_o p_i c / 2 - E <= weightedCount3 h ![p_o, p_m, p_i] c`, where `E = (h / 8) * (p_o / max p_m p_i) + p_o / (16 * p_i) + ((2h + 1) / 16) * (p_m / p_i)` with h cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.lemmaG_ordered",
+      "fidelity": "exact",
+      "justification": "The two half-area corrections use the inner weight. All three error terms and their denominators match. the weights need no sorting.",
+      "nonvacuous_witness": "CheeseCut4D.lemmaG_ordered_nonvacuous",
+      "lean_statement_sha256": "661bddf342604497112d929421db07b5e073c60d59444a2bdd5d2ef96f003240"
+    },
+    {
+      "claim_id": "helper_Ar_eq_double_integral",
+      "informal_statement": "For every natural number h, all reals p1, p2 with 0 < p1 and 0 < p2, and every real c, `Ar h p1 p2 c` equals the iterated integral `∫ x1 in 0..h, ∫ x2 in 0..h, g x1 x2` (h cast to ℝ), where `g x1 x2` is 1 when `p1 * x1 + p2 * x2 < c` and 0 otherwise.",
+      "lean_theorem": "CheeseCut4D.Ar_eq_double_integral",
+      "fidelity": "exact",
+      "justification": "Both integrations run from 0 to h, with the strict linear half-space as integrand.",
+      "nonvacuous_witness": "CheeseCut4D.Ar_eq_double_integral_nonvacuous",
+      "lean_statement_sha256": "1864afc76ec19bdfd892103d6364e61748869941deb97d70df6949ee1d6a0b36"
+    },
+    {
+      "claim_id": "helper_vol3Box_eq_measure",
+      "informal_statement": "For every natural number h, every p : Fin 3 → ℝ with `0 < p j` for every j and every real c, `vol3Box h p c` equals `.toReal` of the Lebesgue volume of the set of x : Fin 3 → ℝ with `0 < x j < h` for every j and `p 0 * x 0 + p 1 * x 1 + p 2 * x 2 < c` (h cast to ℝ).",
+      "lean_theorem": "CheeseCut4D.vol3Box_eq_measure",
+      "fidelity": "exact",
+      "justification": "The real volume is taken on a subset of the bounded open three-cube, so conversion from extended reals preserves it.",
+      "nonvacuous_witness": "CheeseCut4D.vol3Box_eq_measure_nonvacuous",
+      "lean_statement_sha256": "24fc217b23ea1db42c7a4ca1583077ea2926e97a0b87169cddf46f8db1a7fbf0"
+    },
+    {
+      "claim_id": "helper_vol3Box_perm",
+      "informal_statement": "For every natural number h, every p : Fin 3 → ℝ with `0 < p j` for every j, every permutation σ of Fin 3 and every real c, `vol3Box h (p ∘ σ) c = vol3Box h p c`.",
+      "lean_theorem": "CheeseCut4D.vol3Box_perm",
+      "fidelity": "exact",
+      "justification": "The permutation acts on the three weights, preserving the box and threshold.",
+      "nonvacuous_witness": "CheeseCut4D.vol3Box_perm_nonvacuous",
+      "lean_statement_sha256": "9a3e8051d58fa845682b4535ffa52357fbbbd12908e66f4e382fcb498a0590a2"
+    },
+    {
+      "claim_id": "helper_theoremD_counting_step",
+      "informal_statement": "For every natural number h, every v : Fin 4 → ℝ with `0 < v i` for every i, and every real t, writing W = v 0 + v 1 + v 2 + v 3 and casting h to ℝ: the sum over l : Fin 4 of `vol3Box h (dropCoord l v) (h * (W - v l) - t)` is at most the number of elements of `missedLower (h + 1) v t` cast to ℝ, and the sum over l : Fin 4 of `vol3Box h (dropCoord l v) (t - W - h * v l)` is at most the number of elements of `missedUpper (h + 1) v t` cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.theoremD_counting_step",
+      "fidelity": "exact",
+      "justification": "Both reflected lower and upper volume sums are bounded by the corresponding missed cardinalities at grid size h+1.",
+      "nonvacuous_witness": "CheeseCut4D.theoremD_counting_step_nonvacuous",
+      "lean_statement_sha256": "e5eac7e3f93b59bdc37cf77206402716ebeaa5eee09dd0ce7e0585912091d01e"
+    },
+    {
+      "claim_id": "helper_weightedCount3_perm",
+      "informal_statement": "For every natural number h, every p : Fin 3 → ℝ, every permutation σ of Fin 3 and every real c, `weightedCount3 h (p ∘ σ) c = weightedCount3 h p c`.",
+      "lean_theorem": "CheeseCut4D.weightedCount3_perm",
+      "fidelity": "exact",
+      "justification": "The three endpoint weights enter symmetrically. There is no positivity requirement for this permutation invariance.",
+      "nonvacuous_witness": "CheeseCut4D.weightedCount3_perm_nonvacuous",
+      "lean_statement_sha256": "ea9c8efcd491536892c7650a5cb32a3fa9b056d8823b922bdd0d823adc0b8d1f"
+    },
+    {
+      "claim_id": "helper_weighted_facets_le_missed",
+      "informal_statement": "For every natural number h, every v : Fin 4 → ℝ (with no sign condition) and every real t, writing W = v 0 + v 1 + v 2 + v 3 and casting h to ℝ: the sum over l : Fin 4 of `weightedCount3 h (dropCoord l v) (h * (W - v l) - t)` is at most the number of elements of `missedLower (h + 1) v t` cast to ℝ, and the sum over l : Fin 4 of `weightedCount3 h (dropCoord l v) (t - W - h * v l)` is at most the number of elements of `missedUpper (h + 1) v t` cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.weighted_facets_le_missed",
+      "fidelity": "exact",
+      "justification": "The two weighted facet sums have distinct reflected thresholds and are controlled separately, for arbitrary signs.",
+      "nonvacuous_witness": "CheeseCut4D.weighted_facets_le_missed_nonvacuous",
+      "lean_statement_sha256": "f77e5605afbf7405fe677834fb4b63748e628df363e79dee37aa0812663e1ad6"
+    },
+    {
+      "claim_id": "helper_propositionS_4D",
+      "informal_statement": "For every natural number h with 1 <= h, every v : Fin 4 → ℝ with `0 < v i` for every i, `v 0 <= v 1`, `v 1 <= v 2` and `v 2 <= v 3`, and every real t with `IsGeneric4 (h + 1) v t`, let (with h cast to ℝ) W = v 0 + v 1 + v 2 + v 3, let volUL be the sum over l : Fin 4 of `vol3Box h (dropCoord l v) (h * (W - v l) - t) + vol3Box h (dropCoord l v) (t - W - h * v l)`, and let `E0 = (h/8) * (v 2 / v 3) + v 2 / (16 * v 1) + ((2h + 1)/16) * (v 3 / v 1)`, `E1 = (h/8) * (v 2 / v 3) + v 2 / (16 * v 0) + ((2h + 1)/16) * (v 3 / v 0)`, `E2 = (h/8) * (v 0 / v 3) + v 0 / (16 * v 3) + ((2h + 1)/16) * (v 1 / v 3)` and `E3 = (h/8) * (v 0 / v 2) + v 0 / (16 * v 2) + ((2h + 1)/16) * (v 1 / v 2)`; then `cutCount4 (h + 1) v t` cast to ℝ is at most `(4h^3 - volUL) + 2h^2 + 4h + 1 + 2h * W * (1 / v 3 + 1 / v 2) + 2 * (E0 + E1 + E2 + E3)`.",
+      "lean_theorem": "CheeseCut4D.propositionS_4D",
+      "fidelity": "exact",
+      "justification": "At grid size h+1 all four explicit error terms retain their indexed denominators. Positivity, three weak order constraints, genericity and h ≥ 1 are present.",
+      "nonvacuous_witness": "CheeseCut4D.propositionS_4D_nonvacuous",
+      "lean_statement_sha256": "152e581ae85ff68622807d7fd595fb23efa7cf5b955897384458ae80f1cad9e5"
+    },
+    {
+      "claim_id": "helper_mem_simplexSet",
+      "informal_statement": "For all natural numbers k and s and every z : Fin k → ℕ, z belongs to `simplexSet k s` if and only if the sum of the z i over i : Fin k equals s.",
+      "lean_theorem": "CheeseCut4D.mem_simplexSet",
+      "fidelity": "exact",
+      "justification": "The sum condition on natural entries already bounds each entry by s. Dimension zero gives the empty tuple of sum zero.",
+      "nonvacuous_witness": "CheeseCut4D.mem_simplexSet_nonvacuous",
+      "lean_statement_sha256": "a115a9f248d0d52081fb13a7905d8927d7f43ce0c072a7d99a27d3b203ce331f"
+    },
+    {
+      "claim_id": "helper_card_simplexSet_one",
+      "informal_statement": "For every natural number s, `simplexSet 1 s` has exactly 1 element.",
+      "lean_theorem": "CheeseCut4D.card_simplexSet_one",
+      "fidelity": "exact",
+      "justification": "A one-coordinate tuple of sum s must equal (s), also for s = 0.",
+      "nonvacuous_witness": "CheeseCut4D.card_simplexSet_one_nonvacuous",
+      "lean_statement_sha256": "f5ae35dce63a964a1e2f78ea8b3584f471abe5cdf0a7e7c3fb20bd65f8f87bf7"
+    },
+    {
+      "claim_id": "helper_card_simplexSet_two",
+      "informal_statement": "For every natural number s, `simplexSet 2 s` has exactly s + 1 elements.",
+      "lean_theorem": "CheeseCut4D.card_simplexSet_two",
+      "fidelity": "exact",
+      "justification": "The first of two nonnegative summands ranges from 0 through s, giving s+1 ordered pairs.",
+      "nonvacuous_witness": "CheeseCut4D.card_simplexSet_two_nonvacuous",
+      "lean_statement_sha256": "29d721d4ff6a168e5b47cfbdabf9e88ee85a34ff1a889f3f79c45a9dd7ef4381"
+    },
+    {
+      "claim_id": "helper_card_sum_eq_3",
+      "informal_statement": "For every natural number s, `simplexSet 3 s` has exactly `Nat.choose (s + 2) 2` elements.",
+      "lean_theorem": "CheeseCut4D.card_sum_eq_3",
+      "fidelity": "exact",
+      "justification": "Three nonnegative entries give the binomial coefficient with top s+2 and bottom 2.",
+      "nonvacuous_witness": "CheeseCut4D.card_sum_eq_3_nonvacuous",
+      "lean_statement_sha256": "eb1b8894835f0f080dcfd56d43cc5333cf9d70c4ab9d9a521ed4847e2ea12766"
+    },
+    {
+      "claim_id": "helper_card_sum_eq_4",
+      "informal_statement": "For every natural number s, `simplexSet 4 s` has exactly `Nat.choose (s + 3) 3` elements.",
+      "lean_theorem": "CheeseCut4D.card_sum_eq_4",
+      "fidelity": "exact",
+      "justification": "Four nonnegative entries give the binomial coefficient with top s+3 and bottom 3.",
+      "nonvacuous_witness": "CheeseCut4D.card_sum_eq_4_nonvacuous",
+      "lean_statement_sha256": "92cfe54e036bd8e85f833805b7e4cbeeb092663c1e0b5c0102c464adc6e8e91c"
+    },
+    {
+      "claim_id": "helper_card_boxLayer3_of_lt",
+      "informal_statement": "For all natural numbers n and s with s < n, `boxLayer3 n s` has exactly `Nat.choose (s + 2) 2` elements.",
+      "lean_theorem": "CheeseCut4D.card_boxLayer3_of_lt",
+      "fidelity": "exact",
+      "justification": "The strict condition s < n puts every summand in the box, including the zero layer when n > 0.",
+      "nonvacuous_witness": "CheeseCut4D.card_boxLayer3_of_lt_nonvacuous",
+      "lean_statement_sha256": "592b67bfb23f7615986cb363473b228c445d4e259ca6ace6818334e45641e754"
+    },
+    {
+      "claim_id": "helper_card_box_sum_eq_4",
+      "informal_statement": "For all natural numbers n and s with n <= s and s < 2n, the number of elements of `boxLayer4 n s` plus `4 * Nat.choose (s - n + 3) 3` equals `Nat.choose (s + 3) 3` in ℕ (s - n is ℕ subtraction, exact here since n <= s).",
+      "lean_theorem": "CheeseCut4D.card_box_sum_eq_4",
+      "fidelity": "exact",
+      "justification": "The shell n ≤ s < 2n admits at most one overlarge coordinate. The shift s−n is exact and has coefficient four.",
+      "nonvacuous_witness": "CheeseCut4D.card_box_sum_eq_4_nonvacuous",
+      "lean_statement_sha256": "be3fe8bcd4d94a68db23e3469f468e0a1ab6dcd93198aab182299e5637b2a8ac"
+    },
+    {
+      "claim_id": "helper_lemmaA_hyperplane_count",
+      "informal_statement": "For every natural number n with 4 <= n, let m be the natural number n - 1 (ℕ subtraction) cast to ℝ, let v : Fin 4 → ℝ be the vector `![m, m, m, n]` (n cast to ℝ) and let t be the real number `2 * n * m + 1/2`; then `IsNormal4 v` and `cutCount4 n v t = F4 n` in ℕ.",
+      "lean_theorem": "CheeseCut4D.lemmaA_hyperplane_count",
+      "fidelity": "exact",
+      "justification": "The explicit normal uses three copies of n−1 and one copy of n. Both normality and attainment at offset 2n(n−1)+½ are asserted.",
+      "nonvacuous_witness": "CheeseCut4D.lemmaA_hyperplane_count_nonvacuous",
+      "lean_statement_sha256": "346a235dce8d2724494b79a0464dac06db3e74491531bc2e4ff37c88e461c2d7"
+    },
+    {
+      "claim_id": "helper_lower_bound_small_4_to_7",
+      "informal_statement": "`159 <= maxCutCount4 4`, `322 <= maxCutCount4 5`, `567 <= maxCutCount4 6` and `910 <= maxCutCount4 7` in ℕ.",
+      "lean_theorem": "CheeseCut4D.lower_bound_small_4_to_7",
+      "fidelity": "exact",
+      "justification": "The four conjuncts give lower bounds 159, 322, 567 and 910 at sizes 4, 5, 6 and 7 respectively.",
+      "lean_statement_sha256": "c648db930e439f16ae4338f69f9996693a0b66e1c5493617c1cfc359629f7eab"
+    },
+    {
+      "claim_id": "helper_witness_n3_63",
+      "informal_statement": "Let v : Fin 4 → ℝ be the vector `![1, 2, 2, 2]`; then `IsNormal4 v` and `cutCount4 3 v (21/2) = 63`, where 21/2 is the real number 10.5.",
+      "lean_theorem": "CheeseCut4D.witness_n3_63",
+      "fidelity": "exact",
+      "justification": "The real offset 21/2 and the ordered vector (1,2,2,2) witness 63 cut cells and a nonzero normal.",
+      "lean_statement_sha256": "dfaa5097d729dc15d3af39fb671cc7d952036d3346bbf1830cb2d0d4ca77d117"
+    },
+    {
+      "claim_id": "helper_prefixSum4_zero",
+      "informal_statement": "For every v : Fin 4 → ℝ, `prefixSum4 v 0 = 0`.",
+      "lean_theorem": "CheeseCut4D.prefixSum4_zero",
+      "fidelity": "exact",
+      "justification": "No coordinate has index below zero, so the initial prefix sum vanishes.",
+      "nonvacuous_witness": "CheeseCut4D.prefixSum4_zero_nonvacuous",
+      "lean_statement_sha256": "782d5241b746ada236517a0633510c631b3c752827a452adc0699c03d34af182"
+    },
+    {
+      "claim_id": "helper_prefixSum4_last",
+      "informal_statement": "For every v : Fin 4 → ℝ, `prefixSum4 v 4 = v 0 + v 1 + v 2 + v 3`.",
+      "lean_theorem": "CheeseCut4D.prefixSum4_last",
+      "fidelity": "exact",
+      "justification": "Index 4 in the five prefixes includes all four coordinates exactly once.",
+      "nonvacuous_witness": "CheeseCut4D.prefixSum4_last_nonvacuous",
+      "lean_statement_sha256": "0b0cf8e74ccba1567cc9a78978c4a11a30ed7658ab415c175dd01a50d538f77a"
+    },
+    {
+      "claim_id": "helper_prefixSum4_succ",
+      "informal_statement": "For every v : Fin 4 → ℝ and every k : Fin 4, `prefixSum4 v (Fin.succ k) = prefixSum4 v (Fin.castSucc k) + v k`, that is, the prefix sum up to k + 1 equals the prefix sum up to k plus v k.",
+      "lean_theorem": "CheeseCut4D.prefixSum4_succ",
+      "fidelity": "exact",
+      "justification": "The successor and cast-successor denote consecutive prefix lengths, including the step from 3 to 4.",
+      "nonvacuous_witness": "CheeseCut4D.prefixSum4_succ_nonvacuous",
+      "lean_statement_sha256": "21ca37c5005d8fb14e0099b49eedb7e0c59cff8fb1c8c6f04e5b3a4aabd7e259"
+    },
+    {
+      "claim_id": "helper_prefixSum4_mono",
+      "informal_statement": "For every v : Fin 4 → ℝ with `0 <= v i` for every i and all a, b : Fin 5 with a <= b, `prefixSum4 v a <= prefixSum4 v b`.",
+      "lean_theorem": "CheeseCut4D.prefixSum4_mono",
+      "fidelity": "exact",
+      "justification": "Nonnegative increments give the stated order for any ordered pair of prefix indices.",
+      "nonvacuous_witness": "CheeseCut4D.prefixSum4_mono_nonvacuous",
+      "lean_statement_sha256": "d6d13654a311e05d49ad0fc177884ef8e00f12894a97835145cb3a97f060df3f"
+    },
+    {
+      "claim_id": "helper_not_mem_badOffsets4_iff",
+      "informal_statement": "For every natural number n, every v : Fin 4 → ℝ and every real t, t is not in `badOffsets4 n v` if and only if `IsGeneric4 n v t`.",
+      "lean_theorem": "CheeseCut4D.not_mem_badOffsets4_iff",
+      "fidelity": "exact",
+      "justification": "The finite image contains all cell and prefix pairs. Its exclusion is equivalent to the universal avoidance predicate.",
+      "nonvacuous_witness": "CheeseCut4D.not_mem_badOffsets4_iff_nonvacuous",
+      "lean_statement_sha256": "483e8a1ad384e491e28229a0a898a037f75941c25f8f51c299531d45aac52e38"
+    },
+    {
+      "claim_id": "helper_dot4_insertNth",
+      "informal_statement": "For every v : Fin 4 → ℝ, every k : Fin 4, every natural number m and every y : Fin 3 → ℕ, `dot4 v (Fin.insertNth k m y) = dot3 (dropCoord k v) y + v k * m` with m cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.dot4_insertNth",
+      "fidelity": "exact",
+      "justification": "Insertion and ordered deletion use the same position. The removed contribution is its weight times the real cast of m.",
+      "nonvacuous_witness": "CheeseCut4D.dot4_insertNth_nonvacuous",
+      "lean_statement_sha256": "71aa9a6a9f17b2e8ce26ed15fdb2c51443b3e9be4018d08686942ebb8cf36b72"
+    },
+    {
+      "claim_id": "helper_sum_dropCoord",
+      "informal_statement": "For every v : Fin 4 → ℝ and every k : Fin 4, `dropCoord k v 0 + dropCoord k v 1 + dropCoord k v 2 = (v 0 + v 1 + v 2 + v 3) - v k`.",
+      "lean_theorem": "CheeseCut4D.sum_dropCoord",
+      "fidelity": "exact",
+      "justification": "The sum of the three retained coordinates is the full real sum less the removed coordinate.",
+      "nonvacuous_witness": "CheeseCut4D.sum_dropCoord_nonvacuous",
+      "lean_statement_sha256": "fe457432a0fb183b0eca9b596d0661ec9561ed12be663849523347212fa0d905"
+    },
+    {
+      "claim_id": "helper_lemmaK_four_slabs",
+      "informal_statement": "For every natural number n with 1 <= n, every v : Fin 4 → ℝ with `0 < v i` for every i, and every real t with `IsGeneric4 n v t`, `cutCount4 n v t` equals the sum over k : Fin 4 of `slabCount4 n v k (t - c_k)`, where `c_k = prefixSum4 v (Fin.castSucc k)` is the sum of the v i with i < k.",
+      "lean_theorem": "CheeseCut4D.lemmaK_four_slabs",
+      "fidelity": "exact",
+      "justification": "Each strict three-dimensional slab uses the prefix before its coordinate. The offset excludes all five possible prefix ties.",
+      "nonvacuous_witness": "CheeseCut4D.lemmaK_four_slabs_nonvacuous",
+      "lean_statement_sha256": "6446b97bace6b5fdc6d7ced233430701d20250ce6878c835be71a91f5ae30ece"
+    },
+    {
+      "claim_id": "helper_lemmaK_tail_form",
+      "informal_statement": "For every natural number n with 1 <= n, every v : Fin 4 → ℝ with `0 < v i` for every i, and every real t with `IsGeneric4 n v t`, let W = v 0 + v 1 + v 2 + v 3, let m be the natural number n - 1 (ℕ subtraction) cast to ℝ, and for k : Fin 4 let `c_k = prefixSum4 v (Fin.castSucc k)`, `alpha_k = m * (W - v k) - (t - c_k)` and `beta_k = (t - c_k) - n * v k` (real numbers, n cast to ℝ); then `cutCount4 n v t` plus the sum over k : Fin 4 of `tailCount3 n (dropCoord k v) alpha_k + tailCount3 n (dropCoord k v) beta_k` equals `4 * n^3` in ℕ.",
+      "lean_theorem": "CheeseCut4D.lemmaK_tail_form",
+      "fidelity": "exact",
+      "justification": "Both complementary strict tails occur inside the sum. The first threshold uses n−1 before casting, the second uses n.",
+      "nonvacuous_witness": "CheeseCut4D.lemmaK_tail_form_nonvacuous",
+      "lean_statement_sha256": "8aba0b9d02a519b99c228266d20204ea4b1ca738f99291f7b1708f6ac5a9d55c"
+    },
+    {
+      "claim_id": "helper_lemmaK_alpha_add_beta",
+      "informal_statement": "For every natural number n with 1 <= n, every v : Fin 4 → ℝ, every real t and every k : Fin 4, let W = v 0 + v 1 + v 2 + v 3, let m be the natural number n - 1 (ℕ subtraction) cast to ℝ, and let `c_k = prefixSum4 v (Fin.castSucc k)`; then `(m * (W - v k) - (t - c_k)) + ((t - c_k) - n * v k) = m * W - (2n - 1) * v k` in ℝ, with n cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.lemmaK_alpha_add_beta",
+      "fidelity": "exact",
+      "justification": "The offset and prefix cancel in real arithmetic. The size assumption makes the natural predecessor equal to the ordinary predecessor.",
+      "nonvacuous_witness": "CheeseCut4D.lemmaK_alpha_add_beta_nonvacuous",
+      "lean_statement_sha256": "456c537248d6e354d8d4435eddf14c89bd2b4fbabbb3daeb3d2f2a69ff5ba426"
+    },
+    {
+      "claim_id": "helper_card_lowerBdry",
+      "informal_statement": "For every natural number n, `LowerBdry n` has exactly `n^4 - (n - 1)^4` elements, computed in ℕ with both subtractions truncated.",
+      "lean_theorem": "CheeseCut4D.card_lowerBdry",
+      "fidelity": "exact",
+      "justification": "A lower-boundary cell has some coordinate zero. For n = 0 the universe and the truncated difference are both empty or zero.",
+      "nonvacuous_witness": "CheeseCut4D.card_lowerBdry_nonvacuous",
+      "lean_statement_sha256": "9b4c87a9dc5cfaa154a7e724d8322f075884026a26fba3455bd995d3c6ae22a6"
+    },
+    {
+      "claim_id": "helper_card_upperBdry",
+      "informal_statement": "For every natural number n, `UpperBdry n` has exactly `n^4 - (n - 1)^4` elements, computed in ℕ with both subtractions truncated.",
+      "lean_theorem": "CheeseCut4D.card_upperBdry",
+      "fidelity": "exact",
+      "justification": "The top index is the natural predecessor. At n = 0 there is no cell for which the index could spuriously match.",
+      "nonvacuous_witness": "CheeseCut4D.card_upperBdry_nonvacuous",
+      "lean_statement_sha256": "3bd38cca37c67cc137a31ddc87471fa1b046e26c1706ff60b3279b16bcef0ebe"
+    },
+    {
+      "claim_id": "helper_minCoord_le",
+      "informal_statement": "For every natural number n, every cell z : Fin 4 → Fin n and every i : Fin 4, `minCoord z <= z i` as natural numbers.",
+      "lean_theorem": "CheeseCut4D.minCoord_le",
+      "fidelity": "exact",
+      "justification": "All four entries participate in the minimum. The comparison uses natural coordinate values.",
+      "nonvacuous_witness": "CheeseCut4D.minCoord_le_nonvacuous",
+      "lean_statement_sha256": "a6f54393e0e0fcae5f1429985671381ec8194cd6d9331524914a264603f93a8c"
+    },
+    {
+      "claim_id": "helper_exists_eq_minCoord",
+      "informal_statement": "For every natural number n and every cell z : Fin 4 → Fin n, there is i : Fin 4 with `z i = minCoord z` as natural numbers.",
+      "lean_theorem": "CheeseCut4D.exists_eq_minCoord",
+      "fidelity": "exact",
+      "justification": "The witness index lies in the four positions of the given cell, including cells where the minimum is tied.",
+      "nonvacuous_witness": "CheeseCut4D.exists_eq_minCoord_nonvacuous",
+      "lean_statement_sha256": "f8510cd02fd83790daaf33e72ce10e4b6511ee2bf822d6aee5c284da04b240e2"
+    },
+    {
+      "claim_id": "helper_le_maxCoord",
+      "informal_statement": "For every natural number n, every cell z : Fin 4 → Fin n and every i : Fin 4, `z i <= maxCoord z` as natural numbers.",
+      "lean_theorem": "CheeseCut4D.le_maxCoord",
+      "fidelity": "exact",
+      "justification": "Every natural coordinate value lies below or at the maximum of the same four entries.",
+      "nonvacuous_witness": "CheeseCut4D.le_maxCoord_nonvacuous",
+      "lean_statement_sha256": "7ef0b002b1ba3b9def0ca8f42e98a82006b18788d276b92f66d10c80bfb2329f"
+    },
+    {
+      "claim_id": "helper_exists_eq_maxCoord",
+      "informal_statement": "For every natural number n and every cell z : Fin 4 → Fin n, there is i : Fin 4 with `z i = maxCoord z` as natural numbers.",
+      "lean_theorem": "CheeseCut4D.exists_eq_maxCoord",
+      "fidelity": "exact",
+      "justification": "One of the four indices attains the maximum, with no uniqueness condition.",
+      "nonvacuous_witness": "CheeseCut4D.exists_eq_maxCoord_nonvacuous",
+      "lean_statement_sha256": "7cb9ff7bb9cf7302a1ee9d9952700e5c0a357f8d3fc229a345857f010ab5ffa2"
+    },
+    {
+      "claim_id": "helper_maxCoord_lt",
+      "informal_statement": "For every natural number n with 1 <= n and every cell z : Fin 4 → Fin n, `maxCoord z < n`.",
+      "lean_theorem": "CheeseCut4D.maxCoord_lt",
+      "fidelity": "exact",
+      "justification": "Each coordinate lies below n, hence so does the attained maximum. The stated n ≥ 1 is retained.",
+      "nonvacuous_witness": "CheeseCut4D.maxCoord_lt_nonvacuous",
+      "lean_statement_sha256": "539783c33bbe3fc0b37ea443b065ea62a833683cada52c1292e5c9b421804fd0"
+    },
+    {
+      "claim_id": "helper_diagStart_mem_lowerBdry",
+      "informal_statement": "For every natural number n and every cell z : Fin 4 → Fin n, `diagStart z` belongs to `LowerBdry n`.",
+      "lean_theorem": "CheeseCut4D.diagStart_mem_lowerBdry",
+      "fidelity": "exact",
+      "justification": "Subtracting the minimum is exact at every coordinate and gives zero at a minimizing coordinate.",
+      "nonvacuous_witness": "CheeseCut4D.diagStart_mem_lowerBdry_nonvacuous",
+      "lean_statement_sha256": "7067163a889646a31072884ead9e57dc9a1a7d7241194395ff68b62952150ab6"
+    },
+    {
+      "claim_id": "helper_diagEnd_mem_upperBdry",
+      "informal_statement": "For every natural number n, every proof hn of 1 <= n and every cell z : Fin 4 → Fin n, `diagEnd hn z` belongs to `UpperBdry n`.",
+      "lean_theorem": "CheeseCut4D.diagEnd_mem_upperBdry",
+      "fidelity": "exact",
+      "justification": "The shift is n−1 minus the maximum, a nonnegative difference. A maximizing coordinate reaches the top face.",
+      "nonvacuous_witness": "CheeseCut4D.diagEnd_mem_upperBdry_nonvacuous",
+      "lean_statement_sha256": "46b961f645784a16cf290de097acf1d78fc860c3ac84c6d2ae1f498b98e16d06"
+    },
+    {
+      "claim_id": "helper_diagStart_diagEnd",
+      "informal_statement": "For every natural number n, every proof hn of 1 <= n and every cell z0 in `LowerBdry n`, `diagStart (diagEnd hn z0) = z0`.",
+      "lean_theorem": "CheeseCut4D.diagStart_diagEnd",
+      "fidelity": "exact",
+      "justification": "The lower-boundary premise makes the initial minimum zero, so taking the start undoes the upward shift.",
+      "nonvacuous_witness": "CheeseCut4D.diagStart_diagEnd_nonvacuous",
+      "lean_statement_sha256": "25ab97d73065a50166ab27dc7fa97e911ba85c9ad13cb101267b5b22222590ac"
+    },
+    {
+      "claim_id": "helper_diagEnd_diagStart",
+      "informal_statement": "For every natural number n, every proof hn of 1 <= n and every cell z1 in `UpperBdry n`, `diagEnd hn (diagStart z1) = z1`.",
+      "lean_theorem": "CheeseCut4D.diagEnd_diagStart",
+      "fidelity": "exact",
+      "justification": "The upper-boundary premise makes the initial maximum n−1, so taking the end undoes the downward shift.",
+      "nonvacuous_witness": "CheeseCut4D.diagEnd_diagStart_nonvacuous",
+      "lean_statement_sha256": "77636b11775cef832853ee94056ae43273c6be6fca1e5e5ec3c9e1cd1c31917b"
+    },
+    {
+      "claim_id": "helper_diag_line_partition_4",
+      "informal_statement": "For every natural number n: (1) the set of all cells Fin 4 → Fin n equals the union of the sets `diagLine n z0` over z0 in `LowerBdry n`; (2) the sets `diagLine n z0` for distinct z0 in `LowerBdry n` are pairwise disjoint; and (3) for every v : Fin 4 → ℝ with `0 <= v i` for every i and `0 < v 0 + v 1 + v 2 + v 3`, every real t and every z0 in `LowerBdry n`, at most one cell z of `diagLine n z0` satisfies `Meets4 v t ↑z`.",
+      "lean_theorem": "CheeseCut4D.diag_line_partition_4",
+      "fidelity": "exact",
+      "justification": "All three conjuncts occur. Only the cut-per-line conjunct needs nonnegative weights and positive sum. Its bound is at most one.",
+      "nonvacuous_witness": "CheeseCut4D.diag_line_partition_4_nonvacuous",
+      "lean_statement_sha256": "2a5e6f1b4407a966f3ac12033256dddc64a9a7e94e8c4245baddf7b055b5953f"
+    },
+    {
+      "claim_id": "helper_diag_line_cut_identity",
+      "informal_statement": "For every natural number n with 1 <= n, every v : Fin 4 → ℝ with `0 < v i` for every i, and every real t with `IsGeneric4 n v t`, `cutCount4 n v t` plus the number of elements of `missedLower n v t` plus the number of elements of `missedUpper n v t` equals `n^4 - (n - 1)^4`, computed in ℕ with both subtractions truncated.",
+      "lean_theorem": "CheeseCut4D.diag_line_cut_identity",
+      "fidelity": "exact",
+      "justification": "Strict positivity and avoidance of prefix ties allow the two strict missed counts and the cut count to exhaust the lines.",
+      "nonvacuous_witness": "CheeseCut4D.diag_line_cut_identity_nonvacuous",
+      "lean_statement_sha256": "e05cd257f5f55b2142aba9c8176a9999e7d3b14bc72407b4a8e234ed761524e7"
+    },
+    {
+      "claim_id": "helper_lintegral_comp_mul_left_pos",
+      "informal_statement": "For every real a with 0 < a and every measurable f : ℝ → [0, ∞], `∫⁻ x, f (a * x)` over ℝ equals `ENNReal.ofReal (1 / a) * ∫⁻ y, f y` over ℝ.",
+      "lean_theorem": "CheeseCut4D.lintegral_comp_mul_left_pos",
+      "fidelity": "exact",
+      "justification": "The positive dilation gives inverse Jacobian 1/a in the extended nonnegative reals for every measurable integrand.",
+      "nonvacuous_witness": "CheeseCut4D.lintegral_comp_mul_left_pos_nonvacuous",
+      "lean_statement_sha256": "3fac6e1903ba66abda1234534ffb25417b7ddf7f54830a410f5e2f03ad43cb6b"
+    },
+    {
+      "claim_id": "helper_lintegral_unif_base",
+      "informal_statement": "For every real a with 0 < a and every measurable ψ : ℝ → [0, ∞], the lower Lebesgue integral of `u ↦ ψ (a * u)` over the closed interval [-1/2, 1/2] equals the lower Lebesgue integral over ℝ of `z ↦ ENNReal.ofReal (unifDensity a z) * ψ z`.",
+      "lean_theorem": "CheeseCut4D.lintegral_unif_base",
+      "fidelity": "exact",
+      "justification": "The source interval is closed and has length one. the scaled target integrates against the uniform density.",
+      "nonvacuous_witness": "CheeseCut4D.lintegral_unif_base_nonvacuous",
+      "lean_statement_sha256": "6a166bb94d8ff7242cb3f6de94468644e745e55297203604a5dea002d6e45c1b"
+    },
+    {
+      "claim_id": "helper_lintegral_unif_conv",
+      "informal_statement": "For every real a with 0 < a, every φ : ℝ → ℝ with `IsBddCompact φ` and every measurable ψ : ℝ → [0, ∞], the lower Lebesgue integral over u in the closed interval [-1/2, 1/2] of the lower Lebesgue integral over s in ℝ of `ENNReal.ofReal (φ s) * ψ (a * u + s)` equals the lower Lebesgue integral over z in ℝ of `ENNReal.ofReal (conv (unifDensity a) φ z) * ψ z`.",
+      "lean_theorem": "CheeseCut4D.lintegral_unif_conv",
+      "fidelity": "exact",
+      "justification": "A positive dilation and bounded compact density give the weighted sum law against every measurable extended nonnegative test function.",
+      "nonvacuous_witness": "CheeseCut4D.lintegral_unif_conv_nonvacuous",
+      "lean_statement_sha256": "c90d1ea999376735d50c372b7b748c920b72d3e90c4db31990cd6499175977e2"
+    },
+    {
+      "claim_id": "helper_volume_unit_cube_slab_le",
+      "informal_statement": "For every v : Fin 4 → ℝ with `0 < v i` for every i, every real M with 0 <= M such that `densityList [v 0, v 1, v 2, v 3] y <= M` for every real y, and all reals α and β, the Lebesgue volume of the set of u : Fin 4 → ℝ with `|u i| <= 1/2` for every i, `α < ∑ i, v i * u i` and `∑ i, v i * u i < β` is at most `ENNReal.ofReal ((β - α) * M)`.",
+      "lean_theorem": "CheeseCut4D.volume_unit_cube_slab_le",
+      "fidelity": "exact",
+      "justification": "The unit cube is closed and the slab is open. For reversed thresholds the slab is empty and the clipped bound is zero.",
+      "nonvacuous_witness": "CheeseCut4D.volume_unit_cube_slab_le_nonvacuous",
+      "lean_statement_sha256": "fcb8273db45f35fa355557fc6cf65289e5c531acdc2fbd91c19176ca935b626a"
+    },
+    {
+      "claim_id": "helper_volume_box_slab_le",
+      "informal_statement": "For every v : Fin 4 → ℝ with `0 < v i` for every i, every real M with 0 <= M such that `densityList [v 0, v 1, v 2, v 3] y <= M` for every real y, and all reals c, L, α, β with 0 < L, the Lebesgue volume of the set of x : Fin 4 → ℝ with `c - L/2 <= x i <= c + L/2` for every i, `α < ∑ i, v i * x i` and `∑ i, v i * x i < β` is at most `ENNReal.ofReal (L^3 * (β - α) * M)`.",
+      "lean_theorem": "CheeseCut4D.volume_box_slab_le",
+      "fidelity": "exact",
+      "justification": "The scaled cube has a common center coordinate c and positive side L. The factor is L³ and the slab is strict.",
+      "nonvacuous_witness": "CheeseCut4D.volume_box_slab_le_nonvacuous",
+      "lean_statement_sha256": "aa71be9218ebd0999210119ad932b3fe5eefbdd7f64653d39edc3b2fb810202a"
+    },
+    {
+      "claim_id": "helper_measure_hyperplane3_eq_zero",
+      "informal_statement": "For every p : Fin 3 → ℝ with `p j0 != 0` for some j0 : Fin 3 and every real c, the Lebesgue volume of the set of y : Fin 3 → ℝ with `p 0 * y 0 + p 1 * y 1 + p 2 * y 2 = c` is 0.",
+      "lean_theorem": "CheeseCut4D.measure_hyperplane3_eq_zero",
+      "fidelity": "exact",
+      "justification": "At least one nonzero coefficient excludes the identically zero linear form. The threshold is unrestricted.",
+      "nonvacuous_witness": "CheeseCut4D.measure_hyperplane3_eq_zero_nonvacuous",
+      "lean_statement_sha256": "5d0bf08dea4e0b95b6f5697a201e9f46bd3bc463b4647052c6e8527b04d51739"
+    },
+    {
+      "claim_id": "helper_measurableSet_lowerMissCont",
+      "informal_statement": "For every natural number h, every v : Fin 4 → ℝ, every real t and every l : Fin 4, `LowerMissCont h v t l` is a measurable set.",
+      "lean_theorem": "CheeseCut4D.measurableSet_lowerMissCont",
+      "fidelity": "exact",
+      "justification": "Measurability refers to the open three-box with its strict lower-miss inequality, for all parameters.",
+      "nonvacuous_witness": "CheeseCut4D.measurableSet_lowerMissCont_nonvacuous",
+      "lean_statement_sha256": "24c8adad0f03c76ccfe907b8f53e5f69b085822f237deb62ad93c2f370dd598e"
+    },
+    {
+      "claim_id": "helper_measurableSet_upperMissCont",
+      "informal_statement": "For every natural number h, every v : Fin 4 → ℝ, every real t and every l : Fin 4, `UpperMissCont h v t l` is a measurable set.",
+      "lean_theorem": "CheeseCut4D.measurableSet_upperMissCont",
+      "fidelity": "exact",
+      "justification": "Measurability includes the maximum-dependent upper-miss inequality, for all parameters.",
+      "nonvacuous_witness": "CheeseCut4D.measurableSet_upperMissCont_nonvacuous",
+      "lean_statement_sha256": "785efa71790ab89c496a35276f88fd729e2f0abc61b34bc2ba98004978b93992"
+    },
+    {
+      "claim_id": "helper_measurableSet_cutCont",
+      "informal_statement": "For every natural number h, every v : Fin 4 → ℝ, every real t and every l : Fin 4, `CutCont h v t l` is a measurable set.",
+      "lean_theorem": "CheeseCut4D.measurableSet_cutCont",
+      "fidelity": "exact",
+      "justification": "The cut region imposes both strict inequalities inside the open three-box, for all parameters.",
+      "nonvacuous_witness": "CheeseCut4D.measurableSet_cutCont_nonvacuous",
+      "lean_statement_sha256": "14711923de62ed7b08a06f2160d544637b70db8bbdaaa0e9855b42cd46c8477d"
+    },
+    {
+      "claim_id": "helper_volume_lowerMissCont",
+      "informal_statement": "For every natural number h, every v : Fin 4 → ℝ with `0 < v i` for every i, every real t and every l : Fin 4, the Lebesgue volume of `LowerMissCont h v t l` equals `ENNReal.ofReal (vol3Box h (dropCoord l v) (h * ((v 0 + v 1 + v 2 + v 3) - v l) - t))` with h cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.volume_lowerMissCont",
+      "fidelity": "exact",
+      "justification": "Dropping the chosen coordinate and reflecting in the box gives threshold h(W−vₗ)−t for the lower missed volume.",
+      "nonvacuous_witness": "CheeseCut4D.volume_lowerMissCont_nonvacuous",
+      "lean_statement_sha256": "05f816ef86e1732fabc78d8161e064978f88718ad98365af728fca35f8f4640b"
+    },
+    {
+      "claim_id": "helper_upper_facet_sum_eq",
+      "informal_statement": "For every natural number h, every v : Fin 4 → ℝ with `0 < v i` for every i, and every real t, writing W = v 0 + v 1 + v 2 + v 3 and casting h to ℝ, the sum over m : Fin 4 of `ENNReal.ofReal (vol3Box h (dropCoord m v) (t - W - h * v m))` equals the sum over l : Fin 4 of the Lebesgue volume of `UpperMissCont h v t l`, in [0, ∞].",
+      "lean_theorem": "CheeseCut4D.upper_facet_sum_eq",
+      "fidelity": "exact",
+      "justification": "Upper volumes agree after summing over all four facets. The threshold is t−W−hvₘ on the box side.",
+      "nonvacuous_witness": "CheeseCut4D.upper_facet_sum_eq_nonvacuous",
+      "lean_statement_sha256": "1a897d58742c00cc5f362792c1350208adbcf430de58d5fc77cae0942cd0a690"
+    },
+    {
+      "claim_id": "helper_vol_cutCont_sum_eq",
+      "informal_statement": "For every natural number h, every v : Fin 4 → ℝ with `0 < v i` for every i, and every real t, writing W = v 0 + v 1 + v 2 + v 3, casting h to ℝ and letting volUL be the sum over l : Fin 4 of `vol3Box h (dropCoord l v) (h * (W - v l) - t) + vol3Box h (dropCoord l v) (t - W - h * v l)`, the sum over l : Fin 4 of `(volume (CutCont h v t l)).toReal` equals `4h^3 - volUL`.",
+      "lean_theorem": "CheeseCut4D.vol_cutCont_sum_eq",
+      "fidelity": "exact",
+      "justification": "Each cut volume lies in the bounded h-box. The real sum is four full box volumes less both missed sums.",
+      "nonvacuous_witness": "CheeseCut4D.vol_cutCont_sum_eq_nonvacuous",
+      "lean_statement_sha256": "52b6874d7053a7b2e074652323eb281cadcd728785b2f81285e48ac18e66a227"
+    },
+    {
+      "claim_id": "helper_vol_Kprime_le_of_density_bound",
+      "informal_statement": "For every natural number h, every v : Fin 4 → ℝ with `0 < v i` for every i, every real t, and every real C with 0 <= C such that `densityList [v 0, v 1, v 2, v 3] y <= C / W` for every real y, where W = v 0 + v 1 + v 2 + v 3, letting (with h cast to ℝ) volUL be the sum over l : Fin 4 of `vol3Box h (dropCoord l v) (h * (W - v l) - t) + vol3Box h (dropCoord l v) (t - W - h * v l)`, we have `4h^3 - volUL <= C * (h + 1)^3` in ℝ.",
+      "lean_theorem": "CheeseCut4D.vol_Kprime_le_of_density_bound",
+      "fidelity": "exact",
+      "justification": "The density hypothesis is pointwise at every y with bound C/W. It controls the complementary volume by C(h+1)³.",
+      "nonvacuous_witness": "CheeseCut4D.vol_Kprime_le_of_density_bound_nonvacuous",
+      "lean_statement_sha256": "38c94582219337963f8960e36b608342334b0b9e9d1969f5dd892041a7059000"
+    },
+    {
+      "claim_id": "helper_theoremD_of_density_bound",
+      "informal_statement": "For every natural number h, every v : Fin 4 → ℝ with `0 < v i` for every i, every real t with `IsGeneric4 (h + 1) v t`, and every real C with 0 <= C such that `densityList [v 0, v 1, v 2, v 3] y <= C / (v 0 + v 1 + v 2 + v 3)` for every real y, `cutCount4 (h + 1) v t` cast to ℝ is at most `C * (h + 1)^3 + 6h^2 + 4h + 1` with h cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.theoremD_of_density_bound",
+      "fidelity": "exact",
+      "justification": "Genericity refers to size h+1, and the uniform density bound plus nonnegative C yields the asserted count correction 6h²+4h+1.",
+      "nonvacuous_witness": "CheeseCut4D.theoremD_of_density_bound_nonvacuous",
+      "lean_statement_sha256": "26efcc37b50a5b64facf3c4cfeddf2d597fceae29ea34d4d930db6a79fb670e8"
+    },
+    {
+      "claim_id": "helper_theoremD_4D_upper_bound",
+      "informal_statement": "For every natural number n with 1 <= n, every v : Fin 4 → ℝ with `IsNormal4 v` and every real t, `cutCount4 n v t` cast to ℝ is at most `(8/3)n^3 + 6n^2 - 8n + 3` computed in ℝ with n cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.theoremD_4D_upper_bound",
+      "fidelity": "exact",
+      "justification": "The per-plane bound includes every nonzero normal, arbitrary offset and every n ≥ 1, with real polynomial correction 6n²−8n+3.",
+      "nonvacuous_witness": "CheeseCut4D.theoremD_4D_upper_bound_nonvacuous",
+      "lean_statement_sha256": "ec434ac9ee2e5e7ad3fcf7da6817bf579c0e83a89fd1a8e551731b2767ee87d4"
+    },
+    {
+      "claim_id": "helper_cutCount4_le_two_cube_of_half",
+      "informal_statement": "For every natural number n, every v : Fin 4 → ℝ with `0 <= v i` for every i, `0 < W` and `W / 2 <= v 3`, where W = v 0 + v 1 + v 2 + v 3, and every real t, `cutCount4 n v t <= 2 * n^3` in ℕ.",
+      "lean_theorem": "CheeseCut4D.cutCount4_le_two_cube_of_half",
+      "fidelity": "exact",
+      "justification": "Coordinate 3 must carry at least half the positive total. the other nonnegative entries may vanish. The bound is the natural number 2n³.",
+      "nonvacuous_witness": "CheeseCut4D.cutCount4_le_two_cube_of_half_nonvacuous",
+      "lean_statement_sha256": "357d545c6727a13612ea6847beccda7c624c94736aec9e3ce9a0ae2894987d56"
+    },
+    {
+      "claim_id": "helper_theoremE_4D_upper_bound",
+      "informal_statement": "For every natural number n with 1 <= n, every v : Fin 4 → ℝ with `IsNormal4 v` and every real t, `cutCount4 n v t` cast to ℝ is at most `(8/3)n^3 + 2n^2 + 24n - 22` computed in ℝ with n cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.theoremE_4D_upper_bound",
+      "fidelity": "exact",
+      "justification": "The per-plane bound uses 2n²+24n−22 and every nonzero normal for n ≥ 1.",
+      "nonvacuous_witness": "CheeseCut4D.theoremE_4D_upper_bound_nonvacuous",
+      "lean_statement_sha256": "fdbcb715a4dc76959b9ef74d7a01e9a5e31dfe2e1aca4205951eea6ed8355d81"
+    },
+    {
+      "claim_id": "helper_isBddCompact_integrable",
+      "informal_statement": "For every g : ℝ → ℝ with `IsBddCompact g`, g is integrable with respect to Lebesgue measure on ℝ.",
+      "lean_theorem": "CheeseCut4D.isBddCompact_integrable",
+      "fidelity": "exact",
+      "justification": "Measurability and a finite bound on a bounded support ensure integrability for Lebesgue measure.",
+      "nonvacuous_witness": "CheeseCut4D.isBddCompact_integrable_nonvacuous",
+      "lean_statement_sha256": "3a1e3536ba38eb1dd6720394c76cc10b980fc2272e2c7d9b6c2dfc0f4f22a74e"
+    },
+    {
+      "claim_id": "helper_unifDensity_isSU",
+      "informal_statement": "For every real a with 0 < a, `IsSU (unifDensity a)`.",
+      "lean_theorem": "CheeseCut4D.unifDensity_isSU",
+      "fidelity": "exact",
+      "justification": "The centered uniform density has all three properties: nonnegativity, evenness and decrease in absolute distance.",
+      "nonvacuous_witness": "CheeseCut4D.unifDensity_isSU_nonvacuous",
+      "lean_statement_sha256": "bd709800fc8e187bc66060bf7d3146e29240902cbc89f2cde4b8914f228f0b47"
+    },
+    {
+      "claim_id": "helper_unifDensity_isBddCompact",
+      "informal_statement": "For every real a with 0 < a, `IsBddCompact (unifDensity a)`.",
+      "lean_theorem": "CheeseCut4D.unifDensity_isBddCompact",
+      "fidelity": "exact",
+      "justification": "The positive-width uniform density is measurable, nonnegative, bounded and zero outside its finite radius.",
+      "nonvacuous_witness": "CheeseCut4D.unifDensity_isBddCompact_nonvacuous",
+      "lean_statement_sha256": "a92ba807e240ac14a37b815efa73847d0dce8cb98efd20fea536e21a8f0cc97d"
+    },
+    {
+      "claim_id": "helper_integral_unifDensity",
+      "informal_statement": "For every real a with 0 < a, `∫ x, unifDensity a x = 1` (Lebesgue integral over ℝ).",
+      "lean_theorem": "CheeseCut4D.integral_unifDensity",
+      "fidelity": "exact",
+      "justification": "Positive width gives height 1/a on an interval of length a, hence total mass one.",
+      "nonvacuous_witness": "CheeseCut4D.integral_unifDensity_nonvacuous",
+      "lean_statement_sha256": "041c2d304bf08bbffc1743dd29230edf94a29b0131ec71d86a0826c5b51b63e2"
+    },
+    {
+      "claim_id": "helper_conv_comm",
+      "informal_statement": "For all g, k : ℝ → ℝ (with no further hypotheses) and every real x, `conv g k x = conv k g x`.",
+      "lean_theorem": "CheeseCut4D.conv_comm",
+      "fidelity": "exact",
+      "justification": "The all-function claim uses the totalized Bochner integral. Reflection about x/2 exchanges the integrands and preserves integrability status.",
+      "nonvacuous_witness": "CheeseCut4D.conv_comm_nonvacuous",
+      "lean_statement_sha256": "a888436ae65b7dbca878362781fb99d0c08f58986a5d34ec8c38323b03b9f102"
+    },
+    {
+      "claim_id": "helper_conv_isBddCompact",
+      "informal_statement": "For all g, k : ℝ → ℝ with `IsBddCompact g` and `IsBddCompact k`, `IsBddCompact (conv g k)`.",
+      "lean_theorem": "CheeseCut4D.conv_isBddCompact",
+      "fidelity": "exact",
+      "justification": "Both inputs have measurable bounded compact support in the sense of the defined predicate, and the output satisfies the same predicate.",
+      "nonvacuous_witness": "CheeseCut4D.conv_isBddCompact_nonvacuous",
+      "lean_statement_sha256": "0286f7251e76d845861bb027f130d5b548d523b448809284fdb888a0c350ef4b"
+    },
+    {
+      "claim_id": "helper_conv_assoc",
+      "informal_statement": "For all g, k, h : ℝ → ℝ with `IsBddCompact g`, `IsBddCompact k` and `IsBddCompact h`, and every real x, `conv (conv g k) h x = conv g (conv k h) x`.",
+      "lean_theorem": "CheeseCut4D.conv_assoc",
+      "fidelity": "exact",
+      "justification": "All three factors satisfy the bounded compact predicate, supporting pointwise equality of the two bracketings.",
+      "nonvacuous_witness": "CheeseCut4D.conv_assoc_nonvacuous",
+      "lean_statement_sha256": "630deedba16aea4f0a02d6080677cf433235cf9cdfaf78d8de498ab7e7db3c98"
+    },
+    {
+      "claim_id": "helper_densityList_isBddCompact",
+      "informal_statement": "For every nonempty list as of reals all of whose entries are positive, `IsBddCompact (densityList as)`.",
+      "lean_theorem": "CheeseCut4D.densityList_isBddCompact",
+      "fidelity": "exact",
+      "justification": "The list is explicitly nonempty and every one of its entries is positive.",
+      "nonvacuous_witness": "CheeseCut4D.densityList_isBddCompact_nonvacuous",
+      "lean_statement_sha256": "0b93f4b87d37dd64596b241bc8907c530a03276904e097ee1ab605ea66b75a16"
+    },
+    {
+      "claim_id": "helper_densityList_cons_cons",
+      "informal_statement": "For all reals a, b and every list rest of reals, `densityList (a :: b :: rest) = conv (unifDensity a) (densityList (b :: rest))` as functions ℝ → ℝ.",
+      "lean_theorem": "CheeseCut4D.densityList_cons_cons",
+      "fidelity": "exact",
+      "justification": "The recursion unfolds only for a list with at least two entries. the list tail after its second entry may be empty.",
+      "nonvacuous_witness": "CheeseCut4D.densityList_cons_cons_nonvacuous",
+      "lean_statement_sha256": "8c957f24a5640c08d0cdbe653699beb9d1b3abac3aadc82f722e22aa5b0c0d9b"
+    },
+    {
+      "claim_id": "helper_densityList_perm",
+      "informal_statement": "For all lists as, bs of reals such that bs is a permutation of as (`List.Perm as bs`) and every entry of as is positive, `densityList as = densityList bs` as functions ℝ → ℝ.",
+      "lean_theorem": "CheeseCut4D.densityList_perm",
+      "fidelity": "exact",
+      "justification": "The permutation relates both lists, and positivity on the first transfers to the second. Equality is functional.",
+      "nonvacuous_witness": "CheeseCut4D.densityList_perm_nonvacuous",
+      "lean_statement_sha256": "ac1f7c3162b6d0ea26e5a57f42674a76bfbcfb67e6f0d056589102a500e7ba33"
+    },
+    {
+      "claim_id": "helper_conv_scale",
+      "informal_statement": "For all g, k : ℝ → ℝ, every real c with 0 < c and every real y, `conv (fun x => g (x / c) / c) (fun x => k (x / c) / c) y = conv g k (y / c) / c`.",
+      "lean_theorem": "CheeseCut4D.conv_scale",
+      "fidelity": "exact",
+      "justification": "The positive scale occurs in both input densities and once outside the output. The statement uses totalized integration for arbitrary functions.",
+      "nonvacuous_witness": "CheeseCut4D.conv_scale_nonvacuous",
+      "lean_statement_sha256": "011b587c73438d430570d6b0b8f0f8bd2cce224a5b1e173bf12b3fe170696a52"
+    },
+    {
+      "claim_id": "helper_unifDensity_scale",
+      "informal_statement": "For all reals c and a with 0 < c (a arbitrary) and every real y, `unifDensity (c * a) y = unifDensity a (y / c) / c`.",
+      "lean_theorem": "CheeseCut4D.unifDensity_scale",
+      "fidelity": "exact",
+      "justification": "Only the scale must be positive. For nonpositive widths the formula still compares the defined functions.",
+      "nonvacuous_witness": "CheeseCut4D.unifDensity_scale_nonvacuous",
+      "lean_statement_sha256": "0d45a74bc9922a999cfddd94467430f13c078fc59e44d9003d351074748c7230"
+    },
+    {
+      "claim_id": "helper_densityList_scale",
+      "informal_statement": "For every real c with 0 < c, every list as of reals and every real y, `densityList (as.map (fun a => c * a)) y = densityList as (y / c) / c`.",
+      "lean_theorem": "CheeseCut4D.densityList_scale",
+      "fidelity": "exact",
+      "justification": "The same positive dilation applies to every list entry, including for the empty list whose density is identically zero.",
+      "nonvacuous_witness": "CheeseCut4D.densityList_scale_nonvacuous",
+      "lean_statement_sha256": "c04ab97861392a7441bf5bb14474d297e02f03121a61da90469959b9e311b898"
+    },
+    {
+      "claim_id": "helper_layerCake_real",
+      "informal_statement": "For all reals v and M with 0 <= v and v <= M, v equals the integral over the interval (0, M] (`Set.Ioc 0 M`, Lebesgue measure) of the function of lam that is 1 when lam < v and 0 otherwise.",
+      "lean_theorem": "CheeseCut4D.layerCake_real",
+      "fidelity": "exact",
+      "justification": "The integration set is (0,M] and the inequality in the indicator is strict. Endpoints do not affect the integral.",
+      "nonvacuous_witness": "CheeseCut4D.layerCake_real_nonvacuous",
+      "lean_statement_sha256": "2206af37072a5f9b23776487a9fe5380d626382d9753a2a36a8972d9049ce123"
+    },
+    {
+      "claim_id": "helper_superlevelRadius_nonneg",
+      "informal_statement": "For every g : ℝ → ℝ, every real R with 0 <= R such that `g x = 0` whenever `R < |x|`, and every real lam with 0 < lam, `0 <= superlevelRadius g lam` and `superlevelRadius g lam <= R`.",
+      "lean_theorem": "CheeseCut4D.superlevelRadius_nonneg",
+      "fidelity": "exact",
+      "justification": "Positive level and support radius bound the admissible nonnegative radii. The empty superlevel has real supremum zero.",
+      "nonvacuous_witness": "CheeseCut4D.superlevelRadius_nonneg_nonvacuous",
+      "lean_statement_sha256": "5cc3a1700a4d9edbff433d88b18ff6bb4a46de2e1d7e3ce917246ed65f496a9f"
+    },
+    {
+      "claim_id": "helper_su_superlevel_ae",
+      "informal_statement": "For every g : ℝ → ℝ with `IsSU g`, every real R with 0 <= R such that `g x = 0` whenever `R < |x|`, and every real lam with 0 < lam, the function that is 1 at x when `lam < g x` and 0 otherwise equals, almost everywhere with respect to Lebesgue measure on ℝ, the function that is 1 at x when `|x| <= superlevelRadius g lam` and 0 otherwise.",
+      "lean_theorem": "CheeseCut4D.su_superlevel_ae",
+      "fidelity": "exact",
+      "justification": "The superlevel indicator agrees almost everywhere with the closed centered interval indicator. This allows endpoint exceptions and the empty level case.",
+      "nonvacuous_witness": "CheeseCut4D.su_superlevel_ae_nonvacuous",
+      "lean_statement_sha256": "feb4f9f2483329b03dafe54078f4c946e5baeafedf29066cce2a162f64817f4d"
+    },
+    {
+      "claim_id": "helper_conv_symm_interval",
+      "informal_statement": "For all reals r and s with 0 <= r and 0 <= s and every real x, `conv` of the function equal to 1 at t when `|t| <= r` and 0 otherwise with the function equal to 1 at t when `|t| <= s` and 0 otherwise, at x, equals `max 0 (min (2r) (min (2s) (r + s - |x|)))`.",
+      "lean_theorem": "CheeseCut4D.conv_symm_interval",
+      "fidelity": "exact",
+      "justification": "The maximum with zero clips a negative overlap length. Zero radii are allowed and give zero length.",
+      "nonvacuous_witness": "CheeseCut4D.conv_symm_interval_nonvacuous",
+      "lean_statement_sha256": "6843a871b6c9b1f12548539195d2dd54107a778795d94415136df818b66f96b9"
+    },
+    {
+      "claim_id": "helper_conv_isSU",
+      "informal_statement": "For all g, k : ℝ → ℝ with `IsSU g`, `IsSU k`, `IsBddCompact g` and `IsBddCompact k`, `IsSU (conv g k)`.",
+      "lean_theorem": "CheeseCut4D.conv_isSU",
+      "fidelity": "exact",
+      "justification": "Closure requires the symmetry and bounded compact hypotheses for each input individually.",
+      "nonvacuous_witness": "CheeseCut4D.conv_isSU_nonvacuous",
+      "lean_statement_sha256": "544fb26c0916c84cf0be462cbfac76b2d6a6ce215e71d301b9f041669b5d0ef3"
+    },
+    {
+      "claim_id": "helper_densityList_isSU",
+      "informal_statement": "For every nonempty list as of reals all of whose entries are positive, `IsSU (densityList as)`.",
+      "lean_theorem": "CheeseCut4D.densityList_isSU",
+      "fidelity": "exact",
+      "justification": "Every entry is positive and at least one exists, so the resulting density is symmetric and radially nonincreasing.",
+      "nonvacuous_witness": "CheeseCut4D.densityList_isSU_nonvacuous",
+      "lean_statement_sha256": "1fd660038c0ca514db645143df08a3a32f6f3394ba799fcf0be31c91cdc5bbd9"
+    },
+    {
+      "claim_id": "helper_densityList_le_zero",
+      "informal_statement": "For every nonempty list as of reals all of whose entries are positive and every real y, `densityList as y <= densityList as 0`.",
+      "lean_theorem": "CheeseCut4D.densityList_le_zero",
+      "fidelity": "exact",
+      "justification": "The comparison is with the density at the origin for every evaluation point, not a claim about its sign.",
+      "nonvacuous_witness": "CheeseCut4D.densityList_le_zero_nonvacuous",
+      "lean_statement_sha256": "7e875bd11455ff6da0e06e85c8ba3a2c933a46cfa7ebcff2d4fb2dd4d08c165c"
+    },
+    {
+      "claim_id": "helper_twoWeight_density_eq",
+      "informal_statement": "For all reals b and c with 0 < b, 0 < c and c <= b, and every real y, `densityList [b, c] y = max 0 (min c ((b + c)/2 - |y|)) / (b * c)`.",
+      "lean_theorem": "CheeseCut4D.twoWeight_density_eq",
+      "fidelity": "exact",
+      "justification": "The second weight c is the smaller positive width. the clipped trapezoid divides by the positive product bc.",
+      "nonvacuous_witness": "CheeseCut4D.twoWeight_density_eq_nonvacuous",
+      "lean_statement_sha256": "92834beb7887379646200150b76bd54cb3ed59e458b4479f10378658d3678410"
+    },
+    {
+      "claim_id": "helper_integral_twoWeightDensity",
+      "informal_statement": "For all reals b, c and x with 0 < c, c <= b and 0 <= x, `∫ y in (-x)..x, densityList [b, c] y = twoWeightCdf (b + c) ((b - c)/2) x`.",
+      "lean_theorem": "CheeseCut4D.integral_twoWeightDensity",
+      "fidelity": "exact",
+      "justification": "Integrating from −x to x requires x ≥ 0. The CDF parameters are b+c and half the ordered difference.",
+      "nonvacuous_witness": "CheeseCut4D.integral_twoWeightDensity_nonvacuous",
+      "lean_statement_sha256": "52c610b2cdc42af3a042a982cc00072b255b9d70e42dab33b42ec4341cc28fb5"
+    },
+    {
+      "claim_id": "helper_twoWeightCdf_antitone",
+      "informal_statement": "For all reals s, δ', δ and x with 0 < s, 0 <= x, 0 <= δ', δ' <= δ and δ < s/2, `twoWeightCdf s δ x <= twoWeightCdf s δ' x`.",
+      "lean_theorem": "CheeseCut4D.twoWeightCdf_antitone",
+      "fidelity": "exact",
+      "justification": "At fixed sum and x, increasing imbalance decreases the CDF. The upper imbalance is strictly below half the sum.",
+      "nonvacuous_witness": "CheeseCut4D.twoWeightCdf_antitone_nonvacuous",
+      "lean_statement_sha256": "60de94ac96c416bd79feef0d3f5cdbcee163af448e96f9025ecb5036e55bdf06"
+    },
+    {
+      "claim_id": "helper_transfer_central_le",
+      "informal_statement": "For all reals b, c and ε with 0 < c, c <= b, 0 <= ε and ε <= (b - c)/2, and every list rest of reals all of whose entries are positive, `densityList (b :: c :: rest) 0 <= densityList ((b - ε) :: (c + ε) :: rest) 0`.",
+      "lean_theorem": "CheeseCut4D.transfer_central_le",
+      "fidelity": "exact",
+      "justification": "The transfer adds to the smaller weight and subtracts from the larger one, up to half the difference. The tail may be empty.",
+      "nonvacuous_witness": "CheeseCut4D.transfer_central_le_nonvacuous",
+      "lean_statement_sha256": "c463bf6e469f38d1f7d74600cd72b29a7449aa9936df88c1f4a337dba25b3aeb"
+    },
+    {
+      "claim_id": "helper_densityList_le_uniform",
+      "informal_statement": "For every natural number d with 2 <= d, every list as of reals of length d whose entries are all positive and sum to 1, and every real y, `densityList as y <= densityList (List.replicate d (1/d)) 0`, where 1/d is the real number 1 divided by d cast to ℝ and `List.replicate d (1/d)` is the list of d copies of 1/d.",
+      "lean_theorem": "CheeseCut4D.densityList_le_uniform",
+      "fidelity": "exact",
+      "justification": "The nonempty normalized list has specified length d ≥ 2 and total 1. the comparison evaluates equal weights at zero.",
+      "nonvacuous_witness": "CheeseCut4D.densityList_le_uniform_nonvacuous",
+      "lean_statement_sha256": "ed6d9c5a50a688e9ad63edbbc93b416764dbbe2be03148daa0a6484df3a78ee1"
+    },
+    {
+      "claim_id": "helper_theoremV_val_2",
+      "informal_statement": "`densityList [1/2, 1/2] 0 = 2` in ℝ.",
+      "lean_theorem": "CheeseCut4D.theoremV_val_2",
+      "fidelity": "exact",
+      "justification": "Two equal weights ½ give the central value 2 in real arithmetic.",
+      "lean_statement_sha256": "e3efbaba6a5f78a8693dfffa640e3d4933d358bd0b933471727cf5cbe1b2387c"
+    },
+    {
+      "claim_id": "helper_densityList_one_one",
+      "informal_statement": "For every real y, `densityList [1, 1] y = max 0 (1 - |y|)`.",
+      "lean_theorem": "CheeseCut4D.densityList_one_one",
+      "fidelity": "exact",
+      "justification": "For unit weights the triangular profile is clipped at zero outside the interval from −1 to 1.",
+      "nonvacuous_witness": "CheeseCut4D.densityList_one_one_nonvacuous",
+      "lean_statement_sha256": "b3df6c391d488fc23393873c80e311e00291aea5b8b605b556328f4b03109cd5"
+    },
+    {
+      "claim_id": "helper_theoremV_val_3",
+      "informal_statement": "`densityList [1/3, 1/3, 1/3] 0 = 9/4` in ℝ.",
+      "lean_theorem": "CheeseCut4D.theoremV_val_3",
+      "fidelity": "exact",
+      "justification": "Three equal weights ⅓ give the central value 9/4 in real arithmetic.",
+      "lean_statement_sha256": "157e213b369ee513d4312ef01e7b61b65ea294e5d9299476f5c711e023e8739b"
+    },
+    {
+      "claim_id": "helper_theoremV_val_4",
+      "informal_statement": "`densityList [1/4, 1/4, 1/4, 1/4] 0 = 8/3` in ℝ.",
+      "lean_theorem": "CheeseCut4D.theoremV_val_4",
+      "fidelity": "exact",
+      "justification": "Four equal weights ¼ give the central value 8/3 in real arithmetic.",
+      "lean_statement_sha256": "39b38a55601e5c0346b03430be385dbb04e47c8ba4a9fdae3f0e6630b3a71c97"
+    },
+    {
+      "claim_id": "helper_theoremV_bound_2",
+      "informal_statement": "For all reals a and b with 0 < a and 0 < b and every real y, `densityList [a, b] y <= 2 / (a + b)`.",
+      "lean_theorem": "CheeseCut4D.theoremV_bound_2",
+      "fidelity": "exact",
+      "justification": "The bound holds at every real y and scales inversely with the sum of the two positive widths.",
+      "nonvacuous_witness": "CheeseCut4D.theoremV_bound_2_nonvacuous",
+      "lean_statement_sha256": "bd1a9b75263833dcd93426ef56fd5b69c69e6139bac5359b7078889b5c1d9056"
+    },
+    {
+      "claim_id": "helper_theoremV_bound_3",
+      "informal_statement": "For all reals a, b and c with 0 < a, 0 < b and 0 < c and every real y, `densityList [a, b, c] y <= (9/4) / (a + b + c)`.",
+      "lean_theorem": "CheeseCut4D.theoremV_bound_3",
+      "fidelity": "exact",
+      "justification": "The constant 9/4 divides by the sum of all three positive widths for every y.",
+      "nonvacuous_witness": "CheeseCut4D.theoremV_bound_3_nonvacuous",
+      "lean_statement_sha256": "8626910184a21d3f6603be7b3d4fe416bbdc3de07942b97d20c997ee29fc76d9"
+    },
+    {
+      "claim_id": "helper_theoremV_4D_far_field",
+      "informal_statement": "For every v : Fin 4 → ℝ with `0 < v i` for every i and `v 0 / (v 0 + v 1 + v 2 + v 3) < 1/10`, and every real y, `densityList [v 0, v 1, v 2, v 3] y <= (5/2) / (v 0 + v 1 + v 2 + v 3)`.",
+      "lean_theorem": "CheeseCut4D.theoremV_4D_far_field",
+      "fidelity": "exact",
+      "justification": "The small component is specifically coordinate 0. Its relative weight is strictly below 1/10. the improved constant is 5/2.",
+      "nonvacuous_witness": "CheeseCut4D.theoremV_4D_far_field_nonvacuous",
+      "lean_statement_sha256": "d481d871d07879bf19ce35a91fe9927d4aee6688aed879b8c17727554ea92b4b"
+    },
+    {
+      "claim_id": "helper_secondOrderRatio_bounds",
+      "informal_statement": "For every natural number n with 4 <= n, `1 - 26/(3n) + 7/n^2 <= secondOrderRatio n` and `secondOrderRatio n <= 2 + 24/n - 22/n^2`, computed in ℝ with n cast to ℝ.",
+      "lean_theorem": "CheeseCut4D.secondOrderRatio_bounds",
+      "fidelity": "exact",
+      "justification": "Both ratio bounds use real division at n ≥ 4. All powers and products in the denominators are positive.",
+      "nonvacuous_witness": "CheeseCut4D.secondOrderRatio_bounds_nonvacuous",
+      "lean_statement_sha256": "09cad27f05c88e53b8849cdb716e414218dbf394b57b32ac854ea1bd1bb0187a"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.Ar",
+      "justification": "For fixed weights the clipped affine integrand is continuous on [0,h], including for a zero divisor under total real division. The interval integral exists."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.Ar",
+      "justification": "The subtraction in u−p₁x takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.Ar_closed_form",
+      "justification": "Both positive real weights are factors of the denominator, so their product is nonzero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.Ar_closed_form",
+      "justification": "The subtraction in the alternating ramp values and their shifted inputs takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.Ar_compl",
+      "justification": "The subtraction in h(p₁+p₂)−u takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.Ar_eq_double_integral",
+      "justification": "The integrand is a bounded measurable half-space indicator on a finite square. Its sections and their integrals are measurable and integrable, including at height zero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.Ar_sub_le_strip",
+      "justification": "The upper bound divides the real height by the maximum of two strictly positive weights."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.Ar_sub_le_strip",
+      "justification": "The subtraction in the area difference and u−W takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.CutCont",
+      "justification": "The subtraction in h−max(y) and t−W takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.F4",
+      "justification": "This is natural floor division by 3 after truncated subtraction and addition. Divisibility holds for positive n and the numerator at zero is 21."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.F4",
+      "justification": "At n=1, 11−26 truncates to 0 before adding 21. The natural numerator is 21. At n≥2, 8n²+3n≥38>26, so subtracting 26n is exact."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.F4_real_eq",
+      "justification": "The polynomial coefficients with denominator 3 are real quotients. All powers of the grid size in this polynomial are evaluated after conversion to ℝ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.F4_real_eq",
+      "justification": "The subtraction in the signed real polynomial takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.UpperBdry",
+      "justification": "The natural predecessor saturates at n=0, but there is no cell of the empty grid to pass the boundary test."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.UpperMissCont",
+      "justification": "The subtraction in h−max(y) and t−W takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.ar_trap_bound",
+      "justification": "The ratio divides by the maximum of two positive weights. The remaining numeric denominator is 8 in ℝ."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.ar_trap_bound",
+      "justification": "Positive weights make the area differentiable in its threshold. Composing with an affine function preserves continuity on the compact integration interval."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.ar_trap_bound",
+      "justification": "The subtraction in the integral minus the error takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.asymptotic_window",
+      "justification": "For the pointwise clauses n≥4 ensures that n, 3n and n² are nonzero reals. The cubic coefficient has denominator 3. The sequence at infinity is unaffected by its initial value."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.asymptotic_window",
+      "justification": "The subtraction in the normalized remainder and its bounds takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.card_box_sum_eq_4",
+      "justification": "The lower shell bound n≤s makes the index shift s−n exact before adding 3."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.card_lowerBdry",
+      "justification": "At n=0 the natural predecessor and both boundary cardinalities are zero. For every n its predecessor is at most n, so their fourth powers subtract exactly."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.card_upperBdry",
+      "justification": "At n=0 the natural predecessor and both boundary cardinalities are zero. For every n its predecessor is at most n, so their fourth powers subtract exactly."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.chordDown",
+      "justification": "The cap and ramp use total real division for all weights. The length and derivative applications assume positive weights. In continuity claims the denominators are fixed as the threshold varies, including at zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.chordDown",
+      "justification": "The subtraction in u−h max(p₁,p₂) takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.chordDown_bounds",
+      "justification": "The upper bound divides the real height by the maximum of two strictly positive weights."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.chordLen",
+      "justification": "The subtraction in the difference between the two chord ramps takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.chordLen_le",
+      "justification": "The upper bound divides the real height by the maximum of two strictly positive weights."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.chordUp",
+      "justification": "The cap and ramp use total real division for all weights. The length and derivative applications assume positive weights. In continuity claims the denominators are fixed as the threshold varies, including at zero."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.conv",
+      "justification": "The source explicitly defines convolution with the total Bochner integral, which assigns zero when the integrand is nonintegrable. Uniform-width applications have bounded, compactly supported integrable factors."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.conv_scale",
+      "justification": "The dilation c is a strictly positive real, so every division by c is exact real scaling."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.cutCount4_flip",
+      "justification": "The subtraction in t−nvₖ takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.cutCount4_le_diag_lines",
+      "justification": "The hypothesis n≥1 makes the predecessor exact. Its fourth power is at most n⁴, so the outer difference also agrees with ordinary subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.cutCount4_le_two_cube_of_half",
+      "justification": "The threshold is a real half of the total weight. Its only divisor is the constant 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.densityList_le_uniform",
+      "justification": "The constant entry is the real reciprocal of the list length d. The hypothesis d≥2 excludes zero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.densityList_scale",
+      "justification": "The dilation c is a strictly positive real, so every division by c is exact real scaling."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.diagEnd",
+      "justification": "A cell has maximum at most n−1 and the size is positive. Both differences in the common upward shift n−1−max are exact."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.diagStart",
+      "justification": "The minimum is at most the value in every position. Every component subtracts the minimum exactly."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.diag_line_cut_identity",
+      "justification": "The hypothesis n≥1 makes the predecessor exact. Its fourth power is at most n⁴, so the outer difference also agrees with ordinary subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.integral_max_linear",
+      "justification": "The real affine slope β in the denominator is strictly positive."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.integral_max_linear",
+      "justification": "The positive part of an affine function is continuous. Its integral exists between any finite endpoints, with the oriented sign for reversed endpoints."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.integral_twoWeightDensity",
+      "justification": "The imbalance divides by the real constant 2. Substitution s=b+c and δ=(b−c)/2 gives the CDF denominators b and bc, positive under 0<c≤b."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.integral_twoWeightDensity",
+      "justification": "The two positive-width uniforms produce a bounded continuous trapezoidal density. Its integral over [−x,x] is finite and equals zero for x=0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.integral_unifDensity",
+      "justification": "The positive-width density is a bounded indicator on a finite interval. Its ordinary integral is width times reciprocal width."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.lam1",
+      "justification": "Total real division gives the zero function when p=0. A negative fixed p is permitted by continuity. positive p is required for the geometric length identities."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.lam1_eq_diff",
+      "justification": "The real divisor p is strictly positive in both the length formula and its difference-of-ramps expression."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.lam1_eq_diff",
+      "justification": "The subtraction in the difference of two positive parts takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.lam1_eq_intervalIntegral",
+      "justification": "The strict linear sublevel set is measurable. Its indicator is integrable over the finite interval from 0 to h."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.lam_trap_bound",
+      "justification": "The real denominator 8pᵢ is positive by the inner weight hypothesis."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.lam_trap_bound",
+      "justification": "The clipped affine length is continuous on the interval because its weight is fixed and positive. Height zero gives a zero-length interval."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.lam_trap_bound",
+      "justification": "The subtraction in the integral minus the error takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.layerCake_real",
+      "justification": "The indicator of λ<v is measurable and bounded on (0,M], a set of finite measure."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.lemmaA_hyperplane_count",
+      "justification": "The half-integer offset is evaluated in ℝ with denominator 2, so a half-cell shift is retained."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.lemmaA_hyperplane_count",
+      "justification": "The natural predecessor is formed before the real cast and n≥4 keeps it exact in the normal and offset."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.lemmaG_ordered",
+      "justification": "The variable divisors are pᵢ and max(pₘ,pᵢ), both positive. Every numeric divisor 2, 8 or 16 is a nonzero real."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.lemmaG_ordered",
+      "justification": "The subtraction in the corrected volume minus the error takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.lemmaK_alpha_add_beta",
+      "justification": "Only the predecessor n−1 is calculated in ℕ, before casting. The size premise n≥1 prevents underflow. all differences of thresholds and weights are real."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.lemmaK_four_slabs",
+      "justification": "The subtraction in t minus its prefix sum takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.lemmaK_tail_form",
+      "justification": "Only the predecessor n−1 is calculated in ℕ, before casting. The size premise n≥1 prevents underflow. all differences of thresholds and weights are real."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.lintegral_comp_mul_left_pos",
+      "justification": "The reciprocal 1/a is real and positive by a>0. Conversion to extended nonnegative reals preserves it."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.lintegral_unif_base",
+      "justification": "The integration endpoints use real halves. The positive width a also guards the reciprocal used for the uniform density."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.lintegral_unif_conv",
+      "justification": "The integration endpoints use real halves. The positive width a also guards the reciprocal used for the uniform density."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.maxCutCount4",
+      "justification": "An axis normal at offset −1 realizes zero. Every count is a natural number at most n⁴, so the supremum is attained even at n=0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.maxCutCount4_le_theoremD",
+      "justification": "The polynomial coefficients with denominator 3 are real quotients. All powers of the grid size in this polynomial are evaluated after conversion to ℝ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.maxCutCount4_le_theoremD",
+      "justification": "The subtraction in the signed polynomial bounding the count takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.maxCutCount4_le_theoremE",
+      "justification": "The polynomial coefficients with denominator 3 are real quotients. All powers of the grid size in this polynomial are evaluated after conversion to ℝ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.maxCutCount4_le_theoremE",
+      "justification": "The subtraction in the signed polynomial bounding the count takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.meets4_iff_range",
+      "justification": "The subtraction in the dot product minus the negative-part sum takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.propositionS_4D",
+      "justification": "Every vᵢ is strictly positive. This guards all reciprocal weights, including the two terms outside the four errors. The divisors 8 and 16 are nonzero reals."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.propositionS_4D",
+      "justification": "The subtraction in the shifted thresholds and the volume correction takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.quadRamp",
+      "justification": "The half is evaluated in ℝ with a nonzero constant denominator 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.ramp_trap_bounds",
+      "justification": "The error ceiling β/8 divides by the fixed nonzero real 8."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.ramp_trap_bounds",
+      "justification": "The positive part of an affine function is continuous. Its integral exists between any finite endpoints, with the oriented sign for reversed endpoints."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.ramp_trap_bounds",
+      "justification": "The subtraction in the affine ramp argument and trapezoidal error takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.ramp_unit_trap",
+      "justification": "The knot α/β requires β≠0 and the hypothesis gives β>0. The endpoint average and error ceiling divide by 2 and 8 in ℝ."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.ramp_unit_trap",
+      "justification": "The positive part of an affine function is continuous. Its integral exists between any finite endpoints, with the oriented sign for reversed endpoints."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.ramp_unit_trap",
+      "justification": "The subtraction in the affine ramp argument and trapezoidal error takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.secondOrderRatio",
+      "justification": "The source specifies total real division, so the ratio at n=0 is zero. At positive n the denominator n² is positive. the asymptotic comparison uses n≥4."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.secondOrderRatio",
+      "justification": "The subtraction in the count minus its leading term takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.secondOrderRatio_bounds",
+      "justification": "For the pointwise clauses n≥4 ensures that n, 3n and n² are nonzero reals. The cubic coefficient has denominator 3. The sequence at infinity is unaffected by its initial value."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.secondOrderRatio_bounds",
+      "justification": "The subtraction in the signed terms in the ratio bounds takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.slabCount4",
+      "justification": "The subtraction in the lower slab threshold takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.sum_dropCoord",
+      "justification": "The subtraction in the weight sum minus its deleted component takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.sum_wHalf_eq_trapSum",
+      "justification": "The half is evaluated in ℝ with a nonzero constant denominator 2."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.superlevelRadius",
+      "justification": "The definition uses the specified real supremum. Positive level and finite support radius bound the set in both applications. Emptiness gives radius zero, and any extra point in the closed indicator has measure zero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.theoremD_4D_upper_bound",
+      "justification": "The polynomial coefficients with denominator 3 are real quotients. All powers of the grid size in this polynomial are evaluated after conversion to ℝ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.theoremD_4D_upper_bound",
+      "justification": "The subtraction in the signed polynomial bounding the count takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.theoremD_counting_step",
+      "justification": "The subtraction in the two reflected thresholds takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.theoremD_of_density_bound",
+      "justification": "The sum W of the four strictly positive real weights is strictly positive, including when C is zero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.theoremE_4D_upper_bound",
+      "justification": "The polynomial coefficients with denominator 3 are real quotients. All powers of the grid size in this polynomial are evaluated after conversion to ℝ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.theoremE_4D_upper_bound",
+      "justification": "The subtraction in the signed polynomial bounding the count takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.theoremV_4D_far_field",
+      "justification": "The weight sum dividing both the first coordinate and the bound is positive. The remaining divisors are fixed positive real constants 10 and 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.theoremV_bound_2",
+      "justification": "Each weight is strictly positive, so their sum is a positive real divisor. The numerical coefficient is evaluated in ℝ before division by that sum."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.theoremV_bound_3",
+      "justification": "Each weight is strictly positive, so their sum is a positive real divisor. The numerical coefficient is evaluated in ℝ before division by that sum."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.theoremV_bound_4",
+      "justification": "Each weight is strictly positive, so their sum is a positive real divisor. The numerical coefficient is evaluated in ℝ before division by that sum."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.theoremV_val_2",
+      "justification": "All reciprocals in the equal-weight list and all fractional central values use real numerals with positive constant denominators."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.theoremV_val_3",
+      "justification": "All reciprocals in the equal-weight list and all fractional central values use real numerals with positive constant denominators."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.theoremV_val_4",
+      "justification": "All reciprocals in the equal-weight list and all fractional central values use real numerals with positive constant denominators."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.three_dvd_F4_num",
+      "justification": "At n=1, 11−26 truncates to 0 before adding 21. The natural numerator is 21. At n≥2, 8n²+3n≥38>26, so subtracting 26n is exact."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.three_mul_F4",
+      "justification": "The subtraction in the integer cubic polynomial takes place in ℤ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.transfer_central_le",
+      "justification": "The maximum allowed transfer is the real half-difference, including zero for equal inputs."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.trapSum",
+      "justification": "The half is evaluated in ℝ with a nonzero constant denominator 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.twoWeightCdf",
+      "justification": "The piecewise function is total on arbitrary real arguments. Zero denominators use the declared convention. For positive ordered widths the two variable denominators simplify to the larger width and the product of widths."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.twoWeightCdf_antitone",
+      "justification": "For either imbalance e one has 0≤e<s/2, so s/2+e and (s/2−e)(s/2+e) are strictly positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.twoWeight_density_eq",
+      "justification": "The constant 2 and the product of positive widths bc are nonzero real divisors."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.unifDensity",
+      "justification": "At width zero the reciprocal is zero, even at x=0. For a negative width the support test always fails. The normalized density results require positive width."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.unifDensity_scale",
+      "justification": "The scale c is positive. a may vanish. In that case both widths are zero and the two sides are identically zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.upper_facet_sum_eq",
+      "justification": "The subtraction in t−W−hvₘ takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.vol3Box",
+      "justification": "On any compact range of thresholds the inner integrand is jointly continuous on a compact rectangle, hence uniformly continuous there. Integrating in one variable gives a continuous outer integrand on [0,h], also for fixed zero weights."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.vol3Box",
+      "justification": "The subtraction in c−p₀x takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.vol3Box_eq_measure",
+      "justification": "Every volume converted to a real number is bounded by h³ because its set lies inside the finite three-box. The infinity-to-zero convention cannot affect the value."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.vol_Kprime_le_of_density_bound",
+      "justification": "The sum W of the four strictly positive real weights is strictly positive, including when C is zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.vol_Kprime_le_of_density_bound",
+      "justification": "The subtraction in the reflected thresholds and volume difference takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CheeseCut4D.vol_cutCont_sum_eq",
+      "justification": "Every volume converted to a real number is bounded by h³ because its set lies inside the finite three-box. The infinity-to-zero convention cannot affect the value."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.vol_cutCont_sum_eq",
+      "justification": "The subtraction in the reflected thresholds and volume difference takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.volume_box_slab_le",
+      "justification": "Half widths use real division by 2. Unordered slab thresholds yield an empty slab and zero after applying the nonnegative-part conversion."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.volume_box_slab_le",
+      "justification": "The subtraction in the lower box endpoint and the slab width takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.volume_lowerMissCont",
+      "justification": "The subtraction in h(W−vₗ)−t takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.volume_unit_cube_slab_le",
+      "justification": "Half widths use real division by 2. Unordered slab thresholds yield an empty slab and zero after applying the nonnegative-part conversion."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.volume_unit_cube_slab_le",
+      "justification": "The subtraction in β−α takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.wHalf",
+      "justification": "The half is evaluated in ℝ with a nonzero constant denominator 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.weighted_facets_le_missed",
+      "justification": "The subtraction in the two real reflected thresholds takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.witness_n3_63",
+      "justification": "The half-integer offset is evaluated in ℝ with denominator 2, so a half-cell shift is retained."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CheeseCut4D.zo02_4D_sandwich",
+      "justification": "The polynomial coefficients with denominator 3 are real quotients. All powers of the grid size in this polynomial are evaluated after conversion to ℝ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CheeseCut4D.zo02_4D_sandwich",
+      "justification": "The subtraction in the signed polynomial bounding the count takes place in ℝ. Natural inputs appearing in these signed operations have already been cast. The lexical flag introduces no truncated difference."
+    }
+  ],
+  "external_hypotheses": []
+}
