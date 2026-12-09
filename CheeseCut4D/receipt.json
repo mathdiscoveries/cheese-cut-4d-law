@@ -1736,7 +1736,7 @@
     "CheeseCut4D/TheoremV1D.lean": "da7fb8dce8df6ca380f797c49b56ce0803138171c77f82c1bc477e8391a8c6a6",
     "CheeseCut4D/Window.lean": "8b958ac9f37f8710f7e01a1fc850f794899dcfa695b5df6dd3f666e00f84d733",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+    "lake-manifest.json": "32928fb2875b02a47441eea35656ae488b41a2ea02cb573793cc42d35c0b6ae6"
   },
   "per_file_code_signatures": {
     "CheeseCut4D.lean": {
@@ -2980,7 +2980,7 @@
   },
   "config_sha256": {
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lake-manifest.json": "32928fb2875b02a47441eea35656ae488b41a2ea02cb573793cc42d35c0b6ae6",
     "lakefile.toml": "6d3785a548919be683595852c540357bf37c5ad43f271b3587939bf4c81f4282"
   },
   "allow_native_decide": false,
@@ -8761,5 +8761,12 @@
         "statement": "(fun (x : Fin 3) => 1 / 2) ∈ CheeseCut4D.LowerMissCont 1 (fun (x : Fin 4) => 1) 1 0"
       }
     ]
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "32928fb2875b02a47441eea35656ae488b41a2ea02cb573793cc42d35c0b6ae6",
+      "reason": "manifest-name-sync"
+    }
   }
 }

@@ -14,9 +14,9 @@
       "path": "CheeseCut4D/receipt.json",
       "source_sha256": "7cba4be8b660e5c47b8122ca226c9ecea746851b85c195824e7d45099f178b88",
       "source_lines": 9093,
-      "reader_sha256": "7e811fd34ec609fed251ada85a0303ca48d62809bb42d96fd50d3314edb28e59",
-      "reader_lines": 8765,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "bd00b97314247291e6be8f04fb79d62bfd0260305c7104385a86ca6755b3cdbf",
+      "reader_lines": 8772,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
