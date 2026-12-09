@@ -33,7 +33,7 @@ sources:
     location: "Journal of the European Mathematical Society 25 (2023), 2863–2877"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Recounts the 3D cheese-cut origin and defines N^d(n) and V_d in ; Theorem 1.1 establishes N^d(n) = V_d n^{d-1}(1+o(1)) using lattice-basis well-positioning (Theorem 2.2, after Bárány and Vershik)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Recounts the 3D cheese-cut origin and defines N^d(n) and V_d in the introduction; Theorem 1.1 establishes N^d(n) = V_d n^{d-1}(1+o(1)) using lattice-basis well-positioning (Theorem 2.2, after Bárány and Vershik)."
   - title: "On the volume of hyperplane sections of a d-cube"
     authors:
       - "Iskander Aliev"
@@ -43,6 +43,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1 confirms Bárány and Frankl's conjecture that the diagonal normal attains V_d, via Busemann's theorem on the intersection body of the cube (Lemma 4) and a planar projection argument."
+  - title: "Peakedness of Distributions of Convex Combinations"
+    authors:
+      - "Frank Proschan"
+    id: "https://doi.org/10.1214/aoms/1177699798"
+    type: paper
+    location: "The Annals of Mathematical Statistics 36 (1965), no. 6, 1703–1706"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical probabilistic antecedent establishing peakedness inequalities for convex combinations of independent, identically distributed symmetric log-concave random variables (bibliographic metadata verified via Crossref). Theorem V's Robin Hood transfer and uniform-weight density maximality results specialize that peakedness phenomenon to uniform convolutions via a self-contained pure-kernel Lean 4 proof in this package, distinct from Proschan's earlier classical result."
 
 related_formalizations: []
 

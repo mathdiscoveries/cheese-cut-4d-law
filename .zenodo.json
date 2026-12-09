@@ -22,6 +22,11 @@
       "identifier": "https://mathdiscoveries.org/results/cheese-cut-4d-law",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1214/aoms/1177699798",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
