@@ -1,14 +1,270 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
     {
-      "path": ".zenodo.json",
-      "source_sha256": "22ae76ed73e5be225077cf53f2795db2473b877d9accd6192ce70aaa2e6d6776",
-      "source_lines": 28,
-      "reader_sha256": "659f8f41c318937aa73d8a91d05109af4ec11034a37567151d57b08b806eb530",
-      "reader_lines": 33,
-      "summary": "standalone reader metadata export"
+      "path": "CheeseCut4D/Defs.lean",
+      "source_sha256": "80836382ef053199b244466d476f41875f937aa0888a7e26acf6572f8499ff38",
+      "source_lines": 756,
+      "reader_sha256": "80836382ef053199b244466d476f41875f937aa0888a7e26acf6572f8499ff38",
+      "reader_lines": 756,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "866731a7160e33306bbbccafabb0019169893a1a8bfeecfbf3755dde6fb1edd1",
+      "dossier_code_sha256": "324f7bdb509ecd276b354ec4744eff2bea049ff4401a0aafb6d96e31b28682ca",
+      "dossier_doc_slots": [
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "mod_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "mod_doc"
+        ],
+        [
+          133,
+          false,
+          "mod_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "mod_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          515,
+          false,
+          "mod_doc"
+        ],
+        [
+          532,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CheeseCut4D/LowerBound.lean",
+      "source_sha256": "15bce3e98595c2e4c983aca5d97985fb9f27e858d9a46c7f4bf7d8e61e931c97",
+      "source_lines": 819,
+      "reader_sha256": "15bce3e98595c2e4c983aca5d97985fb9f27e858d9a46c7f4bf7d8e61e931c97",
+      "reader_lines": 819,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3e95ed62ff1e018bf75cba3f721b756aac8e0f53f20f85a93c22d5d7b7ea3c42",
+      "dossier_code_sha256": "5d0dfc35bc56c42aabb0395d2cfadf2fc14de9082af521a0138a262f8783e954",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "mod_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          511,
+          false,
+          "decl_doc"
+        ],
+        [
+          519,
+          false,
+          "mod_doc"
+        ],
+        [
+          519,
+          false,
+          "decl_doc"
+        ],
+        [
+          544,
+          false,
+          "decl_doc"
+        ],
+        [
+          598,
+          false,
+          "decl_doc"
+        ],
+        [
+          638,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "CheeseCut4D/fidelity.json",
@@ -28,11 +284,19 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "5418054d35114bffa99f1f2e53fdd8a911ff5178caacff7fde2848be96801545",
-      "source_lines": 24,
-      "reader_sha256": "95fc826a9b5c14ecf59a91afc1404b70b8d302a667493f1fb6c1f0e11c9a2ff3",
-      "reader_lines": 26,
+      "source_sha256": "7c3a3e33d241156fc0443eb888c16db52ead43f3f94d88671bba82873ef072f1",
+      "source_lines": 27,
+      "reader_sha256": "c38ad7058c58bd056e2ef3798da8423feef499176ca670cc52a704e550e8a409",
+      "reader_lines": 29,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "61acbe46164f0698bd69b9e4b06b10b346c35c4edacc0b5597e226ecf6eb8185",
+      "source_lines": 408,
+      "reader_sha256": "f5c4a7e8945f163038c82b652d2064350324d5f1d24bf223386437ecd4757f9a",
+      "reader_lines": 408,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "lake-manifest.json",

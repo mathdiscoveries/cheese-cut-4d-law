@@ -1,6 +1,6 @@
-# `CheeseCut4D` — Lean 4 + Mathlib Formalization of the 4D Cheese-Cut Law (Z4 / ZO02)
+# `CheeseCut4D` — Lean 4 + Mathlib Formalization of Explicit Two-Sided Bounds for the 4D Cheese-Cut Count $N^4(n)$
 
-Formalizes **Top-20 Rank #18 (`Z4-ZO02-4D-CheeseCut`)**: the 4-dimensional hypercube-slicing problem asking for the maximum number $N^4(n)$ of open unit 4-cubes of $[0, n]^4$ intersected by a single real hyperplane $\{x \in \mathbb{R}^4 : v \cdot x = t\}$ ($v \ne 0$).
+Formalizes explicit two-sided bounds for the 4-dimensional hypercube-slicing problem asking for the maximum number $N^4(n)$ of open unit 4-cubes of $[0, n]^4$ intersected by a single real hyperplane $\{x \in \mathbb{R}^4 : v \cdot x = t\}$ ($v \ne 0$).
 
 Every theorem in this library is **100% unconditionally proved over $\mathbb{R}^4$** using only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and zero external computational assumptions.
 
@@ -41,11 +41,11 @@ Every theorem in this library is **100% unconditionally proved over $\mathbb{R}^
 | [`TheoremV.lean`](TheoremV.lean) | 20 | 4D cube-slab density bridge (`volume_unit_cube_slab_le`, `volume_box_slab_le`), 12-sector upper-to-lower boundary volume transfer (`upper_facet_sum_eq`), diagonal shear bound (`vol_Kprime_le_of_density_bound`), unconditional **Theorem D** (`theoremD_4D_upper_bound`, `maxCutCount4_le_theoremD`), unconditional **Theorem E** (`cutCount4_le_two_cube_of_half`, `theoremE_4D_upper_bound`, `maxCutCount4_le_theoremE`), and **`zo02_4D_sandwich`**. |
 | [`Window.lean`](Window.lean) | 2 | Second-order ratio bounds (`secondOrderRatio_bounds`) and the asymptotic window (`asymptotic_window`). |
 | [`Verify.lean`](Verify.lean) | 144/144 | Prints `#print axioms` for every single public `theorem` and `lemma` in `CheeseCut4D`. |
-| [`Sanity.lean`](Sanity.lean) | 234 (not imported by `CheeseCut4D`) | Kernel sanity file: 134 non-vacuity witnesses for compared theorems with hypotheses, plus a positive and a negative test for each of the 50 specification definitions tracked by the local fidelity/sanity suite (`comparator.json` selects 143 theorems and 0 standalone definitions). |
+| [`Sanity.lean`](Sanity.lean) | 234 (not imported by `CheeseCut4D`) | Kernel sanity file: 134 hypothesis-satisfiability witnesses for compared theorems with hypotheses, plus a positive and a negative test for each of the 50 specification definitions tracked by the local fidelity/sanity suite (`comparator.json` selects 143 theorems and 0 standalone definitions). |
 
 ## Theorem Mapping
 
-| English Statement (`phase5/B-4D`, `phase5/B-cheese` §3.7, `phase6/C-4D`) | Lean Declaration | Status |
+| English Statement | Lean Declaration | Status |
 |---|---|---|
 | Exact open-cube hyperplane intersection criterion | `CheeseCut4D.meets4_iff_range`, `CheeseCut4D.meets4_iff_nonneg` | Unconditional over $\mathbb{R}^4$ |
 | WLOG $0 \le v_0 \le v_1 \le v_2 \le v_3$, $\sum v_i = 1$ | `CheeseCut4D.wlog_ordered_nonneg_4` | Unconditional over $\mathbb{R}^4$ |
@@ -67,7 +67,8 @@ Every theorem in this library is **100% unconditionally proved over $\mathbb{R}^
 ## Trust Boundary & Open Scope
 
 - **Zero external axioms / assumptions:** All 144 explicitly listed public theorems and lemmas in `CheeseCut4D` (including `F4_small_values` alongside the 143 theorems selected in `comparator.json`, while the local receipt separately tracks 50 specification definitions — `comparator.json` lists 143 compared theorems and 0 standalone definitions) depend exclusively on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), audited in [`Verify.lean`](Verify.lean).
-- **What remains open / external:** Matching upper bounds $N^4(n) \le F_4(n)$ for $n = 4, 5, 6, 7$ (`159, 322, 567, 910`) are reported in the companion preprint/archive as external C/Python hyperplane enumeration results outside this standalone Lean package (not replayed or certified by this repository), and exact equality $N^4(n) = F_4(n)$ for $n \ge 8$ remains an open conjecture (the unconditional Lean sandwich `zo02_4D_sandwich` pins down the leading term $\frac{8}{3} n^3$ exactly and narrows the $n^2$-coefficient gap to $[1, 2]$).
+- **What remains open:** Exact equality $N^4(n) = F_4(n)$ for $n \ge 4$ remains an open conjecture (Remark~13 of the companion preprint notes that unverified exact counts for $n \in \{4, \dots, 8\}$ are not claimed, and Section~4 states that no theorem in the preprint depends on external computation); the unconditional Lean sandwich `zo02_4D_sandwich` pins down the leading term $\frac{8}{3} n^3$ exactly and narrows the $n^2$-coefficient gap to $[1, 2]$.
+- **Provenance and review status:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
 ## Verification
 
