@@ -33,15 +33,18 @@ monotone differences — no Stieltjes integration or bounded-variation machinery
 
 * `ramp_trap_bounds`: exact trapezoid error bounds `0 ≤ T(r) - ∫ r ≤ β / 8` for a linear
   ramp `r(x) = max (α - β x) 0` (`β > 0`).
-* `lam_trap_bound`: Step 1–2 lower bound for the 2D weighted count `S₂(c'')`.
-* `ar_trap_bound`: Step 3 trapezoid lower bound for `Ar(c - p_o x)` via
-  `∫_0^{1/2} t (g'(s + 1/2 + t) - g'(s + 1/2 - t)) dt`.
-* `lemmaG_weighted_count`: **Lemma G** for arbitrary positive weights `(p_i, p_m, p_o)`.
+* `lam_trap_bound`: Step 2 trapezoid lower bound for `lam1 h p_i (c - p_m * x)` (`p_m, p_i > 0`).
+* `ar_trap_bound`: Step 3 trapezoid lower bound for `Ar h p_m p_i (c - p_o * x)`
+  (`p_o, p_m, p_i > 0`) via `∫_0^{1/2} t (g'(s + 1/2 + t) - g'(s + 1/2 - t)) dt`.
+* `lemmaG_ordered`: **Lemma G** for arbitrary positive weights `(p_o, p_m, p_i)`.
 * `vol3Box_eq_measure` & `vol3Box_perm`: identification of `vol3Box` with 3D Lebesgue volume
-  and symmetry under coordinate permutations.
-* `theoremD_counting_step`: `#A ≥ vol(U')` and `#A' ≥ vol(L')` (covering step of Theorem D).
-* `propositionS_4D`: **Proposition S**, pairing the 8 gained squares via the involution
-  `(0 1)(2 3)` and bounding each strip by `W * h / max(v_i, v_k)`.
+  and symmetry under coordinate permutations for positive weights (`∀ j, 0 < p j`).
+* `theoremD_counting_step`: `#A ≥ vol(U')` and `#A' ≥ vol(L')` (covering step of Theorem D, for
+  positive normal `v`).
+* `propositionS_4D`: **Proposition S**, pairing the 16 lower/upper facet `Ar` terms (weighted
+  by `1 / 2`) across the ordered pairs `(0, 2)`, `(0, 3)`, `(1, 2)`, `(1, 3)` and their
+  reversals `(2, 0)`, `(3, 0)`, `(2, 1)`, `(3, 1)` via `Ar_compl`, `Ar_sub_le_strip`, and
+  `Ar_symm` (bounding each pair below by `h² - W * h / max(v_i, v_k)`).
 -/
 
 @[expose] public section
@@ -122,7 +125,11 @@ lemma hasDerivAt_quadRamp (u : ℝ) : HasDerivAt quadRamp (max u 0) u := by
       simp [quadRamp, max_eq_left hx.le]
     simpa [max_eq_left hu.le] using h1.congr_of_eventuallyEq hev
 
-/-- 1D length function `lam h p_i u = min(h, max(u, 0) / p_i) = vol_1 {x ∈ [0, h] | p_i x < u}`. -/
+/-- Total 1D slice function `lam1 h p u = min(h, max(u, 0) / p)`. Under the positive-weight
+hypothesis `p > 0`, it equals the 1D sublevel-set length `∫ x in 0..h, 1[p * x < u]`
+(`lam1_eq_intervalIntegral`). Outside `p > 0` (for example `p = 0`, where `max u 0 / 0 = 0` in
+Lean so `lam1 h 0 u = 0`), this definition need not equal the geometric sublevel-set length,
+and `continuous_lam1` concerns this total Lean function. -/
 noncomputable def lam1 (h : ℕ) (p : ℝ) (u : ℝ) : ℝ :=
   min (h : ℝ) (max u 0 / p)
 
@@ -146,6 +153,8 @@ lemma lam1_nonneg {h : ℕ} {p : ℝ} (hp : 0 < p) (u : ℝ) : 0 ≤ lam1 h p u 
   unfold lam1
   exact le_min (Nat.cast_nonneg h) (div_nonneg (le_max_right _ _) hp.le)
 
+-- Note: continuity of the total Lean function `lam1 h p` for any `p : ℝ` (equals 1D
+-- geometric sublevel-set length only under `p > 0`; identically `0` at `p = 0`).
 lemma continuous_lam1 (h : ℕ) (p : ℝ) : Continuous (lam1 h p) := by
   unfold lam1
   exact continuous_const.min ((continuous_id.max continuous_const).div_const p)
@@ -210,7 +219,10 @@ lemma lam1_eq_intervalIntegral {h : ℕ} {p : ℝ} (hp : 0 < p) (u : ℝ) :
         simp [hpx]
       rw [hI1, hI2, add_zero]
 
-/-- 2D area function `Ar h p1 p2 u = ∫_0^h lam1 h p2 (u - p1 * x) dx`. -/
+/-- Total 2D iterated integral `Ar h p1 p2 u = ∫_0^h lam1 h p2 (u - p1 * x) dx`. Under the
+positive-weight hypotheses `p1 > 0` and `p2 > 0`, it equals the iterated integral of the 2D
+sublevel indicator on `[0, h]²` (`Ar_eq_double_integral`), i.e. the 2D sublevel area of
+`{(x, y) ∈ [0, h]² | p1 * x + p2 * y < u}`. -/
 noncomputable def Ar (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   ∫ x in (0 : ℝ)..(h : ℝ), lam1 h p2 (u - p1 * x)
 
@@ -238,8 +250,8 @@ lemma integral_max_linear {a b α β : ℝ} (hβ : 0 < β) :
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hcont.intervalIntegrable a b)]
   ring
 
-/-- Exact closed form of `Ar h p1 p2 u` as a 4-term quadratic ramp combination (manifestly
-symmetric in `p1` and `p2`). -/
+/-- For `p1 > 0` and `p2 > 0`, exact closed form of `Ar h p1 p2 u` as a 4-term quadratic ramp
+combination (manifestly symmetric in `p1` and `p2`). -/
 theorem Ar_closed_form {h : ℕ} {p1 p2 : ℝ} (hp1 : 0 < p1) (hp2 : 0 < p2) (u : ℝ) :
     Ar h p1 p2 u =
       (quadRamp u - quadRamp (u - (h : ℝ) * p1) - quadRamp (u - (h : ℝ) * p2) +
@@ -275,7 +287,7 @@ lemma Ar_symm {h : ℕ} {p1 p2 : ℝ} (hp1 : 0 < p1) (hp2 : 0 < p2) (u : ℝ) :
   rw [e]
   ring
 
-/-- Complement identity `Ar h p1 p2 (h*(p1+p2) - u) + Ar h p1 p2 u = h²`. -/
+/-- For `p1 > 0` and `p2 > 0`, complement identity `Ar h p1 p2 (h*(p1+p2) - u) + Ar h p1 p2 u = h²`. -/
 lemma Ar_compl {h : ℕ} {p1 p2 : ℝ} (_hp1 : 0 < p1) (hp2 : 0 < p2) (u : ℝ) :
     Ar h p1 p2 ((h : ℝ) * (p1 + p2) - u) + Ar h p1 p2 u = (h : ℝ) ^ 2 := by
   -- Use direct integral reflection x ↦ h - x and lam1(w) + lam1(h*p2 - w) = h
@@ -316,15 +328,20 @@ lemma Ar_compl {h : ℕ} {p1 p2 : ℝ} (_hp1 : 0 < p1) (hp2 : 0 < p2) (u : ℝ) 
   simp_rw [hlam_compl]
   simp [sq]
 
-/-- Rising half of `Ar'` (`L_up`). -/
+/-- Total rising-half helper `L_up`; represents the rising half of `Ar'` for `p1 > 0` and `p2 > 0`
+(`hasDerivAt_Ar`). -/
 noncomputable def chordUp (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   min ((h : ℝ) / max p1 p2) (max u 0 / (p1 * p2))
 
-/-- Falling half of `Ar'` (`L_down`). -/
+/-- Total falling-half helper `L_down`; represents the falling half of `Ar'` for `p1 > 0` and
+`p2 > 0` (`hasDerivAt_Ar`). -/
 noncomputable def chordDown (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   min ((h : ℝ) / max p1 p2) (max (u - (h : ℝ) * max p1 p2) 0 / (p1 * p2))
 
-/-- Derivative `Ar'(u) = chordUp(u) - chordDown(u)`. -/
+/-- Total chord-length helper `chordUp h p1 p2 u - chordDown h p1 p2 u`. Under the
+positive-weight hypotheses `p1 > 0` and `p2 > 0`, it equals the derivative `Ar'(u)`
+(`hasDerivAt_Ar`); outside that domain, `continuous_chordLen` concerns this total Lean function
+rather than a geometric chord derivative. -/
 noncomputable def chordLen (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   chordUp h p1 p2 u - chordDown h p1 p2 u
 
@@ -436,6 +453,8 @@ lemma hasDerivAt_Ar {h : ℕ} {p1 p2 : ℝ} (hp1 : 0 < p1) (hp2 : 0 < p2) (u : �
       max (u - (h : ℝ) * p1 - (h : ℝ) * p2) 0 := by linarith
   rw [← sub_div, hlin]
 
+-- Note: continuity of the total Lean function `chordLen h p1 p2` for any `p1, p2 : ℝ`
+-- (equals `Ar'(u)` under `p1 > 0` and `p2 > 0`).
 lemma continuous_chordLen (h : ℕ) (p1 p2 : ℝ) : Continuous (chordLen h p1 p2) := by
   unfold chordLen chordUp chordDown
   have c1 : Continuous (fun u : ℝ => min ((h : ℝ) / max p1 p2) (max u 0 / (p1 * p2))) :=
@@ -445,7 +464,8 @@ lemma continuous_chordLen (h : ℕ) (p1 p2 : ℝ) : Continuous (chordLen h p1 p2
     continuous_const.min (((continuous_id.sub continuous_const).max continuous_const).div_const _)
   exact c1.sub c2
 
-/-- Strip area bound: `Ar h p1 p2 u - Ar h p1 p2 (u - W) ≤ W * h / max p1 p2` for `W ≥ 0`. -/
+/-- Strip area bound: for `p1 > 0`, `p2 > 0`, and `W ≥ 0`,
+`Ar h p1 p2 u - Ar h p1 p2 (u - W) ≤ W * h / max p1 p2`. -/
 theorem Ar_sub_le_strip {h : ℕ} {p1 p2 W : ℝ} (hp1 : 0 < p1) (hp2 : 0 < p2) (hW : 0 ≤ W)
     (u : ℝ) :
     Ar h p1 p2 u - Ar h p1 p2 (u - W) ≤ W * ((h : ℝ) / max p1 p2) := by
@@ -562,7 +582,7 @@ theorem ramp_trap_bounds (h : ℕ) {α β : ℝ} (hβ : 0 < β) :
           have hcardr : (S.card : ℝ) ≤ 1 := by exact_mod_cast hcard
           nlinarith
 
-/-- Trapezoid lower bound for `f(x) = lam1 h p_i (c - p_m * x)`:
+/-- Trapezoid lower bound for `f(x) = lam1 h p_i (c - p_m * x)` with `p_m > 0` and `p_i > 0`:
 `trapSum h f ≥ ∫_0^h f - p_m / (8 * p_i)`. -/
 theorem lam_trap_bound (h : ℕ) {p_m p_i : ℝ} (hpm : 0 < p_m) (hpi : 0 < p_i) (c : ℝ) :
     (∫ x in (0 : ℝ)..(h : ℝ), lam1 h p_i (c - p_m * x)) - p_m / (8 * p_i) ≤
@@ -653,8 +673,8 @@ private lemma c1_unit_trap_eq {g g' : ℝ → ℝ} (s : ℝ)
   apply intervalIntegral.integral_congr
   intro t _; ring
 
-/-- Trapezoid lower bound for `g(x) = Ar h p_m p_i (c - p_o * x)`:
-`trapSum h g ≥ ∫_0^h g - (h / 8) * (p_o / max p_m p_i)`. -/
+/-- Trapezoid lower bound for `g(x) = Ar h p_m p_i (c - p_o * x)` with `p_o > 0`, `p_m > 0`,
+and `p_i > 0`: `trapSum h g ≥ ∫_0^h g - (h / 8) * (p_o / max p_m p_i)`. -/
 theorem ar_trap_bound (h : ℕ) {p_o p_m p_i : ℝ} (hpo : 0 < p_o) (hpm : 0 < p_m) (hpi : 0 < p_i)
     (c : ℝ) :
     (∫ x in (0 : ℝ)..(h : ℝ), Ar h p_m p_i (c - p_o * x)) -
@@ -760,7 +780,10 @@ theorem ar_trap_bound (h : ℕ) {p_o p_m p_i : ℝ} (hpo : 0 < p_o) (hpm : 0 < p
 
 /-! ### 3D Box Volume and Lemma G -/
 
-/-- 3D box volume `vol3Box h p c = ∫_0^h Ar h (p 1) (p 2) (c - p 0 * x) dx`. -/
+/-- Total 3D iterated integral `vol3Box h p c = ∫_0^h Ar h (p 1) (p 2) (c - p 0 * x) dx`. Under
+the positive-weight hypotheses `∀ j, 0 < p j`, it equals the 3D Lebesgue volume of
+`{x ∈ (0, h)³ | ∑ j, p j * x j < c}` (`vol3Box_eq_measure`) and is invariant under coordinate
+permutations (`vol3Box_perm`). -/
 noncomputable def vol3Box (h : ℕ) (p : Fin 3 → ℝ) (c : ℝ) : ℝ :=
   ∫ x in (0 : ℝ)..(h : ℝ), Ar h (p 1) (p 2) (c - p 0 * x)
 
@@ -791,7 +814,8 @@ def CutCont (h : ℕ) (v : Fin 4 → ℝ) (t : ℝ) (l : Fin 4) : Set (Fin 3 →
          ((h : ℝ) - max (y 0) (max (y 1) (y 2))) * (∑ i : Fin 4, v i) +
            ∑ j : Fin 3, dropCoord l v j * y j}
 
-/-- Step 1 (inner coordinate): exact lower bound `∑_{a=0}^h w_h(a) 1[p_i a < c'] ≥ lam1 h p_i c'`. -/
+/-- Step 1 (inner coordinate): for `p_i > 0`, exact lower bound
+`∑_{a=0}^h w_h(a) 1[p_i a < c'] ≥ lam1 h p_i c'`. -/
 lemma lemmaG_step1 (h : ℕ) {p_i : ℝ} (hpi : 0 < p_i) (c' : ℝ) :
     lam1 h p_i c' ≤
       ∑ a ∈ Finset.range (h + 1), if p_i * (a : ℝ) < c' then wHalf h a else 0 := by
@@ -981,7 +1005,7 @@ private lemma integral_Ioc_eq_intervalIntegral {a b : ℝ} (hab : a ≤ b) (f : 
     ∫ x in Set.Ioc a b, f x = ∫ x in a..b, f x :=
   (intervalIntegral.integral_of_le hab).symm
 
-/-- `Ar h p1 p2 c` equals the iterated integral of the 2D box indicator. -/
+/-- For `p1 > 0` and `p2 > 0`, `Ar h p1 p2 c` equals the iterated integral of the 2D box indicator. -/
 lemma Ar_eq_double_integral {h : ℕ} {p1 p2 : ℝ} (_hp1 : 0 < p1) (hp2 : 0 < p2) (c : ℝ) :
     Ar h p1 p2 c =
       ∫ x1 in (0 : ℝ)..(h : ℝ), ∫ x2 in (0 : ℝ)..(h : ℝ),
@@ -998,7 +1022,8 @@ lemma Ar_eq_double_integral {h : ℕ} {p1 p2 : ℝ} (_hp1 : 0 < p1) (hp2 : 0 < p
     constructor <;> intro h' <;> linarith
   simp [hiff]
 
-/-- `vol3Box h p c` equals the 3D Lebesgue volume of `{x ∈ (0, h)³ | ∑ j, p j * x j < c}`. -/
+/-- For positive weights `p` (`∀ j, 0 < p j`), `vol3Box h p c` equals the 3D Lebesgue volume of
+`{x ∈ (0, h)³ | ∑ j, p j * x j < c}`. -/
 theorem vol3Box_eq_measure {h : ℕ} {p : Fin 3 → ℝ} (hp : ∀ j, 0 < p j) (c : ℝ) :
     vol3Box h p c =
       (volume {x : Fin 3 → ℝ | (∀ j : Fin 3, 0 < x j ∧ x j < (h : ℝ)) ∧
@@ -1168,7 +1193,8 @@ theorem vol3Box_eq_measure {h : ℕ} {p : Fin 3 → ℝ} (hp : ∀ j, 0 < p j) (
     intervalIntegral.integral_nonneg hh (fun x _ => hAr_nn _)
   exact (ENNReal.toReal_ofReal hvol_nn).symm
 
-/-- `vol3Box h p c` is invariant under any permutation `σ : Equiv.Perm (Fin 3)` of `p`. -/
+/-- For positive weights `p` (`∀ j, 0 < p j`), `vol3Box h p c` is invariant under any permutation
+`σ : Equiv.Perm (Fin 3)` of `p`. -/
 theorem vol3Box_perm {h : ℕ} {p : Fin 3 → ℝ} (hp : ∀ j, 0 < p j)
     (σ : Equiv.Perm (Fin 3)) (c : ℝ) :
     vol3Box h (p ∘ σ) c = vol3Box h p c := by
@@ -1437,7 +1463,7 @@ theorem theoremD_counting_step (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v 
       _ ≤ ((missedUpper (h + 1) v t).card : ℝ) := by
           exact_mod_cast Finset.card_le_card hsub_all
 
-/-! ### Proposition S (4D Weighted-Facet & Involution Pairing Bound) -/
+/-! ### Proposition S (4D Weighted-Facet & Complement-Pair Bound) -/
 
 /-- `weightedCount3` is invariant under permuting its 3 coordinates. -/
 lemma weightedCount3_perm (h : ℕ) (p : Fin 3 → ℝ) (σ : Equiv.Perm (Fin 3)) (c : ℝ) :

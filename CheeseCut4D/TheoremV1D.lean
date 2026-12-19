@@ -34,14 +34,16 @@ hyperplane-section measure and includes normals with zero coordinates), with
 ZERO Brunn–Minkowski or Busemann intersection-body input — only 1D Lebesgue integration
 and convolution of symmetric unimodal densities:
 
-* `unifDensity a`: density `(1 / a) 1_{[-a/2, a/2]}` of `a U` (`U ~ Unif[-1/2, 1/2]`).
+* `unifDensity a`: density `(1 / a) 1_{[-a/2, a/2]}` of `a U` (`U ~ Unif[-1/2, 1/2]`) for `a > 0`.
 * `conv g k`: 1D convolution `(g * k)(x) = ∫ t, g t * k (x - t)`.
 * `densityList as`: iterated convolution of `unifDensity a` over positive weight lists `as`.
 * **Step 1 (`conv_isSU`, `densityList_isSU`, `densityList_le_zero`):** Wintner's theorem via
   layer-cake decomposition: convolution of two bounded compactly supported symmetric unimodal
   (SU) functions is SU, hence `f_a(y) ≤ f_a(0)` for all `y : ℝ`.
-* **Step 2 (`integral_twoWeightDensity`, `twoWeightCdf_antitone`):** Exact CDF `G(x; δ)` of
-  `b U₁ + c U₂` (`s = b + c`, `δ = (b - c) / 2`) is non-increasing in `δ ∈ [0, s / 2)`.
+* **Step 2 (`integral_twoWeightDensity`, `twoWeightCdf_antitone`):** Central probability
+  `G(x; s, δ) = P(|b U₁ + c U₂| ≤ x)` (CDF of `|b U₁ + c U₂|`, not of the signed sum
+  `b U₁ + c U₂`) on `b ≥ c > 0` and `x ≥ 0` (`s = b + c > 0`, `δ = (b - c) / 2 ∈ [0, s / 2)`)
+  is non-increasing in `δ ∈ [0, s / 2)`.
 * **Step 3 (`transfer_central_le`):** A Robin Hood transfer `(b, c) ↦ (b - ε, c + ε)`
   (`0 ≤ ε ≤ (b - c) / 2`) never lowers the central density `f_a(0)`.
 * **Step 4 (`densityList_le_uniform`):** For every `d ≥ 2` and positive weights `a` of length `d`
@@ -898,7 +900,8 @@ lemma twoWeight_density_eq {b c : ℝ} (hb : 0 < b) (hc : 0 < c) (hcb : c ≤ b)
   congr 2
   exact min_eq_right (le_trans (min_le_left _ _) hcb)
 
-/-- Exact integral `∫ y in (-x)..x, densityList [b, c] y = twoWeightCdf (b + c) ((b - c) / 2) x`. -/
+/-- For `b ≥ c > 0` and `x ≥ 0`, exact central probability `P(|b U₁ + c U₂| ≤ x)` (CDF of
+`|b U₁ + c U₂|`): `∫ y in (-x)..x, densityList [b, c] y = twoWeightCdf (b + c) ((b - c) / 2) x`. -/
 theorem integral_twoWeightDensity {b c x : ℝ} (hc : 0 < c) (hcb : c ≤ b) (hx : 0 ≤ x) :
     ∫ y in (-x)..x, densityList [b, c] y = twoWeightCdf (b + c) ((b - c) / 2) x := by
   have hb : 0 < b := lt_of_lt_of_le hc hcb

@@ -30,7 +30,10 @@ import Mathlib.Tactic.SplitIfs
 
 Defines the `n⁴` open unit 4-cubes of `[0, n]⁴` in `ℝ⁴`, hyperplanes meeting open cubes,
 the cut count `cutCount4`, the maximum cut count `maxCutCount4`, and the conjectured 4D
-cheese-cut law `F4(n) = (8n³ + 3n² - 26n + 21) / 3`.
+cheese-cut formula `F4 n = (8 * n ^ 3 + 3 * n ^ 2 - 26 * n + 21) / 3` (a total `ℕ` definition
+using truncating subtraction, which equals `7` at `n = 1` vs `2` for the signed polynomial, and
+matches the signed polynomial `(8n³ + 3n² - 26n + 21) / 3` for all `n ≥ 2` by `three_mul_F4` and
+`F4_real_eq`).
 
 Proves unconditionally over `ℝ`:
 * `meets4_iff_range` / `meets4_iff_nonneg`: exact open-interval characterization of when
@@ -93,7 +96,10 @@ noncomputable def cutCount4 (n : ℕ) (v : Fin 4 → ℝ) (t : ℝ) : ℕ :=
 noncomputable def maxCutCount4 (n : ℕ) : ℕ :=
   sSup {k | ∃ v : Fin 4 → ℝ, ∃ t : ℝ, IsNormal4 v ∧ cutCount4 n v t = k}
 
-/-- The 4D cheese-cut formula `F₄(n) = (8n³ + 3n² - 26n + 21) / 3`. -/
+/-- Total natural-number definition `F4 n = (8 * n ^ 3 + 3 * n ^ 2 - 26 * n + 21) / 3` using
+`ℕ` truncating subtraction and Euclidean division by `3`. At `n = 1`, `8 + 3 - 26` truncates to
+`0` so `F4 1 = 7`, whereas the signed polynomial `(8n³ + 3n² - 26n + 21) / 3` evaluates to `2`.
+The exact signed polynomial identities `three_mul_F4` and `F4_real_eq` are proved for `n ≥ 2`. -/
 def F4 (n : ℕ) : ℕ :=
   (8 * n ^ 3 + 3 * n ^ 2 - 26 * n + 21) / 3
 
@@ -116,7 +122,8 @@ theorem three_dvd_F4_num_int (n : ℤ) :
   · obtain ⟨k, rfl⟩ : ∃ k, n = 3 * k + 2 := ⟨n / 3, by omega⟩
     exact ⟨(3 * k + 1) * (3 * k + 2) * (k + 1), by ring⟩
 
-/-- For every natural number `n ≥ 1`, `3 ∣ (8n³ + 3n² - 26n + 21)` in `ℕ`. -/
+/-- For every natural number `n ≥ 1`, `3 ∣ (8 * n ^ 3 + 3 * n ^ 2 - 26 * n + 21)` in `ℕ`
+(with `ℕ` truncating subtraction: equal to the signed numerator for `n ≥ 2`, and `21` at `n = 1`). -/
 theorem three_dvd_F4_num (n : ℕ) (hn : 1 ≤ n) :
     3 ∣ (8 * n ^ 3 + 3 * n ^ 2 - 26 * n + 21) := by
   by_cases h1 : n = 1

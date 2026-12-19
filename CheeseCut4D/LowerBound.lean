@@ -30,8 +30,11 @@ Proves unconditionally over `ℝ⁴`:
 * Unconditional exact small values:
   - `maxCutCount4_1 : maxCutCount4 1 = 1`
   - `maxCutCount4_2 : maxCutCount4 2 = 15`
-  - `maxCutCount4_3 : maxCutCount4 3 = 63` (including the exact `n = 3` departure
-    `![1, 2, 2, 2], t = 21/2` giving 63 vs Lemma A's `![2, 2, 2, 3], t = 25/2` giving 62!)
+  - `maxCutCount4_3 : maxCutCount4 3 = 63` (paired with `witness_n3_63`, where
+    `![1, 2, 2, 2], t = 21/2` cuts 63 cells, exceeding `F4 3 = 62` proved in
+    `F4_small_values`; `lemmaA_hyperplane_count` covers `n ≥ 4`, and the separate finite count
+    of 62 for the `n = 3` plane `![2, 2, 2, 3], t = 25/2` is not proved as a separate theorem
+    in this module).
   - `lower_bound_small_4_to_7`: `159 ≤ maxCutCount4 4 ∧ 322 ≤ maxCutCount4 5 ∧ 567 ≤ maxCutCount4 6 ∧ 910 ≤ maxCutCount4 7`.
 -/
 

@@ -25,15 +25,16 @@ the 4D diagonal-line decomposition (`SlabAndDiag.lean`), Lemma G / Proposition S
 and Lemma A (`LowerBound.lean`) to prove 100% unconditionally over `ℝ⁴`:
 
 * **4D Cube-Slab Density Bridge (`volume_unit_cube_slab_le`, `volume_box_slab_le`):**
-  Iterated 1D `lintegral` Fubini + affine Haar scaling relates the 4D Lebesgue volume of
-  a cube-slab `{x ∈ [c - L/2, c + L/2]⁴ | α < v·x < β}` directly to `densityList [v₀,v₁,v₂,v₃]`.
+  For positive normal `v` (`∀ i, 0 < v i`) and side length `L > 0`, iterated 1D `lintegral`
+  Fubini + affine Haar scaling relates the 4D Lebesgue volume of a cube-slab
+  `{x ∈ [c - L/2, c + L/2]⁴ | α < v·x < β}` directly to `densityList [v₀,v₁,v₂,v₃]`.
 * **Upper-to-Lower Boundary Volume Transfer (`upper_facet_sum_eq`):**
-  Zero-matrix 12-sector fiberwise-translation transfer proving
-  `∑ m, vol3Box h (dropCoord m v) (t - W - h v_m) = ∑ l, volume (UpperMissCont h v t l)`.
+  For positive normal `v` (`∀ i, 0 < v i`), zero-matrix 12-sector fiberwise-translation transfer
+  proving `∑ m, ENNReal.ofReal (vol3Box h (dropCoord m v) (t - W - h v_m)) = ∑ l, volume (UpperMissCont h v t l)`.
 * **Diagonal Shear & `ε → 0⁺` Bound (`vol_Kprime_le_of_density_bound`):**
   Determinant-free proof (using fiberwise translation invariance rather than determinant
   computations; the invertible shear itself has determinant `1`) proving `4 h³ - volUL ≤ C (h + 1)³`
-  whenever `∀ y, densityList [v₀, v₁, v₂, v₃] y ≤ C / W`.
+  for positive normal `v` (`∀ i, 0 < v i`), `C ≥ 0`, and `∀ y, densityList [v₀, v₁, v₂, v₃] y ≤ C / W`.
 * **Unconditional Theorem D (`theoremD_4D_upper_bound`, `maxCutCount4_le_theoremD`):**
   For all `n ≥ 1`, `N⁴(n) ≤ (8/3) n³ + 6 n² - 8 n + 3`.
 * **Unconditional Theorem E (`theoremE_4D_upper_bound`, `maxCutCount4_le_theoremE`):**
@@ -488,7 +489,8 @@ lemma measurableSet_cutCont (h : ℕ) (v : Fin 4 → ℝ) (t : ℝ) (l : Fin 4) 
         (Finset.measurable_sum _ (fun j _ => measurable_const.mul (measurable_pi_apply j))))
   exact m1.inter (m2.inter m3)
 
-/-- `volume (LowerMissCont h v t l) = ENNReal.ofReal (vol3Box h (dropCoord l v) (h * (W - v l) - t))`. -/
+/-- For positive normal `v` (`∀ i, 0 < v i`),
+`volume (LowerMissCont h v t l) = ENNReal.ofReal (vol3Box h (dropCoord l v) (h * (W - v l) - t))`. -/
 lemma volume_lowerMissCont (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i) (t : ℝ) (l : Fin 4) :
     volume (LowerMissCont h v t l) =
       ENNReal.ofReal (vol3Box h (dropCoord l v) ((h : ℝ) * ((∑ i : Fin 4, v i) - v l) - t)) := by
@@ -634,6 +636,7 @@ private lemma sectorMap_measurePreserving (h : ℕ) (m' : Fin 3) :
   exact ⟨hT_meas, hmap⟩
 
 /-- **Upper-to-Lower Boundary Volume Transfer (`upper_facet_sum_eq`):**
+For positive normal `v` (`∀ i, 0 < v i`),
 `∑ m, ENNReal.ofReal (vol3Box h (dropCoord m v) (t - W - h v_m)) = ∑ l, volume (UpperMissCont h v t l)`. -/
 theorem upper_facet_sum_eq (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i) (t : ℝ) :
     let W := ∑ i : Fin 4, v i
@@ -910,7 +913,8 @@ theorem upper_facet_sum_eq (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i) (
 
 /-! ### Part 3: Partition of `(0, h)³` and Diagonal Shear Bound (`vol_Kprime_le_of_density_bound`) -/
 
-/-- Exact volume identity `∑ l, (volume (CutCont h v t l)).toReal = 4 * h³ - volUL`. -/
+/-- For positive normal `v` (`∀ i, 0 < v i`), exact volume identity
+`∑ l, (volume (CutCont h v t l)).toReal = 4 * h³ - volUL`. -/
 lemma vol_cutCont_sum_eq (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i) (t : ℝ) :
     let W := ∑ i : Fin 4, v i
     let volUL := ∑ l : Fin 4,
