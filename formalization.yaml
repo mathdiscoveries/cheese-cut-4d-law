@@ -74,17 +74,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Neighbouring 3D result; seen via search snippet and secondary summary in Barany-Frankl (2023) only, paywalled original journal text not read."
-  - title: "Discrete Geometry (Oberwolfach Report 30/2020): extended abstract 'Cells in the box and a hyperplane'"
+  - title: "Cells in the box and a hyperplane (extended abstract)"
     authors:
-      - "Karim A. Adiprasito"
-      - "Xavier Goaoc"
-      - "Günter Rote"
+      - "Imre Bárány"
     id: "https://doi.org/10.4171/OWR/2020/30"
     type: paper
-    location: "Oberwolfach Reports 30/2020, doi:10.4171/OWR/2020/30"
+    location: "In Discrete Geometry (hybrid meeting), Oberwolfach Reports 17 (2020), Report No. 30/2020, pp. 1477–1480, edited by Karim A. Adiprasito, Xavier Goaoc, and Günter Rote, doi:10.4171/OWR/2020/30"
     relationship: background
     author_endorsement: not-contacted
-    note: "Neighbouring Oberwolfach extended abstract summarizing N^3(n) = (9/4)n^2 + O(n), leading asymptotics of N^d(n) for d > 3, and exact values for d = 3, without d = 4 exact values or second-order terms."
+    note: "Extended abstract by Imre Bárány (reporting joint work with Péter Frankl) inside the Oberwolfach Report 30/2020 volume edited by K. A. Adiprasito, X. Goaoc, and G. Rote; summarizes N^3(n) = (9/4)n^2 + O(n), leading asymptotics of N^d(n) for d > 3, and exact values for d = 3, without d = 4 exact values or second-order terms."
 
 related_formalizations: []
 
@@ -405,4 +403,4 @@ alignment:
       informal: "Pointwise window for `secondOrderRatio n` for every `n ≥ 4`."
     - name: "asymptotic_window"
       informal: "Window for R(n) = (N^4(n) - (8/3)n^3)/n^2: for every integer n >= 4, 1 - 26/(3n) + 7/n^2 <= R(n) <= 2 + 24/n - 22/n^2; hence N^4(n) = (8/3)n^3 + O(n^2) and 1 <= liminf R(n) <= limsup R(n) <= 2"
-acknowledgements: "Built on Lean 4 and Mathlib; neighbouring results found in the full prior-work search: I. Bárány and P. Frankl, How (not) to cut your cheese (doi:10.1080/00029890.2021.1901463, 2021); Discrete Geometry, Oberwolfach Report 30/2020, extended abstract Cells in the box and a hyperplane (doi:10.4171/OWR/2020/30)."
+acknowledgements: "Built on Lean 4 and Mathlib; neighbouring results found in the full prior-work search: I. Bárány and P. Frankl, How (not) to cut your cheese (doi:10.1080/00029890.2021.1901463, 2021); I. Bárány (joint work with P. Frankl), extended abstract Cells in the box and a hyperplane, in Discrete Geometry (hybrid meeting), Oberwolfach Report 30/2020, pp. 1477–1480, eds. K. A. Adiprasito, X. Goaoc, and G. Rote (doi:10.4171/OWR/2020/30)."
