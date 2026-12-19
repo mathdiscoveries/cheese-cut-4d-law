@@ -327,11 +327,20 @@ theorem diag_line_partition_4 (n : ℕ) :
       ∀ z0 ∈ LowerBdry n, ((diagLine n z0).filter (fun (z : Fin 4 → Fin n) =>
         Meets4 v t (fun i => (z i : ℕ)))).card ≤ 1 := by sorry
 open Classical in
-/-- `A = {z ∈ LowerBdry n | t < v · z}`: diagonal lines passing entirely above the hyperplane. -/
+/-- Boundary filter `{z ∈ LowerBdry n | t < dot4 v z}` defined for arbitrary `v : Fin 4 → ℝ`
+and `t : ℝ`. Under a nonnegative normal with positive coordinate sum (`∀ i, 0 ≤ v i` and
+`0 < ∑ i, v i`, and in particular `∀ i, 0 < v i` in `diag_line_cut_identity`), these are the
+lower-boundary starting cells of diagonal lines passing entirely above the hyperplane
+(`t < v · z`); for normals with negative coordinates, cells in this filter can still be cut. -/
 noncomputable def missedLower (n : ℕ) (v : Fin 4 → ℝ) (t : ℝ) : Finset (Fin 4 → Fin n) :=
   (LowerBdry n).filter (fun z => t < dot4 v (fun i => (z i : ℕ)))
 open Classical in
-/-- `A' = {z ∈ UpperBdry n | v · z < t - W}`: diagonal lines passing entirely below the hyperplane. -/
+/-- Boundary filter `{z ∈ UpperBdry n | dot4 v z < t - ∑ i, v i}` defined for arbitrary
+`v : Fin 4 → ℝ` and `t : ℝ`. Under a nonnegative normal with positive coordinate sum
+(`∀ i, 0 ≤ v i` and `0 < ∑ i, v i`, and in particular `∀ i, 0 < v i` in
+`diag_line_cut_identity`), these are the upper-boundary ending cells of diagonal lines passing
+entirely below the hyperplane (`v · z + W < t`); for normals with negative coordinates, cells
+in this filter can still be cut. -/
 noncomputable def missedUpper (n : ℕ) (v : Fin 4 → ℝ) (t : ℝ) : Finset (Fin 4 → Fin n) :=
   (UpperBdry n).filter (fun z => dot4 v (fun i => (z i : ℕ)) < t - ∑ i, v i)
 /-- **Identity (7.1) (`diag_line_cut_identity`):** For `n ≥ 1`, `v > 0`, and generic `t`,
@@ -451,18 +460,21 @@ theorem Ar_symm {h : ℕ} {p1 p2 : ℝ} (hp1 : 0 < p1) (hp2 : 0 < p2) (u : ℝ) 
 /-- For `p1 > 0` and `p2 > 0`, complement identity `Ar h p1 p2 (h*(p1+p2) - u) + Ar h p1 p2 u = h²`. -/
 theorem Ar_compl {h : ℕ} {p1 p2 : ℝ} (_hp1 : 0 < p1) (hp2 : 0 < p2) (u : ℝ) :
     Ar h p1 p2 ((h : ℝ) * (p1 + p2) - u) + Ar h p1 p2 u = (h : ℝ) ^ 2 := by sorry
-/-- Total rising-half helper `L_up`; represents the rising half of `Ar'` for `p1 > 0` and `p2 > 0`
-(`hasDerivAt_Ar`). -/
+/-- Total nondecreasing ramp `L_up(u) = min(h / max p1 p2, max u 0 / (p1 * p2))`. For
+`p1 > 0` and `p2 > 0`, it rises linearly from `0` to the plateau `h / max p1 p2` and forms the
+positive term in `Ar'(u) = chordUp h p1 p2 u - chordDown h p1 p2 u` (`hasDerivAt_Ar`). -/
 noncomputable def chordUp (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   min ((h : ℝ) / max p1 p2) (max u 0 / (p1 * p2))
-/-- Total falling-half helper `L_down`; represents the falling half of `Ar'` for `p1 > 0` and
-`p2 > 0` (`hasDerivAt_Ar`). -/
+/-- Total nondecreasing shifted ramp
+`L_down(u) = min(h / max p1 p2, max (u - h * max p1 p2) 0 / (p1 * p2))`. For `p1 > 0` and
+`p2 > 0`, it is the nondecreasing term subtracted from `chordUp` to produce the falling branch
+of `Ar'(u) = chordUp h p1 p2 u - chordDown h p1 p2 u` (`hasDerivAt_Ar`). -/
 noncomputable def chordDown (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   min ((h : ℝ) / max p1 p2) (max (u - (h : ℝ) * max p1 p2) 0 / (p1 * p2))
 /-- Total chord-length helper `chordUp h p1 p2 u - chordDown h p1 p2 u`. Under the
-positive-weight hypotheses `p1 > 0` and `p2 > 0`, it equals the derivative `Ar'(u)`
-(`hasDerivAt_Ar`); outside that domain, `continuous_chordLen` concerns this total Lean function
-rather than a geometric chord derivative. -/
+positive-weight hypotheses `p1 > 0` and `p2 > 0`, `chordUp - chordDown` equals the derivative
+`Ar'(u)` (`hasDerivAt_Ar`); outside that domain, `continuous_chordLen` concerns this total Lean
+function rather than a geometric chord derivative. -/
 noncomputable def chordLen (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   chordUp h p1 p2 u - chordDown h p1 p2 u
 theorem chordDown_mono {h : ℕ} {p1 p2 : ℝ} (hp1 : 0 < p1) (hp2 : 0 < p2) :
@@ -590,7 +602,8 @@ theorem theoremD_counting_step (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v 
 /-- `weightedCount3` is invariant under permuting its 3 coordinates. -/
 theorem weightedCount3_perm (h : ℕ) (p : Fin 3 → ℝ) (σ : Equiv.Perm (Fin 3)) (c : ℝ) :
     weightedCount3 h (p ∘ σ) c = weightedCount3 h p c := by sorry
-/-- Weighted facet lower bounds for `missedLower` and `missedUpper`. -/
+/-- Weighted facet lower bounds for the boundary filters `missedLower` and `missedUpper`
+(valid for arbitrary `v : Fin 4 → ℝ` and `t : ℝ`). -/
 theorem weighted_facets_le_missed (h : ℕ) {v : Fin 4 → ℝ} (t : ℝ) :
     let W := ∑ i : Fin 4, v i
     (∑ l : Fin 4, weightedCount3 h (dropCoord l v) ((h : ℝ) * (W - v l) - t) ≤

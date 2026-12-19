@@ -114,7 +114,7 @@ fidelity:
 review:
   status: unchecked
   reviewers: []
-  notes: "Checked via CheeseCut4D/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. No separate automated or human review record is pinned in this repository beyond mechanical Lean verification. No human mathematician has yet refereed the proof."
+  notes: "Local Lean 4 kernel checking, CheeseCut4D/Verify.lean axiom checking (zero sorry, zero native_decide, standard axioms only), and local specification-comparison checks have completed and are recorded in CheeseCut4D/receipt.json (with subsequent comment-only docstring edits recertified against that kernel build); .github/workflows/palomar-preflight.yml is configured for preflight with no bundled completed workflow run receipt. Independent mechanical replay and automated editorial review in the Palomar submission pipeline are pending submission. No separate automated or human review record is pinned in this repository beyond local mechanical Lean verification. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CheeseCut4D"
@@ -216,7 +216,7 @@ alignment:
     - name: "weightedCount3_perm"
       informal: "`weightedCount3` is invariant under permuting its 3 coordinates."
     - name: "weighted_facets_le_missed"
-      informal: "Weighted facet lower bounds for `missedLower` and `missedUpper`."
+      informal: "Weighted facet lower bounds for the boundary filters `missedLower` and `missedUpper` (valid for arbitrary `v : Fin 4 → ℝ` and `t : ℝ`)."
     - name: "propositionS_4D"
       informal: "**Proposition S (`propositionS_4D`):** For `h ≥ 1`, `0 < v 0 ≤ v 1 ≤ v 2 ≤ v 3`, `W = ∑ v`, and generic `t`, writing `volUL = ∑ l, (vol3Box h (dropCoord l v) (h*(W - v l) - t) + vol3Box h (dropCoord l v) (t - W - h*v l))` (boundary-miss thresholds distinct from Lemma K): `cutCount4 (h+1) v t ≤ (4*h^3 - volUL) + 2*h^2 + 4*h + 1 + 2*h*W*(1/v 3 + 1/v 2) + 2*(E_0 + E_1 + E_2 + E_3)`."
     - name: "mem_simplexSet"
@@ -266,7 +266,7 @@ alignment:
     - name: "lemmaK_tail_form"
       informal: "**Lemma K (Tail Form):** For `n ≥ 1`, `v > 0`, and generic `t`, with `α_k = (n - 1)(W - v_k) - t_k` and `β_k = t_k - n v_k`, `cutCount4 n v t + ∑ k, (T_k(α_k) + T_k(β_k)) = 4 n³`."
     - name: "lemmaK_alpha_add_beta"
-      informal: "In Lemma K, `α_k + β_k = (n - 1) W - (2n - 1) v_k` is independent of the offset `t`."
+      informal: "In Lemma K (for `n ≥ 1` and arbitrary `v, t`), `α_k + β_k = (n - 1) W - (2n - 1) v_k` is independent of the offset `t`."
     - name: "card_lowerBdry"
       informal: "Formalized theorem `card_lowerBdry` ((n : ℕ) : (LowerBdry n).card = n ^ 4 - (n - 1) ^ 4)."
     - name: "card_upperBdry"

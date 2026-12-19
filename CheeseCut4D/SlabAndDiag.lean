@@ -25,11 +25,12 @@ Proves unconditionally over `ℝ⁴`:
 * `lemmaK_tail_form`: the complementary tail-count identity
   `cutCount4 n v t + ∑ k, (tailCount3 n (dropCoord k v) α_k + tailCount3 n (dropCoord k v) β_k) = 4 n³`
   with `α_k + β_k = (n - 1) W - (2n - 1) v_k` independent of `t`.
-* `diag_line_partition_4`: partition of `(Fin 4 → Fin n)` into `n⁴ - (n - 1)⁴` diagonal
-  lines parallel to `(1, 1, 1, 1)`; for any coordinatewise nonnegative normal `v ≥ 0` with
-  positive coordinate sum `∑ i, v i > 0`, each diagonal line is cut at most once.
-* `diag_line_cut_identity` (Identity (7.1)): for strictly positive normal `v > 0` (`∀ i, 0 < v i`)
-  and generic offset `t` (`IsGeneric4 n v t`),
+* `diag_line_partition_4`: for any `n : ℕ`, partition of `(Fin 4 → Fin n)` into
+  `n⁴ - (n - 1)⁴` diagonal lines parallel to `(1, 1, 1, 1)` (in `ℕ` subtraction: `0` at
+  `n = 0`, and `4n³ - 6n² + 4n - 1` for `n ≥ 1`); for any coordinatewise nonnegative normal
+  `v ≥ 0` with positive coordinate sum `∑ i, v i > 0`, each diagonal line is cut at most once.
+* `diag_line_cut_identity` (Identity (7.1)): for `n ≥ 1`, strictly positive normal `v > 0`
+  (`∀ i, 0 < v i`), and generic offset `t` (`IsGeneric4 n v t`),
   `cutCount4 n v t + (missedLower n v t).card + (missedUpper n v t).card = n⁴ - (n - 1)⁴`.
 * `cutCount4_le_diag_lines`: for every nonzero hyperplane `(v, t)` and `n ≥ 1`,
   `cutCount4 n v t ≤ n⁴ - (n - 1)⁴`.
@@ -750,12 +751,21 @@ theorem diag_line_partition_4 (n : ℕ) :
     omega
 
 open Classical in
-/-- `A = {z ∈ LowerBdry n | t < v · z}`: diagonal lines passing entirely above the hyperplane. -/
+/-- Boundary filter `{z ∈ LowerBdry n | t < dot4 v z}` defined for arbitrary `v : Fin 4 → ℝ`
+and `t : ℝ`. Under a nonnegative normal with positive coordinate sum (`∀ i, 0 ≤ v i` and
+`0 < ∑ i, v i`, and in particular `∀ i, 0 < v i` in `diag_line_cut_identity`), these are the
+lower-boundary starting cells of diagonal lines passing entirely above the hyperplane
+(`t < v · z`); for normals with negative coordinates, cells in this filter can still be cut. -/
 noncomputable def missedLower (n : ℕ) (v : Fin 4 → ℝ) (t : ℝ) : Finset (Fin 4 → Fin n) :=
   (LowerBdry n).filter (fun z => t < dot4 v (fun i => (z i : ℕ)))
 
 open Classical in
-/-- `A' = {z ∈ UpperBdry n | v · z < t - W}`: diagonal lines passing entirely below the hyperplane. -/
+/-- Boundary filter `{z ∈ UpperBdry n | dot4 v z < t - ∑ i, v i}` defined for arbitrary
+`v : Fin 4 → ℝ` and `t : ℝ`. Under a nonnegative normal with positive coordinate sum
+(`∀ i, 0 ≤ v i` and `0 < ∑ i, v i`, and in particular `∀ i, 0 < v i` in
+`diag_line_cut_identity`), these are the upper-boundary ending cells of diagonal lines passing
+entirely below the hyperplane (`v · z + W < t`); for normals with negative coordinates, cells
+in this filter can still be cut. -/
 noncomputable def missedUpper (n : ℕ) (v : Fin 4 → ℝ) (t : ℝ) : Finset (Fin 4 → Fin n) :=
   (UpperBdry n).filter (fun z => dot4 v (fun i => (z i : ℕ)) < t - ∑ i, v i)
 

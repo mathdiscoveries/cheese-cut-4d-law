@@ -20,9 +20,12 @@ import Mathlib.Tactic.Ring
 Proves unconditionally over `ℝ⁴`:
 * `card_sum_eq_3`: `#{z : Fin 3 → ℕ | ∑ i, z i = s} = Nat.choose (s + 2) 2`.
 * `card_sum_eq_4`: `#{z : Fin 4 → ℕ | ∑ i, z i = s} = Nat.choose (s + 3) 3`.
-* `card_box_sum_eq_4`: for `s < 2 * n`,
-  `#{z : Fin 4 → Fin n | ∑ i, (z i : ℕ) = s} = Nat.choose (s + 3) 3 - 4 * Nat.choose (s - n + 3) 3`
-  (when `n ≤ s`; and `Nat.choose (s + 3) 3` when `s < n`).
+* `card_box_sum_eq_4`: for `n ≤ s < 2 * n`,
+  `(boxLayer4 n s).card + 4 * Nat.choose (s - n + 3) 3 = Nat.choose (s + 3) 3`
+  (i.e. `#{z : Fin 4 → Fin n | ∑ i, (z i : ℕ) = s} = Nat.choose (s + 3) 3 - 4 * Nat.choose (s - n + 3) 3`).
+  Separately, for `s < n`, every `z : Fin 4 → ℕ` with `∑ i, z i = s` satisfies `z i < n`, so
+  the 4D box layer count reduces to the unrestricted simplex count `Nat.choose (s + 3) 3` from
+  `card_sum_eq_4` (a consequence used in `lemmaA_hyperplane_count`, not part of `card_box_sum_eq_4`).
 * `lemmaA_hyperplane_count`: for every `n ≥ 4`, the explicit hyperplane
   `v = ![(n - 1 : ℝ), (n - 1 : ℝ), (n - 1 : ℝ), (n : ℝ)]`, `t = 2 * n * (n - 1) + 1 / 2`
   meets exact `F4 n` open unit 4-cubes of `[0, n]⁴`.

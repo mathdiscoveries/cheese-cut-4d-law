@@ -27,9 +27,10 @@ import Mathlib.Tactic.SplitIfs
 /-!
 # Lemma G (Trapezoid Weighted Lattice-Point Lower Bound) and Proposition S (4D)
 
-Formalizes Section 3.7.3 of `phase5/B-cheese/report.md` unconditionally over `ℝ`, using
-pure elementary 1D calculus (`intervalIntegral`, integration by parts once, and telescoping
-monotone differences — no Stieltjes integration or bounded-variation machinery required):
+Formalizes the Lemma G trapezoid bound and Proposition S of the companion analysis
+unconditionally over `ℝ`, using pure elementary 1D calculus (`intervalIntegral`, integration by
+parts once, and telescoping monotone differences — no Stieltjes integration or bounded-variation
+machinery required):
 
 * `ramp_trap_bounds`: exact trapezoid error bounds `0 ≤ T(r) - ∫ r ≤ β / 8` for a linear
   ramp `r(x) = max (α - β x) 0` (`β > 0`).
@@ -328,20 +329,23 @@ lemma Ar_compl {h : ℕ} {p1 p2 : ℝ} (_hp1 : 0 < p1) (hp2 : 0 < p2) (u : ℝ) 
   simp_rw [hlam_compl]
   simp [sq]
 
-/-- Total rising-half helper `L_up`; represents the rising half of `Ar'` for `p1 > 0` and `p2 > 0`
-(`hasDerivAt_Ar`). -/
+/-- Total nondecreasing ramp `L_up(u) = min(h / max p1 p2, max u 0 / (p1 * p2))`. For
+`p1 > 0` and `p2 > 0`, it rises linearly from `0` to the plateau `h / max p1 p2` and forms the
+positive term in `Ar'(u) = chordUp h p1 p2 u - chordDown h p1 p2 u` (`hasDerivAt_Ar`). -/
 noncomputable def chordUp (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   min ((h : ℝ) / max p1 p2) (max u 0 / (p1 * p2))
 
-/-- Total falling-half helper `L_down`; represents the falling half of `Ar'` for `p1 > 0` and
-`p2 > 0` (`hasDerivAt_Ar`). -/
+/-- Total nondecreasing shifted ramp
+`L_down(u) = min(h / max p1 p2, max (u - h * max p1 p2) 0 / (p1 * p2))`. For `p1 > 0` and
+`p2 > 0`, it is the nondecreasing term subtracted from `chordUp` to produce the falling branch
+of `Ar'(u) = chordUp h p1 p2 u - chordDown h p1 p2 u` (`hasDerivAt_Ar`). -/
 noncomputable def chordDown (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   min ((h : ℝ) / max p1 p2) (max (u - (h : ℝ) * max p1 p2) 0 / (p1 * p2))
 
 /-- Total chord-length helper `chordUp h p1 p2 u - chordDown h p1 p2 u`. Under the
-positive-weight hypotheses `p1 > 0` and `p2 > 0`, it equals the derivative `Ar'(u)`
-(`hasDerivAt_Ar`); outside that domain, `continuous_chordLen` concerns this total Lean function
-rather than a geometric chord derivative. -/
+positive-weight hypotheses `p1 > 0` and `p2 > 0`, `chordUp - chordDown` equals the derivative
+`Ar'(u)` (`hasDerivAt_Ar`); outside that domain, `continuous_chordLen` concerns this total Lean
+function rather than a geometric chord derivative. -/
 noncomputable def chordLen (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   chordUp h p1 p2 u - chordDown h p1 p2 u
 
@@ -1490,7 +1494,8 @@ lemma weightedCount3_perm (h : ℕ) (p : Fin 3 → ℝ) (σ : Equiv.Perm (Fin 3)
     simpa [Fin.prod_univ_three, mul_assoc] using h1
   rw [hdot, hw]
 
-/-- Weighted facet lower bounds for `missedLower` and `missedUpper`. -/
+/-- Weighted facet lower bounds for the boundary filters `missedLower` and `missedUpper`
+(valid for arbitrary `v : Fin 4 → ℝ` and `t : ℝ`). -/
 lemma weighted_facets_le_missed (h : ℕ) {v : Fin 4 → ℝ} (t : ℝ) :
     let W := ∑ i : Fin 4, v i
     (∑ l : Fin 4, weightedCount3 h (dropCoord l v) ((h : ℝ) * (W - v l) - t) ≤
