@@ -17,7 +17,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Unconditional Lemma A Lower Bound (`N⁴(n) ≥ F₄(n)` for all `n ≥ 4`) and Exact Small Values
 
-Proves unconditionally over `ℝ⁴`:
+Proves lattice-layer counting lemmas over `ℕ` and unconditional 4D cheese-cut lower bounds and
+exact small values over `ℝ⁴`:
 * `card_sum_eq_3`: `#{z : Fin 3 → ℕ | ∑ i, z i = s} = Nat.choose (s + 2) 2`.
 * `card_sum_eq_4`: `#{z : Fin 4 → ℕ | ∑ i, z i = s} = Nat.choose (s + 3) 3`.
 * `card_box_sum_eq_4`: for `n ≤ s < 2 * n`,

@@ -2,7 +2,7 @@
 
 Formalizes explicit two-sided bounds for the 4-dimensional hypercube-slicing problem asking for the maximum number $N^4(n)$ of open unit 4-cubes of $[0, n]^4$ intersected by a single real hyperplane $\{x \in \mathbb{R}^4 : v \cdot x = t\}$ ($v \ne 0$).
 
-Every theorem in this library is **100% unconditionally proved over $\mathbb{R}^4$** using only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and zero external computational assumptions.
+The 4D cheese-cut results in this library are proved unconditionally over $\mathbb{R}^4$, supported by auxiliary integer/natural-number divisibility, 1D convolution-density, and 3D box-volume lemmas over $\mathbb{Z}$, $\mathbb{N}$, $\mathbb{R}$, and $\mathbb{R}^3$. Every listed theorem in the library is locally machine-checked in Lean 4 using only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and zero external computational assumptions.
 
 ## Headline Results Proved Unconditionally
 

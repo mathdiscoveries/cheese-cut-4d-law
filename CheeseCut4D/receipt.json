@@ -80,7 +80,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 497,
+      "line": 499,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.Ar_sub_le_strip",
       "snippet": "Ar h p1 p2 u - Ar h p1 p2 (u - W) ≤ W * ((h : ℝ) / max p1 p2)",
@@ -95,7 +95,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 497,
+      "line": 499,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.Ar_sub_le_strip",
       "snippet": "Ar h p1 p2 u - Ar h p1 p2 (u - W) ≤ W * ((h : ℝ) / max p1 p2)",
@@ -106,7 +106,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 554,
+      "line": 556,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.CutCont",
       "snippet": "((h : ℝ) - max (y 0) (max (y 1) (y 2))) * (∑ i : Fin 4, v i) +",
@@ -186,7 +186,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 547,
+      "line": 549,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.UpperMissCont",
       "snippet": "((h : ℝ) - max (y 0) (max (y 1) (y 2))) * (∑ i : Fin 4, v i) +",
@@ -197,7 +197,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 523,
+      "line": 525,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.ar_trap_bound",
       "snippet": "((h : ℝ) / 8) * (p_o / max p_m p_i) ≤",
@@ -225,7 +225,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 522,
+      "line": 524,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.ar_trap_bound",
       "snippet": "(∫ x in (0 : ℝ)..(h : ℝ), Ar h p_m p_i (c - p_o * x)) -",
@@ -236,7 +236,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 904,
+      "line": 906,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.asymptotic_window",
       "snippet": "1 - 26 / (3 * (n : ℝ)) + 7 / (n : ℝ) ^ 2 ≤ secondOrderRatio n ∧",
@@ -251,7 +251,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 904,
+      "line": 906,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.asymptotic_window",
       "snippet": "1 - 26 / (3 * (n : ℝ)) + 7 / (n : ℝ) ^ 2 ≤ secondOrderRatio n ∧",
@@ -304,7 +304,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 473,
+      "line": 475,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.chordDown",
       "snippet": "min ((h : ℝ) / max p1 p2) (max (u - (h : ℝ) * max p1 p2) 0 / (p1 * p2))",
@@ -319,7 +319,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 473,
+      "line": 475,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.chordDown",
       "snippet": "min ((h : ℝ) / max p1 p2) (max (u - (h : ℝ) * max p1 p2) 0 / (p1 * p2))",
@@ -330,7 +330,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 485,
+      "line": 487,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.chordDown_bounds",
       "snippet": "0 ≤ chordDown h p1 p2 u ∧ chordDown h p1 p2 u ≤ (h : ℝ) / max p1 p2",
@@ -345,7 +345,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 479,
+      "line": 481,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.chordLen",
       "snippet": "chordUp h p1 p2 u - chordDown h p1 p2 u",
@@ -356,7 +356,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 487,
+      "line": 489,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.chordLen_le",
       "snippet": "chordLen h p1 p2 u ≤ (h : ℝ) / max p1 p2",
@@ -371,7 +371,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 467,
+      "line": 468,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.chordUp",
       "snippet": "min ((h : ℝ) / max p1 p2) (max u 0 / (p1 * p2))",
@@ -399,7 +399,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 672,
+      "line": 674,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.conv_scale",
       "snippet": "conv (fun x => g (x / c) / c) (fun x => k (x / c) / c) y = conv g k (y / c) / c",
@@ -439,7 +439,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 868,
+      "line": 870,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.cutCount4_le_two_cube_of_half",
       "snippet": "(hW : 0 < ∑ i : Fin 4, v i) (hhalf : (∑ i : Fin 4, v i) / 2 ≤ v 3) (t : ℝ) :",
@@ -454,7 +454,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 732,
+      "line": 734,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.densityList_le_uniform",
       "snippet": "densityList as y ≤ densityList (List.replicate d (1 / (d : ℝ))) 0",
@@ -469,7 +469,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 676,
+      "line": 678,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.densityList_scale",
       "snippet": "∀ (as : List ℝ) (y : ℝ), densityList (as.map (c * ·)) y = densityList as (y / c) / c",
@@ -554,7 +554,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 713,
+      "line": 715,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.integral_twoWeightDensity",
       "snippet": "∫ y in (-x)..x, densityList [b, c] y = twoWeightCdf (b + c) ((b - c) / 2) x",
@@ -649,7 +649,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 516,
+      "line": 518,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.lam_trap_bound",
       "snippet": "(∫ x in (0 : ℝ)..(h : ℝ), lam1 h p_i (c - p_m * x)) - p_m / (8 * p_i) ≤",
@@ -677,7 +677,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 516,
+      "line": 518,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.lam_trap_bound",
       "snippet": "(∫ x in (0 : ℝ)..(h : ℝ), lam1 h p_i (c - p_m * x)) - p_m / (8 * p_i) ≤",
@@ -730,7 +730,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 567,
+      "line": 569,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.lemmaG_ordered",
       "snippet": "vol3Box h ![p_o, p_m, p_i] c + Ar h p_m p_i c / 2 + Ar h p_o p_i c / 2 -",
@@ -745,7 +745,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 567,
+      "line": 569,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.lemmaG_ordered",
       "snippet": "vol3Box h ![p_o, p_m, p_i] c + Ar h p_m p_i c / 2 + Ar h p_o p_i c / 2 -",
@@ -795,7 +795,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 768,
+      "line": 770,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.lintegral_comp_mul_left_pos",
       "snippet": "∫⁻ x : ℝ, f (a * x) = ENNReal.ofReal (1 / a) * ∫⁻ y : ℝ, f y",
@@ -810,7 +810,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 771,
+      "line": 773,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.lintegral_unif_base",
       "snippet": "∫⁻ u in Set.Icc (-(1 / 2 : ℝ)) (1 / 2 : ℝ), ψ (a * u) =",
@@ -825,7 +825,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 776,
+      "line": 778,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.lintegral_unif_conv",
       "snippet": "∫⁻ u in Set.Icc (-(1 / 2 : ℝ)) (1 / 2 : ℝ),",
@@ -856,7 +856,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 860,
+      "line": 862,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.maxCutCount4_le_theoremD",
       "snippet": "(maxCutCount4 n : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 6 * (n : ℝ) ^ 2 - 8 * (n : ℝ) + 3",
@@ -871,7 +871,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 860,
+      "line": 862,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.maxCutCount4_le_theoremD",
       "snippet": "(maxCutCount4 n : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 6 * (n : ℝ) ^ 2 - 8 * (n : ℝ) + 3",
@@ -882,7 +882,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 878,
+      "line": 880,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.maxCutCount4_le_theoremE",
       "snippet": "(maxCutCount4 n : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 2 * (n : ℝ) ^ 2 + 24 * (n : ℝ) - 22",
@@ -897,7 +897,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 878,
+      "line": 880,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.maxCutCount4_le_theoremE",
       "snippet": "(maxCutCount4 n : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 2 * (n : ℝ) ^ 2 + 24 * (n : ℝ) - 22",
@@ -919,7 +919,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 625,
+      "line": 627,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.propositionS_4D",
       "snippet": "let E0 := ((h : ℝ) / 8) * (v 2 / v 3) + v 2 / (16 * v 1) + ((2 * (h : ℝ) + 1) / 16) * (v 3 / v 1)",
@@ -934,7 +934,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 623,
+      "line": 625,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.propositionS_4D",
       "snippet": "(vol3Box h (dropCoord l v) ((h : ℝ) * (W - v l) - t) +",
@@ -960,7 +960,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 512,
+      "line": 514,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.ramp_trap_bounds",
       "snippet": "trapSum h r - ∫ x in (0 : ℝ)..(h : ℝ), r x ≤ β / 8",
@@ -988,7 +988,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 510,
+      "line": 512,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.ramp_trap_bounds",
       "snippet": "let r : ℝ → ℝ := fun x => max (α - β * x) 0",
@@ -999,7 +999,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 504,
+      "line": 506,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.ramp_unit_trap",
       "snippet": "0 ≤ (r (s : ℝ) + r ((s + 1 : ℕ) : ℝ)) / 2 - ∫ x in (s : ℝ)..((s + 1 : ℕ) : ℝ), r x ∧",
@@ -1027,7 +1027,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 503,
+      "line": 505,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.ramp_unit_trap",
       "snippet": "let r : ℝ → ℝ := fun x => max (α - β * x) 0",
@@ -1038,7 +1038,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 893,
+      "line": 895,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.secondOrderRatio",
       "snippet": "((maxCutCount4 n : ℝ) - (8 / 3 : ℝ) * (n : ℝ) ^ 3) / (n : ℝ) ^ 2",
@@ -1053,7 +1053,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 893,
+      "line": 895,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.secondOrderRatio",
       "snippet": "((maxCutCount4 n : ℝ) - (8 / 3 : ℝ) * (n : ℝ) ^ 3) / (n : ℝ) ^ 2",
@@ -1064,7 +1064,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 896,
+      "line": 898,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.secondOrderRatio_bounds",
       "snippet": "1 - 26 / (3 * (n : ℝ)) + 7 / (n : ℝ) ^ 2 ≤ secondOrderRatio n ∧",
@@ -1079,7 +1079,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 896,
+      "line": 898,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.secondOrderRatio_bounds",
       "snippet": "1 - 26 / (3 * (n : ℝ)) + 7 / (n : ℝ) ^ 2 ≤ secondOrderRatio n ∧",
@@ -1127,7 +1127,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 684,
+      "line": 686,
       "kind": "junk_value_api",
       "declaration": "CheeseCut4D.superlevelRadius",
       "api": "sSup",
@@ -1143,7 +1143,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 856,
+      "line": 858,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremD_4D_upper_bound",
       "snippet": "(cutCount4 n v t : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 6 * (n : ℝ) ^ 2 - 8 * (n : ℝ) + 3",
@@ -1158,7 +1158,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 856,
+      "line": 858,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.theoremD_4D_upper_bound",
       "snippet": "(cutCount4 n v t : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 6 * (n : ℝ) ^ 2 - 8 * (n : ℝ) + 3",
@@ -1169,7 +1169,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 596,
+      "line": 598,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.theoremD_counting_step",
       "snippet": "(∑ l : Fin 4, vol3Box h (dropCoord l v) ((h : ℝ) * (W - v l) - t) ≤",
@@ -1180,7 +1180,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 849,
+      "line": 851,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremD_of_density_bound",
       "snippet": "(hbd : ∀ y : ℝ, densityList [v 0, v 1, v 2, v 3] y ≤ C / (∑ i : Fin 4, v i)) :",
@@ -1195,7 +1195,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 874,
+      "line": 876,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremE_4D_upper_bound",
       "snippet": "(cutCount4 n v t : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 2 * (n : ℝ) ^ 2 + 24 * (n : ℝ) - 22",
@@ -1210,7 +1210,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 874,
+      "line": 876,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.theoremE_4D_upper_bound",
       "snippet": "(cutCount4 n v t : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 2 * (n : ℝ) ^ 2 + 24 * (n : ℝ) - 22",
@@ -1221,7 +1221,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 755,
+      "line": 757,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_4D_far_field",
       "snippet": "(hfar : v 0 / (∑ i : Fin 4, v i) < 1 / 10) (y : ℝ) :",
@@ -1236,7 +1236,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 745,
+      "line": 747,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_bound_2",
       "snippet": "densityList [a, b] y ≤ 2 / (a + b)",
@@ -1251,7 +1251,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 748,
+      "line": 750,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_bound_3",
       "snippet": "densityList [a, b, c] y ≤ (9 / 4) / (a + b + c)",
@@ -1266,7 +1266,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 751,
+      "line": 753,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_bound_4",
       "snippet": "densityList [v 0, v 1, v 2, v 3] y ≤ (8 / 3) / (∑ i : Fin 4, v i)",
@@ -1281,7 +1281,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 736,
+      "line": 738,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_val_2",
       "snippet": "theorem theoremV_val_2 : densityList [1 / 2, 1 / 2] 0 = 2",
@@ -1296,7 +1296,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 740,
+      "line": 742,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_val_3",
       "snippet": "theorem theoremV_val_3 : densityList [1 / 3, 1 / 3, 1 / 3] 0 = 9 / 4",
@@ -1311,7 +1311,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 742,
+      "line": 744,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_val_4",
       "snippet": "theorem theoremV_val_4 : densityList [1 / 4, 1 / 4, 1 / 4, 1 / 4] 0 = 8 / 3",
@@ -1351,7 +1351,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 725,
+      "line": 727,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.transfer_central_le",
       "snippet": "(hε0 : 0 ≤ ε) (hε : ε ≤ (b - c) / 2) (rest : List ℝ) (hrest : ∀ w ∈ rest, 0 < w) :",
@@ -1396,7 +1396,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 717,
+      "line": 719,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.twoWeightCdf_antitone",
       "snippet": "(hδ' : 0 ≤ δ') (hδle : δ' ≤ δ) (hδs : δ < s / 2) :",
@@ -1411,7 +1411,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 709,
+      "line": 711,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.twoWeight_density_eq",
       "snippet": "densityList [b, c] y = max 0 (min c ((b + c) / 2 - |y|)) / (b * c)",
@@ -1441,7 +1441,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 674,
+      "line": 676,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.unifDensity_scale",
       "snippet": "unifDensity (c * a) y = unifDensity a (y / c) / c",
@@ -1456,7 +1456,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 818,
+      "line": 820,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.upper_facet_sum_eq",
       "snippet": "∑ m : Fin 4, ENNReal.ofReal (vol3Box h (dropCoord m v) (t - W - (h : ℝ) * v m)) =",
@@ -1480,7 +1480,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 532,
+      "line": 534,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.vol3Box",
       "snippet": "∫ x in (0 : ℝ)..(h : ℝ), Ar h (p 1) (p 2) (c - p 0 * x)",
@@ -1491,7 +1491,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 583,
+      "line": 585,
       "kind": "junk_value_api",
       "declaration": "CheeseCut4D.vol3Box_eq_measure",
       "api": ".toReal",
@@ -1507,7 +1507,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 835,
+      "line": 837,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.vol_Kprime_le_of_density_bound",
       "snippet": "(hbd : ∀ y : ℝ, densityList [v 0, v 1, v 2, v 3] y ≤ C / (∑ i : Fin 4, v i)) :",
@@ -1522,7 +1522,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 838,
+      "line": 840,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.vol_Kprime_le_of_density_bound",
       "snippet": "(vol3Box h (dropCoord l v) ((h : ℝ) * (W - v l) - t) +",
@@ -1533,7 +1533,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 829,
+      "line": 831,
       "kind": "junk_value_api",
       "declaration": "CheeseCut4D.vol_cutCont_sum_eq",
       "api": ".toReal",
@@ -1549,7 +1549,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 827,
+      "line": 829,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.vol_cutCont_sum_eq",
       "snippet": "(vol3Box h (dropCoord l v) ((h : ℝ) * (W - v l) - t) +",
@@ -1560,7 +1560,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 794,
+      "line": 796,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.volume_box_slab_le",
       "snippet": "volume {x : Fin 4 → ℝ | (∀ i : Fin 4, c - L / 2 ≤ x i ∧ x i ≤ c + L / 2) ∧",
@@ -1575,7 +1575,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 794,
+      "line": 796,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.volume_box_slab_le",
       "snippet": "volume {x : Fin 4 → ℝ | (∀ i : Fin 4, c - L / 2 ≤ x i ∧ x i ≤ c + L / 2) ∧",
@@ -1586,7 +1586,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 812,
+      "line": 814,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.volume_lowerMissCont",
       "snippet": "ENNReal.ofReal (vol3Box h (dropCoord l v) ((h : ℝ) * ((∑ i : Fin 4, v i) - v l) - t))",
@@ -1597,7 +1597,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 785,
+      "line": 787,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.volume_unit_cube_slab_le",
       "snippet": "volume {u : Fin 4 → ℝ | (∀ i : Fin 4, |u i| ≤ 1 / 2) ∧",
@@ -1612,7 +1612,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 787,
+      "line": 789,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.volume_unit_cube_slab_le",
       "snippet": "ENNReal.ofReal ((β - α) * M)",
@@ -1638,7 +1638,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 609,
+      "line": 611,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.weighted_facets_le_missed",
       "snippet": "(∑ l : Fin 4, weightedCount3 h (dropCoord l v) ((h : ℝ) * (W - v l) - t) ≤",
@@ -1664,7 +1664,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 883,
+      "line": 885,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.zo02_4D_sandwich",
       "snippet": "(8 / 3 : ℝ) * (n : ℝ) ^ 3 + (n : ℝ) ^ 2 - (26 / 3 : ℝ) * (n : ℝ) + 7 ≤ (maxCutCount4 n : ℝ) ∧",
@@ -1679,7 +1679,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 883,
+      "line": 885,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.zo02_4D_sandwich",
       "snippet": "(8 / 3 : ℝ) * (n : ℝ) ^ 3 + (n : ℝ) ^ 2 - (26 / 3 : ℝ) * (n : ℝ) + 7 ≤ (maxCutCount4 n : ℝ) ∧",
@@ -1710,12 +1710,12 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CheeseCut4D/Sanity.lean",
   "source_files": 11,
-  "sources_sha256": "75a27289e4d4fb65f0a2a4fe3c37a5135536d36e7fbccdeb08fc1b07ab117a4d",
+  "sources_sha256": "7a91eadc219c7de95603aaacf6796366ed7dd4b5b68e37167710ffcec30f9908",
   "per_file_sha256": {
     "CheeseCut4D.lean": "79dc9aa7ad963d3abddb71e17e87688489ab728794c109cc42a1fdb53a338175",
     "CheeseCut4D/Defs.lean": "fb591c653964dc3ee7bbd6548f0fadc24662d538a4d7d7ef6370aa49631d734e",
-    "CheeseCut4D/LemmaG.lean": "dbeb29e0fd67fec39bd655f24f8ab729477cec35a93c31f2ef68a968aedd9c32",
-    "CheeseCut4D/LowerBound.lean": "de55be8ec6a9c8ee5f1d94b9516f8f8321538237fabd504555c141a6a4308602",
+    "CheeseCut4D/LemmaG.lean": "7e1aed05b8adc990a43e7d3f802c0ae6976606d9101a6f996fd2da0cce00e428",
+    "CheeseCut4D/LowerBound.lean": "9176f91d52c1f3a65b43ddba961e7364768d51435173e86563747a0f5504d14c",
     "CheeseCut4D/RealDefs.lean": "26b02c478e4c7dd57c801d8f8698d71bf3230efc68388531d5ad829be8bcb21f",
     "CheeseCut4D/Sanity.lean": "1dd2b9fe3fc1ad9706e68f19c41d2715444f6d675ee11c9a6b77cba7fcf977b9",
     "CheeseCut4D/SlabAndDiag.lean": "5e1735548071ba3ab3e1a306428b1f2e37974687abf6cf583212324f668bb3e7",
@@ -1728,8 +1728,8 @@
     "CheeseCut4D/Verify.lean": "dfba5d4dd5b9408990e3e0641e5337b5d1386d3aa40a7b11b1a4a1c781d6b390",
     "CheeseCut4D.lean": "79dc9aa7ad963d3abddb71e17e87688489ab728794c109cc42a1fdb53a338175",
     "CheeseCut4D/Defs.lean": "fb591c653964dc3ee7bbd6548f0fadc24662d538a4d7d7ef6370aa49631d734e",
-    "CheeseCut4D/LemmaG.lean": "dbeb29e0fd67fec39bd655f24f8ab729477cec35a93c31f2ef68a968aedd9c32",
-    "CheeseCut4D/LowerBound.lean": "de55be8ec6a9c8ee5f1d94b9516f8f8321538237fabd504555c141a6a4308602",
+    "CheeseCut4D/LemmaG.lean": "7e1aed05b8adc990a43e7d3f802c0ae6976606d9101a6f996fd2da0cce00e428",
+    "CheeseCut4D/LowerBound.lean": "9176f91d52c1f3a65b43ddba961e7364768d51435173e86563747a0f5504d14c",
     "CheeseCut4D/RealDefs.lean": "26b02c478e4c7dd57c801d8f8698d71bf3230efc68388531d5ad829be8bcb21f",
     "CheeseCut4D/SlabAndDiag.lean": "5e1735548071ba3ab3e1a306428b1f2e37974687abf6cf583212324f668bb3e7",
     "CheeseCut4D/TheoremV.lean": "55a20f5f887cd26d72b9a5593bc2e1a58024c3e640d2930d556a51be4ffab2b4",

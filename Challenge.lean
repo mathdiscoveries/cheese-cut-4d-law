@@ -460,15 +460,17 @@ theorem Ar_symm {h : ℕ} {p1 p2 : ℝ} (hp1 : 0 < p1) (hp2 : 0 < p2) (u : ℝ) 
 /-- For `p1 > 0` and `p2 > 0`, complement identity `Ar h p1 p2 (h*(p1+p2) - u) + Ar h p1 p2 u = h²`. -/
 theorem Ar_compl {h : ℕ} {p1 p2 : ℝ} (_hp1 : 0 < p1) (hp2 : 0 < p2) (u : ℝ) :
     Ar h p1 p2 ((h : ℝ) * (p1 + p2) - u) + Ar h p1 p2 u = (h : ℝ) ^ 2 := by sorry
-/-- Total nondecreasing ramp `L_up(u) = min(h / max p1 p2, max u 0 / (p1 * p2))`. For
-`p1 > 0` and `p2 > 0`, it rises linearly from `0` to the plateau `h / max p1 p2` and forms the
+/-- Total real-valued function `L_up(u) = min(h / max p1 p2, max u 0 / (p1 * p2))`.
+Under the positive-weight hypotheses `p1 > 0` and `p2 > 0`, it is a nondecreasing ramp
+(`chordUp_mono`) rising linearly from `0` to the plateau `h / max p1 p2` and forms the
 positive term in `Ar'(u) = chordUp h p1 p2 u - chordDown h p1 p2 u` (`hasDerivAt_Ar`). -/
 noncomputable def chordUp (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   min ((h : ℝ) / max p1 p2) (max u 0 / (p1 * p2))
-/-- Total nondecreasing shifted ramp
-`L_down(u) = min(h / max p1 p2, max (u - h * max p1 p2) 0 / (p1 * p2))`. For `p1 > 0` and
-`p2 > 0`, it is the nondecreasing term subtracted from `chordUp` to produce the falling branch
-of `Ar'(u) = chordUp h p1 p2 u - chordDown h p1 p2 u` (`hasDerivAt_Ar`). -/
+/-- Total real-valued function
+`L_down(u) = min(h / max p1 p2, max (u - h * max p1 p2) 0 / (p1 * p2))`. Under the
+positive-weight hypotheses `p1 > 0` and `p2 > 0`, it is a nondecreasing shifted ramp
+(`chordDown_mono`) subtracted from `chordUp` to produce the falling branch of
+`Ar'(u) = chordUp h p1 p2 u - chordDown h p1 p2 u` (`hasDerivAt_Ar`). -/
 noncomputable def chordDown (h : ℕ) (p1 p2 : ℝ) (u : ℝ) : ℝ :=
   min ((h : ℝ) / max p1 p2) (max (u - (h : ℝ) * max p1 p2) 0 / (p1 * p2))
 /-- Total chord-length helper `chordUp h p1 p2 u - chordDown h p1 p2 u`. Under the
