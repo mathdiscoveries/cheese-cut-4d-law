@@ -1,0 +1,9 @@
+discovery_architecture.png: 7.10 in x 3.72 in at 300 DPI
+rows: 5 in the Lean kernel tier, 1 unsettled
+smallest font size used: 7.0 pt at 1:1 print scale
+lean | Lower bound, every $n \geq 4$: $N^4(n) \geq F_4(n) = (8n^3+3n^2-26n+21)/3$ | lemmaA_hyperplane_count lower_bound_F4_all_n
+lean | Upper bound, every $n \geq 1$: $N^4(n) \leq \frac{8}{3}n^3 + 2n^2 + 24n - 22$ | maxCutCount4_le_theoremE zo02_4D_sandwich
+lean | Exact values: $N^4(1)=1$, $N^4(2)=15$, $N^4(3)=63$, one more than $F_4(3)=62$ | maxCutCount4_1, maxCutCount4_2, maxCutCount4_3
+lean | Density bound, $v_1,\ldots,v_4 > 0$, real $y$: $f_v = u_{v_1} * (u_{v_2} * (u_{v_3} * u_{v_4}))$ satisfies $f_v(y) \leq \frac{8}{3}\,/\,(v_1+v_2+v_3+v_4)$ | theoremV_bound_4
+lean | Corollary 11, every $n \geq 4$, for $R(n) = (N^4(n)-\frac{8}{3}n^3)/n^2$: $1-\frac{26}{3n}+\frac{7}{n^2} \leq R(n) \leq 2+\frac{24}{n}-\frac{22}{n^2}$ | secondOrderRatio_bounds asymptotic_window
+open | Conjecture 12: $N^4(n) = F_4(n)$ for every $n \geq 4$ | not proved; only $F_4(n) \leq N^4(n)$ is proved

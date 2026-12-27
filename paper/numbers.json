@@ -1,0 +1,289 @@
+{
+  "checks": [
+    {
+      "detail": "Section 1 box ran verbatim for n = 4..8",
+      "name": "instant_box",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "f4_integer",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "f4_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "layer_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "f4_n1_n3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "diag_exact_small",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n3_lines",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lower_hyperplane",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "case2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "case2_pos",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "case3_final",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "case1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "diag_vs_e",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "diag_vs_e_shift",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d_vs_e",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d_vs_e_sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "e_least_from_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "e1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "window_residue",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cor_window_consts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "central_densities",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "far_field",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "case3_grid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "search_matches_f4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "search_matches_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "search_attained",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "case3_sum",
+      "note": "input_param: weight sum of grid",
+      "raw": "60"
+    },
+    {
+      "key": "lower_replay_max",
+      "note": "input_param: enumeration range of the Prop. 6 hyperplane",
+      "raw": "12"
+    },
+    {
+      "key": "replay_max",
+      "note": "input_param: replay range",
+      "raw": "2000"
+    },
+    {
+      "key": "search_entry_max",
+      "note": "input_param: largest normal entry searched",
+      "raw": "10"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "bounds_rows": "1 & 1 & 1 & 3 & 6 & 0 \\\\\n2 & 15 & 15 & 32 & 55 & 0 \\\\\n3 & 63 & 65 & 105 & 140 & 0 \\\\\n4 & 159 & 175 & 237 & 276 & 16 \\\\\n5 & 322 & 369 & 446 & 481 & 47 \\\\\n6 & 567 & 671 & 747 & 770 & 104 \\\\\n7 & 910 & 1105 & 1155 & 1158 & 195 \\\\\n8 & 1367 & 1695 & 1688 & 1663 & 296 \\\\\n9 & 1954 & 2465 & 2361 & 2300 & 346 \\\\\n10 & 2687 & 3439 & 3189 & 3084 & 397 \\\\\n11 & 3582 & 4641 & 4190 & 4033 & 451 \\\\\n12 & 4655 & 6095 & 5379 & 5162 & 507 \\\\"
+  },
+  "values": {
+    "case3_points": {
+      "auxiliary": false,
+      "key": "case3_points",
+      "note": "Case 3 grid points checked",
+      "ratio": null,
+      "raw": "376",
+      "tex": "376",
+      "word": "three hundred seventy-six"
+    },
+    "case3_sum": {
+      "auxiliary": false,
+      "key": "case3_sum",
+      "note": "input_param: weight sum of grid",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "crossover": {
+      "auxiliary": false,
+      "key": "crossover",
+      "note": "first n with the Remark 13 bound below E(n)",
+      "ratio": null,
+      "raw": "2793",
+      "tex": "2793",
+      "word": "two thousand seven hundred ninety-three"
+    },
+    "gap10": {
+      "auxiliary": false,
+      "key": "gap10",
+      "note": "real gap E(10) - F_4(10)",
+      "ratio": null,
+      "raw": "1193/3",
+      "tex": "\\tfrac{1193}{3}",
+      "word": null
+    },
+    "lower_replay_max": {
+      "auxiliary": false,
+      "key": "lower_replay_max",
+      "note": "input_param: enumeration range of the Prop. 6 hyperplane",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "replay_max": {
+      "auxiliary": false,
+      "key": "replay_max",
+      "note": "input_param: replay range",
+      "ratio": null,
+      "raw": "2000",
+      "tex": "2000",
+      "word": "two thousand"
+    },
+    "search_entry_max": {
+      "auxiliary": false,
+      "key": "search_entry_max",
+      "note": "input_param: largest normal entry searched",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "search_maxima": {
+      "auxiliary": false,
+      "key": "search_maxima",
+      "note": "largest counts for n = 2..7",
+      "ratio": null,
+      "raw": "15, 63, 159, 322, 567, 910",
+      "tex": "15, 63, 159, 322, 567 and 910",
+      "word": null
+    },
+    "search_normals": {
+      "auxiliary": false,
+      "key": "search_normals",
+      "note": "ordered coprime normals",
+      "ratio": null,
+      "raw": "626",
+      "tex": "626",
+      "word": "six hundred twenty-six"
+    },
+    "window10": {
+      "auxiliary": false,
+      "key": "window10",
+      "note": "integer window at n = 10",
+      "ratio": null,
+      "raw": "397",
+      "tex": "397",
+      "word": "three hundred ninety-seven"
+    },
+    "wit_n1": {
+      "auxiliary": false,
+      "key": "wit_n1",
+      "note": "cells met by the n = 1 witness",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "wit_n2": {
+      "auxiliary": false,
+      "key": "wit_n2",
+      "note": "cells met by the n = 2 witness",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "wit_n3": {
+      "auxiliary": false,
+      "key": "wit_n3",
+      "note": "cells met by the n = 3 witness",
+      "ratio": null,
+      "raw": "63",
+      "tex": "63",
+      "word": "sixty-three"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+hero_graphic.png: 6.50 in x 1.74 in at 300 DPI, aspect 3.736
+smallest font size used: 8.0 pt at 1:1 print scale
+coefficient curves, exact: (bound - (8/3)n^3)/n^2
+n =     4: lower -35/48, upper 53/8
+n =    10: lower 61/300, upper 209/50
+n =   100: lower 27421/30000, upper 11189/5000
+n =  1000: lower 2974021/3000000, upper 1011989/500000
+n = 10000: lower 299740021/300000000, upper 100119989/50000000
