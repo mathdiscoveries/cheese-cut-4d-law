@@ -1,4 +1,4 @@
-"""Hermetic exact replay of every computed number in the third draft.
+"""Hermetic exact replay of every computed number in this draft.
 
 Explicit two-sided bounds for the 4D cheese-cut count N^4(n). Integer and
 Fraction arithmetic only: no float enters any count, bound or comparison.
@@ -26,7 +26,7 @@ LOWER_REPLAY_MAX = 12  # cell enumeration of the Prop. 6 hyperplane
 SEARCH_ENTRY_MAX = 10  # coprime positive normals with entries <= this
 SEARCH_N = range(2, 8)  # grid sizes of the evidence search
 CASE3_SUM = 60  # integer weight vectors of this sum for the Case 3 grid
-TABLE_N = range(1, 13)  # rows of Table 2
+TABLE_N = range(1, 13)  # rows of Table 1
 # Linear coefficient of the unclaimed working-note bound of Remark 13.
 REMARK_LINEAR = 2816
 
@@ -80,11 +80,15 @@ def layer_formula(n):
 
 
 def best_integer_cut(n, v):
-    """Largest count over generic offsets for an integer normal v.
+    """Largest count over generic offsets for a normal v of four positive
+    integers (other normals are not handled).
 
-    The values v.z are integers, so a generic offset lies in some (k, k+1)
-    and meets exactly the cells with k - W + 1 <= v.z <= k. The histogram of
-    v.z is the product of the four one-dimensional histograms.
+    A hyperplane meets an open cell for an open set of offsets, so a generic
+    integer offset can be moved slightly without changing the count; it
+    suffices to test offsets in some (k, k+1). The values v.z are integers,
+    so such an offset meets exactly the cells with k - W + 1 <= v.z <= k.
+    The histogram of v.z is the product of the four one-dimensional
+    histograms.
     """
     hist = [1]
     for vi in v:
@@ -218,7 +222,7 @@ def main():
     e.emit('case3_sum', CASE3_SUM, note='input_param: weight sum of grid')
     e.emit('case3_points', len(grid), note='Case 3 grid points checked')
 
-    # Table 2.
+    # Table 1.
     rows = []
     for n in TABLE_N:
         low = wit[n] if n <= 3 else int(f4(n))
