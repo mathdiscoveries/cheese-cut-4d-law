@@ -28,7 +28,7 @@ import Mathlib.Tactic.SplitIfs
 # Theorem V (1D Convolution-Density Formulation of Aliev's Constants `V₂ = 2, V₃ = 9/4, V₄ = 8/3`)
 
 Formalizes the 1D convolution-density maximality bounds for strictly positive weights (`∀ i, 0 < v i`)
-from Section 3.1 of the companion analysis completely from scratch over `ℝ`, with
+from Section 3.4 of the companion paper completely from scratch over `ℝ`, with
 ZERO Brunn–Minkowski or Busemann intersection-body input — only 1D Lebesgue integration
 and convolution of symmetric unimodal densities:
 

@@ -1898,9 +1898,9 @@
     },
     {
       "path": "CheeseCut4D/TheoremV1D.lean",
-      "source_sha256": "39bd5e30e73d178179946377eeb0c51986b0aa8d303384a0bd157cc9610a64d1",
+      "source_sha256": "e20f02040a54a9d76cbca0be6a47fa9950655768d780757f3391a8c8520d2c10",
       "source_lines": 1622,
-      "reader_sha256": "39bd5e30e73d178179946377eeb0c51986b0aa8d303384a0bd157cc9610a64d1",
+      "reader_sha256": "e20f02040a54a9d76cbca0be6a47fa9950655768d780757f3391a8c8520d2c10",
       "reader_lines": 1622,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "7a6569e3e8a3d3b4f97ad27761e02a5c24ff7bcafe5967c44843130b62f1182e",
@@ -2056,16 +2056,16 @@
       "path": "CheeseCut4D/fidelity.json",
       "source_sha256": "fec7364d6a75be3eef75d912d846a581bb948e5ce002d599d74953c73f4a5be5",
       "source_lines": 2479,
-      "reader_sha256": "90ab2c3543b3125e872e792b1c099c2c4f1077432ce89fe413343434c05ebce3",
-      "reader_lines": 2461,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "e6815c98464e347448d1b5cf419c4792a8f260ea15158df786b26ce31d98f22e",
+      "reader_lines": 2462,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CheeseCut4D/receipt.json",
-      "source_sha256": "11040da85c84828e10b5ffc8d241b61fcc373ed51a08071192e057324572de6f",
-      "source_lines": 9989,
-      "reader_sha256": "c26b06f0418fdff955bbb0d9aefcaafaf6e0733bed6a7e4a59ab6beb1902c1fb",
-      "reader_lines": 8786,
+      "source_sha256": "2f2aae2c7012c5e74273fda40fd24b4344726fb0d123801736b8bc41ab1d4270",
+      "source_lines": 10004,
+      "reader_sha256": "72896535a9c540b557dfd7f4788c8c1f9c8d6bc10e681830017c709eb95fcaa4",
+      "reader_lines": 8787,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {

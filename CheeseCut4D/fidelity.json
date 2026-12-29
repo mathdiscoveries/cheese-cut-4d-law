@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "a881e021e49346ec0013537ec81bfe4e5435f6567b24979879d38e7aa7bdee51",
+  "sources_sha256": "90be09095147126b07f7e0ad88b4955304e2781eb69524ee67bad7d50c7f50db",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
@@ -2457,5 +2457,6 @@
       "justification": "The lower linear subtraction and the upper constant subtraction use real arithmetic throughout after the casts."
     }
   ],
-  "external_hypotheses": []
+  "external_hypotheses": [],
+  "shipped_source_files": 11
 }
