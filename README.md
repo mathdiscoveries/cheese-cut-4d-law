@@ -21,6 +21,14 @@ lake build
 - **Frank Proschan**, *"Peakedness of Distributions of Convex Combinations"* (`https://doi.org/10.1214/aoms/1177699798`, *Ann. Math. Statist.* **36** (1965), no. 6, 1703–1706) — Classical probabilistic antecedent establishing peakedness inequalities for convex combinations of i.i.d. symmetric log-concave random variables (bibliographic metadata verified via Crossref). Theorem V's Robin Hood transfer and uniform-weight density maximality results specialize that phenomenon to uniform convolutions via a self-contained pure-kernel Lean 4 proof in this package, distinct from Proschan's earlier classical result.
 - **I. Bárány and P. Frankl**, *"How (not) to cut your cheese"* (`https://doi.org/10.1080/00029890.2021.1901463`, Amer. Math. Monthly, 2021) — a neighbouring result: the three-dimensional case; seen as a search snippet only.
 - **Imre Bárány** (joint work with Péter Frankl), *"Cells in the box and a hyperplane"* (extended abstract), in *Discrete Geometry (hybrid meeting)*, Oberwolfach Reports **17** (2020), Report No. 30/2020, pp. 1477–1480, edited by K. A. Adiprasito, X. Goaoc, and G. Rote (`https://doi.org/10.4171/OWR/2020/30`) — a neighbouring result summarizing $N^3(n) = (9/4) n^2 + O(n)$, the leading asymptotics of $N^d(n)$ for $d > 3$, and exact values only for $d = 3$; no $d = 4$ values or second-order term.
+- Andrei Yu. Zaitsev, "Bound for the maximal probability in the Littlewood-Offord problem" ([arXiv:1512.00697](https://arxiv.org/abs/1512.00697)).
+- Tomas Juškevičius, Valentas Kurauskas, "On Littlewood-Offord theory for arbitrary distributions" ([arXiv:1912.08770](https://arxiv.org/abs/1912.08770)).
+- Gergely Ambrus, Imre Bárány, Péter Frankl, Dániel Varga, "Piercing the chessboard" ([arXiv:2111.09702](https://arxiv.org/abs/2111.09702)).
+- Tomas Juškevičius, "The sharp form of the Kolmogorov--Rogozin inequality and a conjecture of Leader--Radcliffe" ([arXiv:2201.09861](https://arxiv.org/abs/2201.09861)).
+- Piotr Nayar, Tomasz Tkocz, "Extremal sections and projections of certain convex bodies: a survey" ([arXiv:2210.00885](https://arxiv.org/abs/2210.00885)).
+- Friedrich Götze, Andrei Yu. Zaitsev, "Improved applications of Arak's inequalities to the Littlewood-Offord problem" ([arXiv:2304.02268](https://arxiv.org/abs/2304.02268)).
+- Valentas Kurauskas, "An asymptotically optimal bound for the concentration function of a sum of independent integer random variables" ([arXiv:2603.11043](https://arxiv.org/abs/2603.11043)).
+- Colin Tang, Tomasz Tkocz, "Cube slicing from within" ([arXiv:2612.16009](https://arxiv.org/abs/2612.16009)).
 
 ## Provenance and Review Status
 

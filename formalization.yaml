@@ -83,6 +83,85 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Extended abstract by Imre Bárány (reporting joint work with Péter Frankl) inside the Oberwolfach Report 30/2020 volume edited by K. A. Adiprasito, X. Goaoc, and G. Rote; summarizes N^3(n) = (9/4)n^2 + O(n), leading asymptotics of N^d(n) for d > 3, and exact values for d = 3, without d = 4 exact values or second-order terms. The journal article by Imre Bárány and Péter Frankl is a different work of the same title."
+  - title: "Bound for the maximal probability in the Littlewood-Offord problem"
+    authors:
+      - "Andrei Yu. Zaitsev"
+    id: "arXiv:1512.00697"
+    type: paper
+    location: "https://arxiv.org/abs/1512.00697"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On Littlewood-Offord theory for arbitrary distributions"
+    authors:
+      - "Tomas Juškevičius"
+      - "Valentas Kurauskas"
+    id: "arXiv:1912.08770"
+    type: paper
+    location: "https://arxiv.org/abs/1912.08770"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Piercing the chessboard"
+    authors:
+      - "Gergely Ambrus"
+      - "Imre Bárány"
+      - "Péter Frankl"
+      - "Dániel Varga"
+    id: "arXiv:2111.09702"
+    type: paper
+    location: "https://arxiv.org/abs/2111.09702"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "The sharp form of the Kolmogorov--Rogozin inequality and a conjecture of Leader--Radcliffe"
+    authors:
+      - "Tomas Juškevičius"
+    id: "arXiv:2201.09861"
+    type: paper
+    location: "https://arxiv.org/abs/2201.09861"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Extremal sections and projections of certain convex bodies: a survey"
+    authors:
+      - "Piotr Nayar"
+      - "Tomasz Tkocz"
+    id: "arXiv:2210.00885"
+    type: paper
+    location: "https://arxiv.org/abs/2210.00885"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Improved applications of Arak's inequalities to the Littlewood-Offord problem"
+    authors:
+      - "Friedrich Götze"
+      - "Andrei Yu. Zaitsev"
+    id: "arXiv:2304.02268"
+    type: paper
+    location: "https://arxiv.org/abs/2304.02268"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "An asymptotically optimal bound for the concentration function of a sum of independent integer random variables"
+    authors:
+      - "Valentas Kurauskas"
+    id: "arXiv:2603.11043"
+    type: paper
+    location: "https://arxiv.org/abs/2603.11043"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Cube slicing from within"
+    authors:
+      - "Colin Tang"
+      - "Tomasz Tkocz"
+    id: "arXiv:2612.16009"
+    type: paper
+    location: "https://arxiv.org/abs/2612.16009"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
