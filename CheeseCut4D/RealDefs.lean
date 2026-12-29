@@ -65,7 +65,7 @@ noncomputable def wHalf (h s : ℕ) : ℝ :=
 noncomputable def trapSum (h : ℕ) (f : ℝ → ℝ) : ℝ :=
   ∑ s ∈ Finset.range h, (f (s : ℝ) + f ((s + 1 : ℕ) : ℝ)) / 2
 
-/-- Quadratic ramp `max(u, 0)² / 2`, smooth with derivative `max(u, 0)`. -/
+/-- Quadratic ramp `max(u, 0)² / 2`, continuously differentiable with derivative `max(u, 0)`. -/
 noncomputable def quadRamp (u : ℝ) : ℝ :=
   (max u 0) ^ 2 / 2
 

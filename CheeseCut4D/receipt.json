@@ -1,7 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "CheeseCut4D/Verify.lean",
-  "print_axioms_statements": 144,
+  "declarations_verified": 144,
+  "axioms_stdout_sha256": "77080b224453f0cb612c8c9e1be1b273da08841c6b386ade84a589030c75a9a1",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -106,7 +107,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 556,
+      "line": 557,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.CutCont",
       "snippet": "((h : ℝ) - max (y 0) (max (y 1) (y 2))) * (∑ i : Fin 4, v i) +",
@@ -186,7 +187,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 549,
+      "line": 550,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.UpperMissCont",
       "snippet": "((h : ℝ) - max (y 0) (max (y 1) (y 2))) * (∑ i : Fin 4, v i) +",
@@ -197,7 +198,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 525,
+      "line": 526,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.ar_trap_bound",
       "snippet": "((h : ℝ) / 8) * (p_o / max p_m p_i) ≤",
@@ -225,7 +226,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 524,
+      "line": 525,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.ar_trap_bound",
       "snippet": "(∫ x in (0 : ℝ)..(h : ℝ), Ar h p_m p_i (c - p_o * x)) -",
@@ -236,7 +237,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 906,
+      "line": 910,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.asymptotic_window",
       "snippet": "1 - 26 / (3 * (n : ℝ)) + 7 / (n : ℝ) ^ 2 ≤ secondOrderRatio n ∧",
@@ -251,7 +252,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 906,
+      "line": 910,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.asymptotic_window",
       "snippet": "1 - 26 / (3 * (n : ℝ)) + 7 / (n : ℝ) ^ 2 ≤ secondOrderRatio n ∧",
@@ -399,7 +400,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 674,
+      "line": 676,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.conv_scale",
       "snippet": "conv (fun x => g (x / c) / c) (fun x => k (x / c) / c) y = conv g k (y / c) / c",
@@ -439,7 +440,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 870,
+      "line": 874,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.cutCount4_le_two_cube_of_half",
       "snippet": "(hW : 0 < ∑ i : Fin 4, v i) (hhalf : (∑ i : Fin 4, v i) / 2 ≤ v 3) (t : ℝ) :",
@@ -454,7 +455,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 734,
+      "line": 737,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.densityList_le_uniform",
       "snippet": "densityList as y ≤ densityList (List.replicate d (1 / (d : ℝ))) 0",
@@ -469,7 +470,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 678,
+      "line": 680,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.densityList_scale",
       "snippet": "∀ (as : List ℝ) (y : ℝ), densityList (as.map (c * ·)) y = densityList as (y / c) / c",
@@ -554,7 +555,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 715,
+      "line": 718,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.integral_twoWeightDensity",
       "snippet": "∫ y in (-x)..x, densityList [b, c] y = twoWeightCdf (b + c) ((b - c) / 2) x",
@@ -649,7 +650,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 518,
+      "line": 519,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.lam_trap_bound",
       "snippet": "(∫ x in (0 : ℝ)..(h : ℝ), lam1 h p_i (c - p_m * x)) - p_m / (8 * p_i) ≤",
@@ -677,7 +678,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 518,
+      "line": 519,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.lam_trap_bound",
       "snippet": "(∫ x in (0 : ℝ)..(h : ℝ), lam1 h p_i (c - p_m * x)) - p_m / (8 * p_i) ≤",
@@ -730,7 +731,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 569,
+      "line": 570,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.lemmaG_ordered",
       "snippet": "vol3Box h ![p_o, p_m, p_i] c + Ar h p_m p_i c / 2 + Ar h p_o p_i c / 2 -",
@@ -745,7 +746,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 569,
+      "line": 570,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.lemmaG_ordered",
       "snippet": "vol3Box h ![p_o, p_m, p_i] c + Ar h p_m p_i c / 2 + Ar h p_o p_i c / 2 -",
@@ -795,7 +796,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 770,
+      "line": 773,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.lintegral_comp_mul_left_pos",
       "snippet": "∫⁻ x : ℝ, f (a * x) = ENNReal.ofReal (1 / a) * ∫⁻ y : ℝ, f y",
@@ -810,7 +811,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 773,
+      "line": 776,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.lintegral_unif_base",
       "snippet": "∫⁻ u in Set.Icc (-(1 / 2 : ℝ)) (1 / 2 : ℝ), ψ (a * u) =",
@@ -825,7 +826,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 778,
+      "line": 781,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.lintegral_unif_conv",
       "snippet": "∫⁻ u in Set.Icc (-(1 / 2 : ℝ)) (1 / 2 : ℝ),",
@@ -856,7 +857,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 862,
+      "line": 866,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.maxCutCount4_le_theoremD",
       "snippet": "(maxCutCount4 n : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 6 * (n : ℝ) ^ 2 - 8 * (n : ℝ) + 3",
@@ -871,7 +872,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 862,
+      "line": 866,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.maxCutCount4_le_theoremD",
       "snippet": "(maxCutCount4 n : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 6 * (n : ℝ) ^ 2 - 8 * (n : ℝ) + 3",
@@ -882,7 +883,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 880,
+      "line": 884,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.maxCutCount4_le_theoremE",
       "snippet": "(maxCutCount4 n : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 2 * (n : ℝ) ^ 2 + 24 * (n : ℝ) - 22",
@@ -897,7 +898,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 880,
+      "line": 884,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.maxCutCount4_le_theoremE",
       "snippet": "(maxCutCount4 n : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 2 * (n : ℝ) ^ 2 + 24 * (n : ℝ) - 22",
@@ -919,7 +920,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 627,
+      "line": 629,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.propositionS_4D",
       "snippet": "let E0 := ((h : ℝ) / 8) * (v 2 / v 3) + v 2 / (16 * v 1) + ((2 * (h : ℝ) + 1) / 16) * (v 3 / v 1)",
@@ -934,7 +935,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 625,
+      "line": 627,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.propositionS_4D",
       "snippet": "(vol3Box h (dropCoord l v) ((h : ℝ) * (W - v l) - t) +",
@@ -960,7 +961,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 514,
+      "line": 515,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.ramp_trap_bounds",
       "snippet": "trapSum h r - ∫ x in (0 : ℝ)..(h : ℝ), r x ≤ β / 8",
@@ -988,7 +989,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 512,
+      "line": 513,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.ramp_trap_bounds",
       "snippet": "let r : ℝ → ℝ := fun x => max (α - β * x) 0",
@@ -1038,7 +1039,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 895,
+      "line": 899,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.secondOrderRatio",
       "snippet": "((maxCutCount4 n : ℝ) - (8 / 3 : ℝ) * (n : ℝ) ^ 3) / (n : ℝ) ^ 2",
@@ -1053,7 +1054,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 895,
+      "line": 899,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.secondOrderRatio",
       "snippet": "((maxCutCount4 n : ℝ) - (8 / 3 : ℝ) * (n : ℝ) ^ 3) / (n : ℝ) ^ 2",
@@ -1064,7 +1065,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 898,
+      "line": 902,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.secondOrderRatio_bounds",
       "snippet": "1 - 26 / (3 * (n : ℝ)) + 7 / (n : ℝ) ^ 2 ≤ secondOrderRatio n ∧",
@@ -1079,7 +1080,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 898,
+      "line": 902,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.secondOrderRatio_bounds",
       "snippet": "1 - 26 / (3 * (n : ℝ)) + 7 / (n : ℝ) ^ 2 ≤ secondOrderRatio n ∧",
@@ -1127,7 +1128,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 686,
+      "line": 689,
       "kind": "junk_value_api",
       "declaration": "CheeseCut4D.superlevelRadius",
       "api": "sSup",
@@ -1143,7 +1144,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 858,
+      "line": 862,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremD_4D_upper_bound",
       "snippet": "(cutCount4 n v t : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 6 * (n : ℝ) ^ 2 - 8 * (n : ℝ) + 3",
@@ -1158,7 +1159,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 858,
+      "line": 862,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.theoremD_4D_upper_bound",
       "snippet": "(cutCount4 n v t : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 6 * (n : ℝ) ^ 2 - 8 * (n : ℝ) + 3",
@@ -1169,7 +1170,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 598,
+      "line": 600,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.theoremD_counting_step",
       "snippet": "(∑ l : Fin 4, vol3Box h (dropCoord l v) ((h : ℝ) * (W - v l) - t) ≤",
@@ -1180,7 +1181,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 851,
+      "line": 855,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremD_of_density_bound",
       "snippet": "(hbd : ∀ y : ℝ, densityList [v 0, v 1, v 2, v 3] y ≤ C / (∑ i : Fin 4, v i)) :",
@@ -1195,7 +1196,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 876,
+      "line": 880,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremE_4D_upper_bound",
       "snippet": "(cutCount4 n v t : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 2 * (n : ℝ) ^ 2 + 24 * (n : ℝ) - 22",
@@ -1210,7 +1211,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 876,
+      "line": 880,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.theoremE_4D_upper_bound",
       "snippet": "(cutCount4 n v t : ℝ) ≤ (8 / 3 : ℝ) * (n : ℝ) ^ 3 + 2 * (n : ℝ) ^ 2 + 24 * (n : ℝ) - 22",
@@ -1221,7 +1222,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 757,
+      "line": 760,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_4D_far_field",
       "snippet": "(hfar : v 0 / (∑ i : Fin 4, v i) < 1 / 10) (y : ℝ) :",
@@ -1236,7 +1237,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 747,
+      "line": 750,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_bound_2",
       "snippet": "densityList [a, b] y ≤ 2 / (a + b)",
@@ -1251,7 +1252,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 750,
+      "line": 753,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_bound_3",
       "snippet": "densityList [a, b, c] y ≤ (9 / 4) / (a + b + c)",
@@ -1266,7 +1267,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 753,
+      "line": 756,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_bound_4",
       "snippet": "densityList [v 0, v 1, v 2, v 3] y ≤ (8 / 3) / (∑ i : Fin 4, v i)",
@@ -1281,7 +1282,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 738,
+      "line": 741,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_val_2",
       "snippet": "theorem theoremV_val_2 : densityList [1 / 2, 1 / 2] 0 = 2",
@@ -1296,7 +1297,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 742,
+      "line": 745,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_val_3",
       "snippet": "theorem theoremV_val_3 : densityList [1 / 3, 1 / 3, 1 / 3] 0 = 9 / 4",
@@ -1311,7 +1312,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 744,
+      "line": 747,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.theoremV_val_4",
       "snippet": "theorem theoremV_val_4 : densityList [1 / 4, 1 / 4, 1 / 4, 1 / 4] 0 = 8 / 3",
@@ -1351,7 +1352,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 727,
+      "line": 730,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.transfer_central_le",
       "snippet": "(hε0 : 0 ≤ ε) (hε : ε ≤ (b - c) / 2) (rest : List ℝ) (hrest : ∀ w ∈ rest, 0 < w) :",
@@ -1396,7 +1397,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 719,
+      "line": 722,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.twoWeightCdf_antitone",
       "snippet": "(hδ' : 0 ≤ δ') (hδle : δ' ≤ δ) (hδs : δ < s / 2) :",
@@ -1411,7 +1412,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 711,
+      "line": 714,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.twoWeight_density_eq",
       "snippet": "densityList [b, c] y = max 0 (min c ((b + c) / 2 - |y|)) / (b * c)",
@@ -1441,7 +1442,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 676,
+      "line": 678,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.unifDensity_scale",
       "snippet": "unifDensity (c * a) y = unifDensity a (y / c) / c",
@@ -1456,7 +1457,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 820,
+      "line": 823,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.upper_facet_sum_eq",
       "snippet": "∑ m : Fin 4, ENNReal.ofReal (vol3Box h (dropCoord m v) (t - W - (h : ℝ) * v m)) =",
@@ -1480,7 +1481,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 534,
+      "line": 535,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.vol3Box",
       "snippet": "∫ x in (0 : ℝ)..(h : ℝ), Ar h (p 1) (p 2) (c - p 0 * x)",
@@ -1491,7 +1492,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 585,
+      "line": 587,
       "kind": "junk_value_api",
       "declaration": "CheeseCut4D.vol3Box_eq_measure",
       "api": ".toReal",
@@ -1507,7 +1508,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 837,
+      "line": 840,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.vol_Kprime_le_of_density_bound",
       "snippet": "(hbd : ∀ y : ℝ, densityList [v 0, v 1, v 2, v 3] y ≤ C / (∑ i : Fin 4, v i)) :",
@@ -1522,7 +1523,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 840,
+      "line": 843,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.vol_Kprime_le_of_density_bound",
       "snippet": "(vol3Box h (dropCoord l v) ((h : ℝ) * (W - v l) - t) +",
@@ -1533,7 +1534,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 831,
+      "line": 834,
       "kind": "junk_value_api",
       "declaration": "CheeseCut4D.vol_cutCont_sum_eq",
       "api": ".toReal",
@@ -1549,7 +1550,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 829,
+      "line": 832,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.vol_cutCont_sum_eq",
       "snippet": "(vol3Box h (dropCoord l v) ((h : ℝ) * (W - v l) - t) +",
@@ -1560,7 +1561,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 796,
+      "line": 799,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.volume_box_slab_le",
       "snippet": "volume {x : Fin 4 → ℝ | (∀ i : Fin 4, c - L / 2 ≤ x i ∧ x i ≤ c + L / 2) ∧",
@@ -1575,7 +1576,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 796,
+      "line": 799,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.volume_box_slab_le",
       "snippet": "volume {x : Fin 4 → ℝ | (∀ i : Fin 4, c - L / 2 ≤ x i ∧ x i ≤ c + L / 2) ∧",
@@ -1586,7 +1587,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 814,
+      "line": 817,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.volume_lowerMissCont",
       "snippet": "ENNReal.ofReal (vol3Box h (dropCoord l v) ((h : ℝ) * ((∑ i : Fin 4, v i) - v l) - t))",
@@ -1597,7 +1598,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 787,
+      "line": 790,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.volume_unit_cube_slab_le",
       "snippet": "volume {u : Fin 4 → ℝ | (∀ i : Fin 4, |u i| ≤ 1 / 2) ∧",
@@ -1612,7 +1613,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 789,
+      "line": 792,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.volume_unit_cube_slab_le",
       "snippet": "ENNReal.ofReal ((β - α) * M)",
@@ -1638,7 +1639,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 611,
+      "line": 613,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.weighted_facets_le_missed",
       "snippet": "(∑ l : Fin 4, weightedCount3 h (dropCoord l v) ((h : ℝ) * (W - v l) - t) ≤",
@@ -1664,7 +1665,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 885,
+      "line": 889,
       "kind": "division_operator",
       "declaration": "CheeseCut4D.zo02_4D_sandwich",
       "snippet": "(8 / 3 : ℝ) * (n : ℝ) ^ 3 + (n : ℝ) ^ 2 - (26 / 3 : ℝ) * (n : ℝ) + 7 ≤ (maxCutCount4 n : ℝ) ∧",
@@ -1679,7 +1680,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 885,
+      "line": 889,
       "kind": "nat_truncating_sub",
       "declaration": "CheeseCut4D.zo02_4D_sandwich",
       "snippet": "(8 / 3 : ℝ) * (n : ℝ) ^ 3 + (n : ℝ) ^ 2 - (26 / 3 : ℝ) * (n : ℝ) + 7 ≤ (maxCutCount4 n : ℝ) ∧",
@@ -1706,1535 +1707,6 @@
     },
     "errors": []
   },
-  "target": "CheeseCut4D",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "CheeseCut4D/Sanity.lean",
-  "source_files": 11,
-  "sources_sha256": "7a91eadc219c7de95603aaacf6796366ed7dd4b5b68e37167710ffcec30f9908",
-  "per_file_sha256": {
-    "CheeseCut4D.lean": "79dc9aa7ad963d3abddb71e17e87688489ab728794c109cc42a1fdb53a338175",
-    "CheeseCut4D/Defs.lean": "fb591c653964dc3ee7bbd6548f0fadc24662d538a4d7d7ef6370aa49631d734e",
-    "CheeseCut4D/LemmaG.lean": "7e1aed05b8adc990a43e7d3f802c0ae6976606d9101a6f996fd2da0cce00e428",
-    "CheeseCut4D/LowerBound.lean": "9176f91d52c1f3a65b43ddba961e7364768d51435173e86563747a0f5504d14c",
-    "CheeseCut4D/RealDefs.lean": "26b02c478e4c7dd57c801d8f8698d71bf3230efc68388531d5ad829be8bcb21f",
-    "CheeseCut4D/Sanity.lean": "1dd2b9fe3fc1ad9706e68f19c41d2715444f6d675ee11c9a6b77cba7fcf977b9",
-    "CheeseCut4D/SlabAndDiag.lean": "5e1735548071ba3ab3e1a306428b1f2e37974687abf6cf583212324f668bb3e7",
-    "CheeseCut4D/TheoremV.lean": "55a20f5f887cd26d72b9a5593bc2e1a58024c3e640d2930d556a51be4ffab2b4",
-    "CheeseCut4D/TheoremV1D.lean": "7a6569e3e8a3d3b4f97ad27761e02a5c24ff7bcafe5967c44843130b62f1182e",
-    "CheeseCut4D/Verify.lean": "dfba5d4dd5b9408990e3e0641e5337b5d1386d3aa40a7b11b1a4a1c781d6b390",
-    "CheeseCut4D/Window.lean": "8b958ac9f37f8710f7e01a1fc850f794899dcfa695b5df6dd3f666e00f84d733"
-  },
-  "inputs_sha256": {
-    "CheeseCut4D/Verify.lean": "dfba5d4dd5b9408990e3e0641e5337b5d1386d3aa40a7b11b1a4a1c781d6b390",
-    "CheeseCut4D.lean": "79dc9aa7ad963d3abddb71e17e87688489ab728794c109cc42a1fdb53a338175",
-    "CheeseCut4D/Defs.lean": "fb591c653964dc3ee7bbd6548f0fadc24662d538a4d7d7ef6370aa49631d734e",
-    "CheeseCut4D/LemmaG.lean": "7e1aed05b8adc990a43e7d3f802c0ae6976606d9101a6f996fd2da0cce00e428",
-    "CheeseCut4D/LowerBound.lean": "9176f91d52c1f3a65b43ddba961e7364768d51435173e86563747a0f5504d14c",
-    "CheeseCut4D/RealDefs.lean": "26b02c478e4c7dd57c801d8f8698d71bf3230efc68388531d5ad829be8bcb21f",
-    "CheeseCut4D/SlabAndDiag.lean": "5e1735548071ba3ab3e1a306428b1f2e37974687abf6cf583212324f668bb3e7",
-    "CheeseCut4D/TheoremV.lean": "55a20f5f887cd26d72b9a5593bc2e1a58024c3e640d2930d556a51be4ffab2b4",
-    "CheeseCut4D/TheoremV1D.lean": "7a6569e3e8a3d3b4f97ad27761e02a5c24ff7bcafe5967c44843130b62f1182e",
-    "CheeseCut4D/Window.lean": "8b958ac9f37f8710f7e01a1fc850f794899dcfa695b5df6dd3f666e00f84d733",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "32928fb2875b02a47441eea35656ae488b41a2ea02cb573793cc42d35c0b6ae6"
-  },
-  "per_file_code_signatures": {
-    "CheeseCut4D.lean": {
-      "code_sha256": "163bc02869b6bcff0e9f3d6fb062fe2ffca01eefa732a6736f3a1d120ec625f0",
-      "code_lines": 9,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CheeseCut4D/Defs.lean": {
-      "code_sha256": "324f7bdb509ecd276b354ec4744eff2bea049ff4401a0aafb6d96e31b28682ca",
-      "code_lines": 637,
-      "doc_slots": [
-        [
-          19,
-          false,
-          "mod_doc"
-        ],
-        [
-          22,
-          false,
-          "mod_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "mod_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "mod_doc"
-        ],
-        [
-          133,
-          false,
-          "mod_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          230,
-          false,
-          "decl_doc"
-        ],
-        [
-          241,
-          false,
-          "mod_doc"
-        ],
-        [
-          259,
-          false,
-          "decl_doc"
-        ],
-        [
-          333,
-          false,
-          "decl_doc"
-        ],
-        [
-          351,
-          false,
-          "decl_doc"
-        ],
-        [
-          488,
-          false,
-          "decl_doc"
-        ],
-        [
-          515,
-          false,
-          "mod_doc"
-        ],
-        [
-          532,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CheeseCut4D/LemmaG.lean": {
-      "code_sha256": "bb85815ec4a800f9ed75f491aa04158461b2d8f96b07e0bfd66387ed9a282afb",
-      "code_lines": 1762,
-      "doc_slots": [
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          21,
-          false,
-          "mod_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          195,
-          false,
-          "decl_doc"
-        ],
-        [
-          228,
-          false,
-          "decl_doc"
-        ],
-        [
-          266,
-          false,
-          "decl_doc"
-        ],
-        [
-          268,
-          false,
-          "decl_doc"
-        ],
-        [
-          270,
-          false,
-          "decl_doc"
-        ],
-        [
-          382,
-          false,
-          "decl_doc"
-        ],
-        [
-          396,
-          false,
-          "mod_doc"
-        ],
-        [
-          396,
-          false,
-          "decl_doc"
-        ],
-        [
-          448,
-          false,
-          "decl_doc"
-        ],
-        [
-          489,
-          false,
-          "decl_doc"
-        ],
-        [
-          522,
-          false,
-          "decl_doc"
-        ],
-        [
-          572,
-          false,
-          "decl_doc"
-        ],
-        [
-          674,
-          false,
-          "mod_doc"
-        ],
-        [
-          674,
-          false,
-          "decl_doc"
-        ],
-        [
-          676,
-          false,
-          "decl_doc"
-        ],
-        [
-          681,
-          false,
-          "decl_doc"
-        ],
-        [
-          683,
-          false,
-          "decl_doc"
-        ],
-        [
-          687,
-          false,
-          "decl_doc"
-        ],
-        [
-          693,
-          false,
-          "decl_doc"
-        ],
-        [
-          759,
-          false,
-          "decl_doc"
-        ],
-        [
-          865,
-          false,
-          "mod_doc"
-        ],
-        [
-          868,
-          false,
-          "decl_doc"
-        ],
-        [
-          883,
-          false,
-          "decl_doc"
-        ],
-        [
-          1048,
-          false,
-          "decl_doc"
-        ],
-        [
-          1086,
-          false,
-          "mod_doc"
-        ],
-        [
-          1086,
-          false,
-          "decl_doc"
-        ],
-        [
-          1305,
-          false,
-          "mod_doc"
-        ],
-        [
-          1305,
-          false,
-          "decl_doc"
-        ],
-        [
-          1328,
-          false,
-          "decl_doc"
-        ],
-        [
-          1606,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CheeseCut4D/LowerBound.lean": {
-      "code_sha256": "5d0dfc35bc56c42aabb0395d2cfadf2fc14de9082af521a0138a262f8783e954",
-      "code_lines": 732,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          92,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          219,
-          false,
-          "mod_doc"
-        ],
-        [
-          243,
-          false,
-          "decl_doc"
-        ],
-        [
-          507,
-          false,
-          "decl_doc"
-        ],
-        [
-          511,
-          false,
-          "decl_doc"
-        ],
-        [
-          519,
-          false,
-          "mod_doc"
-        ],
-        [
-          519,
-          false,
-          "decl_doc"
-        ],
-        [
-          544,
-          false,
-          "decl_doc"
-        ],
-        [
-          598,
-          false,
-          "decl_doc"
-        ],
-        [
-          638,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CheeseCut4D/RealDefs.lean": {
-      "code_sha256": "f9aa09781614afceff9325d081417cceb35a2a2d9eeb235c6a89688f8b4de19c",
-      "code_lines": 44,
-      "doc_slots": [
-        [
-          28,
-          false,
-          "mod_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CheeseCut4D/Sanity.lean": {
-      "code_sha256": "48eed70b8c55b8a676fb2e53173a12ae217721b568f4fc43eb9b57d322cd714b",
-      "code_lines": 798,
-      "doc_slots": [
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          478,
-          false,
-          "decl_doc"
-        ],
-        [
-          480,
-          false,
-          "decl_doc"
-        ],
-        [
-          483,
-          false,
-          "decl_doc"
-        ],
-        [
-          496,
-          false,
-          "decl_doc"
-        ],
-        [
-          502,
-          false,
-          "decl_doc"
-        ],
-        [
-          518,
-          false,
-          "decl_doc"
-        ],
-        [
-          527,
-          false,
-          "decl_doc"
-        ],
-        [
-          530,
-          false,
-          "decl_doc"
-        ],
-        [
-          534,
-          false,
-          "decl_doc"
-        ],
-        [
-          538,
-          false,
-          "decl_doc"
-        ],
-        [
-          542,
-          false,
-          "decl_doc"
-        ],
-        [
-          546,
-          false,
-          "decl_doc"
-        ],
-        [
-          561,
-          false,
-          "decl_doc"
-        ],
-        [
-          565,
-          false,
-          "decl_doc"
-        ],
-        [
-          569,
-          false,
-          "decl_doc"
-        ],
-        [
-          573,
-          false,
-          "decl_doc"
-        ],
-        [
-          582,
-          false,
-          "decl_doc"
-        ],
-        [
-          590,
-          false,
-          "decl_doc"
-        ],
-        [
-          594,
-          false,
-          "decl_doc"
-        ],
-        [
-          598,
-          false,
-          "decl_doc"
-        ],
-        [
-          600,
-          false,
-          "decl_doc"
-        ],
-        [
-          602,
-          false,
-          "decl_doc"
-        ],
-        [
-          606,
-          false,
-          "decl_doc"
-        ],
-        [
-          610,
-          false,
-          "decl_doc"
-        ],
-        [
-          618,
-          false,
-          "decl_doc"
-        ],
-        [
-          627,
-          false,
-          "decl_doc"
-        ],
-        [
-          636,
-          false,
-          "decl_doc"
-        ],
-        [
-          640,
-          false,
-          "decl_doc"
-        ],
-        [
-          642,
-          false,
-          "decl_doc"
-        ],
-        [
-          644,
-          false,
-          "decl_doc"
-        ],
-        [
-          648,
-          false,
-          "decl_doc"
-        ],
-        [
-          650,
-          false,
-          "decl_doc"
-        ],
-        [
-          652,
-          false,
-          "decl_doc"
-        ],
-        [
-          654,
-          false,
-          "decl_doc"
-        ],
-        [
-          658,
-          false,
-          "decl_doc"
-        ],
-        [
-          662,
-          false,
-          "decl_doc"
-        ],
-        [
-          665,
-          false,
-          "decl_doc"
-        ],
-        [
-          669,
-          false,
-          "decl_doc"
-        ],
-        [
-          673,
-          false,
-          "decl_doc"
-        ],
-        [
-          708,
-          false,
-          "decl_doc"
-        ],
-        [
-          714,
-          false,
-          "decl_doc"
-        ],
-        [
-          718,
-          false,
-          "decl_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ],
-        [
-          728,
-          false,
-          "decl_doc"
-        ],
-        [
-          732,
-          false,
-          "decl_doc"
-        ],
-        [
-          760,
-          false,
-          "decl_doc"
-        ],
-        [
-          764,
-          false,
-          "decl_doc"
-        ],
-        [
-          773,
-          false,
-          "decl_doc"
-        ],
-        [
-          782,
-          false,
-          "decl_doc"
-        ],
-        [
-          792,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CheeseCut4D/SlabAndDiag.lean": {
-      "code_sha256": "ca363b4c1e55d5e61d65b42f05a557f31bc51626c5b88b4efb9b06a7738fa0db",
-      "code_lines": 819,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "mod_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          303,
-          false,
-          "decl_doc"
-        ],
-        [
-          412,
-          false,
-          "decl_doc"
-        ],
-        [
-          422,
-          false,
-          "mod_doc"
-        ],
-        [
-          422,
-          false,
-          "decl_doc"
-        ],
-        [
-          424,
-          false,
-          "decl_doc"
-        ],
-        [
-          494,
-          false,
-          "decl_doc"
-        ],
-        [
-          496,
-          false,
-          "decl_doc"
-        ],
-        [
-          533,
-          false,
-          "decl_doc"
-        ],
-        [
-          535,
-          false,
-          "decl_doc"
-        ],
-        [
-          541,
-          false,
-          "decl_doc"
-        ],
-        [
-          588,
-          false,
-          "decl_doc"
-        ],
-        [
-          645,
-          false,
-          "decl_doc"
-        ],
-        [
-          648,
-          false,
-          "decl_doc"
-        ],
-        [
-          650,
-          false,
-          "decl_doc"
-        ],
-        [
-          811,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CheeseCut4D/TheoremV.lean": {
-      "code_sha256": "051ee78246e5e095420d1ed68682a8b565672ea18876821581aabd1a6329a5d1",
-      "code_lines": 1502,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          285,
-          false,
-          "decl_doc"
-        ],
-        [
-          340,
-          false,
-          "mod_doc"
-        ],
-        [
-          340,
-          false,
-          "decl_doc"
-        ],
-        [
-          428,
-          false,
-          "decl_doc"
-        ],
-        [
-          463,
-          false,
-          "decl_doc"
-        ],
-        [
-          470,
-          false,
-          "decl_doc"
-        ],
-        [
-          491,
-          false,
-          "decl_doc"
-        ],
-        [
-          557,
-          false,
-          "decl_doc"
-        ],
-        [
-          821,
-          false,
-          "mod_doc"
-        ],
-        [
-          821,
-          false,
-          "decl_doc"
-        ],
-        [
-          977,
-          false,
-          "decl_doc"
-        ],
-        [
-          1034,
-          false,
-          "decl_doc"
-        ],
-        [
-          1266,
-          false,
-          "mod_doc"
-        ],
-        [
-          1266,
-          false,
-          "decl_doc"
-        ],
-        [
-          1274,
-          false,
-          "decl_doc"
-        ],
-        [
-          1294,
-          false,
-          "decl_doc"
-        ],
-        [
-          1309,
-          false,
-          "decl_doc"
-        ],
-        [
-          1314,
-          false,
-          "mod_doc"
-        ],
-        [
-          1314,
-          false,
-          "decl_doc"
-        ],
-        [
-          1388,
-          false,
-          "decl_doc"
-        ],
-        [
-          1487,
-          false,
-          "decl_doc"
-        ],
-        [
-          1492,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CheeseCut4D/TheoremV1D.lean": {
-      "code_sha256": "38ab614a6622970a8f9e02f1b3dda8d341dd9b1d9e62bd0fad5c6997a144e3de",
-      "code_lines": 1484,
-      "doc_slots": [
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          21,
-          false,
-          "mod_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          295,
-          false,
-          "mod_doc"
-        ],
-        [
-          295,
-          false,
-          "decl_doc"
-        ],
-        [
-          322,
-          false,
-          "decl_doc"
-        ],
-        [
-          388,
-          false,
-          "decl_doc"
-        ],
-        [
-          465,
-          false,
-          "decl_doc"
-        ],
-        [
-          791,
-          false,
-          "mod_doc"
-        ],
-        [
-          791,
-          false,
-          "decl_doc"
-        ],
-        [
-          808,
-          false,
-          "decl_doc"
-        ],
-        [
-          919,
-          false,
-          "decl_doc"
-        ],
-        [
-          957,
-          false,
-          "mod_doc"
-        ],
-        [
-          957,
-          false,
-          "decl_doc"
-        ],
-        [
-          1133,
-          false,
-          "decl_doc"
-        ],
-        [
-          1214,
-          false,
-          "decl_doc"
-        ],
-        [
-          1298,
-          false,
-          "mod_doc"
-        ],
-        [
-          1298,
-          false,
-          "decl_doc"
-        ],
-        [
-          1301,
-          false,
-          "decl_doc"
-        ],
-        [
-          1306,
-          false,
-          "decl_doc"
-        ],
-        [
-          1353,
-          false,
-          "decl_doc"
-        ],
-        [
-          1401,
-          false,
-          "decl_doc"
-        ],
-        [
-          1416,
-          false,
-          "decl_doc"
-        ],
-        [
-          1431,
-          false,
-          "decl_doc"
-        ],
-        [
-          1448,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CheeseCut4D/Verify.lean": {
-      "code_sha256": "e0376282a2615d4ce55143e65c92f018e7643442306c2d82ff281882ecc98949",
-      "code_lines": 146,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CheeseCut4D/Window.lean": {
-      "code_sha256": "e7ae172c9d100d16b698f7881c2e1aaefd4fc077b02b777e23bf570c1846ed88",
-      "code_lines": 119,
-      "doc_slots": [
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "32928fb2875b02a47441eea35656ae488b41a2ea02cb573793cc42d35c0b6ae6",
-    "lakefile.toml": "6d3785a548919be683595852c540357bf37c5ad43f271b3587939bf4c81f4282"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "CheeseCut4D.sanity_prefixSum4_neg",
-      "CheeseCut4D.transfer_central_le_nonvacuous",
-      "CheeseCut4D.exists_eq_minCoord_nonvacuous",
-      "CheeseCut4D.meets4_iff_nonneg_nonvacuous",
-      "CheeseCut4D.ramp_unit_trap_nonvacuous",
-      "CheeseCut4D.sanity_posSum4_neg",
-      "CheeseCut4D.diag_line_cut_identity_nonvacuous",
-      "CheeseCut4D.sanity_Ar_neg",
-      "CheeseCut4D.chordDown_mono_nonvacuous",
-      "CheeseCut4D.sanity_weightedCount3_neg",
-      "CheeseCut4D.sanity_OpenCube4_pos",
-      "CheeseCut4D.Ar_sub_le_strip_nonvacuous",
-      "CheeseCut4D.sanity_tailCount3_neg",
-      "CheeseCut4D.theoremD_of_density_bound_nonvacuous",
-      "CheeseCut4D.densityList_one_one_nonvacuous",
-      "CheeseCut4D.sanity_maxCoord_neg",
-      "CheeseCut4D.cutCount4_le_maxCutCount4_nonvacuous",
-      "CheeseCut4D.sanity_IsSU_pos",
-      "CheeseCut4D.sanity_dropCoord_pos",
-      "CheeseCut4D.sum_wHalf_eq_trapSum_nonvacuous",
-      "CheeseCut4D.theoremD_4D_upper_bound_nonvacuous",
-      "CheeseCut4D.sanity_quadRamp_neg",
-      "CheeseCut4D.maxCutCount4_le_theoremE_nonvacuous",
-      "CheeseCut4D.exists_eq_maxCoord_nonvacuous",
-      "CheeseCut4D.sanity_F4_pos",
-      "CheeseCut4D.isNormal4_of_nonneg_pos_sum_nonvacuous",
-      "CheeseCut4D.prefixSum4_mono_nonvacuous",
-      "CheeseCut4D.theoremV_4D_far_field_nonvacuous",
-      "CheeseCut4D.sanity_chordLen_neg",
-      "CheeseCut4D.theoremD_counting_step_nonvacuous",
-      "CheeseCut4D.integral_unifDensity_nonvacuous",
-      "CheeseCut4D.card_sum_eq_3_nonvacuous",
-      "CheeseCut4D.not_mem_badOffsets4_iff_nonvacuous",
-      "CheeseCut4D.maxCutCount4_le_of_forall_nonvacuous",
-      "CheeseCut4D.sanity_Meets4_neg",
-      "CheeseCut4D.sanity_secondOrderRatio_neg",
-      "CheeseCut4D.sanity_maxCutCount4_pos",
-      "CheeseCut4D.measurableSet_upperMissCont_nonvacuous",
-      "CheeseCut4D.sanity_dropCoord_neg",
-      "CheeseCut4D.upper_facet_sum_eq_nonvacuous",
-      "CheeseCut4D.sanity_simplexSet_pos",
-      "CheeseCut4D.densityList_perm_nonvacuous",
-      "CheeseCut4D.weightedCount3_perm_nonvacuous",
-      "CheeseCut4D.cutCount4_le_pow4_nonvacuous",
-      "CheeseCut4D.sanity_dot3_pos",
-      "CheeseCut4D.volume_lowerMissCont_nonvacuous",
-      "CheeseCut4D.conv_isSU_nonvacuous",
-      "CheeseCut4D.sanity_CutCont_pos",
-      "CheeseCut4D.vol3Box_eq_measure_nonvacuous",
-      "CheeseCut4D.sanity_chordDown_neg",
-      "CheeseCut4D.densityList_scale_nonvacuous",
-      "CheeseCut4D.meets4_iff_range_nonvacuous",
-      "CheeseCut4D.sanity_cutSet4_pos",
-      "CheeseCut4D.vol_cutCont_sum_eq_nonvacuous",
-      "CheeseCut4D.sanity_cutSet4_neg",
-      "CheeseCut4D.lemmaG_step1_nonvacuous",
-      "CheeseCut4D.sanity_slabCount4_neg",
-      "CheeseCut4D.vol3Box_perm_nonvacuous",
-      "CheeseCut4D.sanity_prefixSum4_pos",
-      "CheeseCut4D.twoWeight_density_eq_nonvacuous",
-      "CheeseCut4D.sanity_IsBddCompact_pos",
-      "CheeseCut4D.Ar_eq_double_integral_nonvacuous",
-      "CheeseCut4D.densityList_le_uniform_nonvacuous",
-      "CheeseCut4D.sanity_tailCount3_pos",
-      "CheeseCut4D.sanity_secondOrderRatio_pos",
-      "CheeseCut4D.conv_assoc_nonvacuous",
-      "CheeseCut4D.sanity_conv_pos",
-      "CheeseCut4D.card_box_sum_eq_4_nonvacuous",
-      "CheeseCut4D.conv_isBddCompact_nonvacuous",
-      "CheeseCut4D.le_maxCoord_nonvacuous",
-      "CheeseCut4D.measurableSet_cutCont_nonvacuous",
-      "CheeseCut4D.sanity_conv_neg",
-      "CheeseCut4D.conv_comm_nonvacuous",
-      "CheeseCut4D.sanity_badOffsets4_neg",
-      "CheeseCut4D.hasDerivAt_Ar_nonvacuous",
-      "CheeseCut4D.card_simplexSet_one_nonvacuous",
-      "CheeseCut4D.sanity_cutCount4_pos",
-      "CheeseCut4D.volume_box_slab_le_nonvacuous",
-      "CheeseCut4D.zo02_4D_sandwich_nonvacuous",
-      "CheeseCut4D.sanity_diagLine_pos",
-      "CheeseCut4D.sanity_IsNormal4_neg",
-      "CheeseCut4D.prefixSum4_last_nonvacuous",
-      "CheeseCut4D.sanity_dot4_pos",
-      "CheeseCut4D.integral_twoWeightDensity_nonvacuous",
-      "CheeseCut4D.sanity_UpperBdry_neg",
-      "CheeseCut4D.sanity_maxCoord_pos",
-      "CheeseCut4D.propositionS_4D_nonvacuous",
-      "CheeseCut4D.lemmaK_tail_form_nonvacuous",
-      "CheeseCut4D.sanity_diagEnd_neg",
-      "CheeseCut4D.sanity_simplexSet_neg",
-      "CheeseCut4D.sum_dropCoord_nonvacuous",
-      "CheeseCut4D.sanity_diagStart_neg",
-      "CheeseCut4D.sanity_IsSU_neg",
-      "CheeseCut4D.exists_pos_generic_ge_nonvacuous",
-      "CheeseCut4D.cutCount4_eq_of_equiv_nonvacuous",
-      "CheeseCut4D.chordDown_bounds_nonvacuous",
-      "CheeseCut4D.card_upperBdry_nonvacuous",
-      "CheeseCut4D.three_dvd_F4_num_nonvacuous",
-      "CheeseCut4D.sanity_IsGeneric4_pos",
-      "CheeseCut4D.sanity_chordLen_pos",
-      "CheeseCut4D.weighted_facets_le_missed_nonvacuous",
-      "CheeseCut4D.sanity_minCoord_pos",
-      "CheeseCut4D.sanity_twoWeightCdf_pos",
-      "CheeseCut4D.sanity_vol3Box_neg",
-      "CheeseCut4D.lintegral_unif_conv_nonvacuous",
-      "CheeseCut4D.prefixSum4_zero_nonvacuous",
-      "CheeseCut4D.sanity_minCoord_neg",
-      "CheeseCut4D.card_lowerBdry_nonvacuous",
-      "CheeseCut4D.maxCutCount4_le_theoremD_nonvacuous",
-      "CheeseCut4D.measurableSet_lowerMissCont_nonvacuous",
-      "CheeseCut4D.sanity_CutCont_neg",
-      "CheeseCut4D.unifDensity_isSU_nonvacuous",
-      "CheeseCut4D.sanity_unifDensity_neg",
-      "CheeseCut4D.sanity_missedUpper_neg",
-      "CheeseCut4D.lintegral_unif_base_nonvacuous",
-      "CheeseCut4D.sanity_superlevelRadius_neg",
-      "CheeseCut4D.superlevelRadius_nonneg_nonvacuous",
-      "CheeseCut4D.unifDensity_isBddCompact_nonvacuous",
-      "CheeseCut4D.sanity_Meets4_pos",
-      "CheeseCut4D.layerCake_real_nonvacuous",
-      "CheeseCut4D.integral_max_linear_nonvacuous",
-      "CheeseCut4D.sanity_dot3_neg",
-      "CheeseCut4D.sanity_OpenCube4_neg",
-      "CheeseCut4D.sanity_lam1_pos",
-      "CheeseCut4D.card_simplexSet_two_nonvacuous",
-      "CheeseCut4D.twoWeightCdf_antitone_nonvacuous",
-      "CheeseCut4D.sanity_UpperBdry_pos",
-      "CheeseCut4D.prefixSum4_succ_nonvacuous",
-      "CheeseCut4D.cutCount4_perm_nonvacuous",
-      "CheeseCut4D.sanity_chordUp_neg",
-      "CheeseCut4D.sanity_twoWeightCdf_neg",
-      "CheeseCut4D.sanity_UpperMissCont_pos",
-      "CheeseCut4D.normal4_pos_sum_nonvacuous",
-      "CheeseCut4D.densityList_isBddCompact_nonvacuous",
-      "CheeseCut4D.sanity_missedLower_pos",
-      "CheeseCut4D.vol_Kprime_le_of_density_bound_nonvacuous",
-      "CheeseCut4D.cutCount4_le_two_cube_of_half_nonvacuous",
-      "CheeseCut4D.three_mul_F4_nonvacuous",
-      "CheeseCut4D.densityList_le_zero_nonvacuous",
-      "CheeseCut4D.isBddCompact_integrable_nonvacuous",
-      "CheeseCut4D.sanity_trapSum_pos",
-      "CheeseCut4D.diagStart_mem_lowerBdry_nonvacuous",
-      "CheeseCut4D.sanity_LowerBdry_neg",
-      "CheeseCut4D.sanity_chordUp_pos",
-      "CheeseCut4D.Ar_symm_nonvacuous",
-      "CheeseCut4D.sanity_missedLower_neg",
-      "CheeseCut4D.lam1_eq_intervalIntegral_nonvacuous",
-      "CheeseCut4D.lam_trap_bound_nonvacuous",
-      "CheeseCut4D.sanity_negSum4_neg",
-      "CheeseCut4D.sanity_missedUpper_pos",
-      "CheeseCut4D.cutCount4_flip_nonvacuous",
-      "CheeseCut4D.lemmaG_ordered_nonvacuous",
-      "CheeseCut4D.cutCount4_le_diag_lines_nonvacuous",
-      "CheeseCut4D.sanity_maxCutCount4_neg",
-      "CheeseCut4D.sanity_densityList_neg",
-      "CheeseCut4D.sanity_boxLayer4_pos",
-      "CheeseCut4D.sanity_boxLayer4_neg",
-      "CheeseCut4D.sanity_IsNormal4_pos",
-      "CheeseCut4D.su_superlevel_ae_nonvacuous",
-      "CheeseCut4D.sanity_IsBddCompact_neg",
-      "CheeseCut4D.volume_unit_cube_slab_le_nonvacuous",
-      "CheeseCut4D.bddAbove_counts4_nonvacuous",
-      "CheeseCut4D.chordUp_mono_nonvacuous",
-      "CheeseCut4D.ramp_trap_bounds_nonvacuous",
-      "CheeseCut4D.continuous_chordLen_nonvacuous",
-      "CheeseCut4D.chordLen_le_nonvacuous",
-      "CheeseCut4D.ar_trap_bound_nonvacuous",
-      "CheeseCut4D.F4_real_eq_nonvacuous",
-      "CheeseCut4D.sanity_posSum4_pos",
-      "CheeseCut4D.sanity_trapSum_neg",
-      "CheeseCut4D.lower_bound_F4_all_n_nonvacuous",
-      "CheeseCut4D.theoremV_bound_2_nonvacuous",
-      "CheeseCut4D.wlog_ordered_nonneg_4_nonvacuous",
-      "CheeseCut4D.three_dvd_F4_num_int_nonvacuous",
-      "CheeseCut4D.conv_scale_nonvacuous",
-      "CheeseCut4D.sanity_UpperMissCont_neg",
-      "CheeseCut4D.minCoord_le_nonvacuous",
-      "CheeseCut4D.densityList_isSU_nonvacuous",
-      "CheeseCut4D.mem_simplexSet_nonvacuous",
-      "CheeseCut4D.sanity_boxLayer3_neg",
-      "CheeseCut4D.sanity_boxLayer3_pos",
-      "CheeseCut4D.sanity_slabCount4_pos",
-      "CheeseCut4D.unifDensity_scale_nonvacuous",
-      "CheeseCut4D.sanity_negSum4_pos",
-      "CheeseCut4D.secondOrderRatio_bounds_nonvacuous",
-      "CheeseCut4D.sanity_F4_neg",
-      "CheeseCut4D.lemmaA_hyperplane_count_nonvacuous",
-      "CheeseCut4D.sanity_quadRamp_pos",
-      "CheeseCut4D.measure_hyperplane3_eq_zero_nonvacuous",
-      "CheeseCut4D.card_sum_eq_4_nonvacuous",
-      "CheeseCut4D.sanity_diagStart_pos",
-      "CheeseCut4D.diag_line_partition_4_nonvacuous",
-      "CheeseCut4D.cutCount4_scale_nonvacuous",
-      "CheeseCut4D.densityList_cons_cons_nonvacuous",
-      "CheeseCut4D.diagEnd_mem_upperBdry_nonvacuous",
-      "CheeseCut4D.lam1_eq_diff_nonvacuous",
-      "CheeseCut4D.sanity_densityList_pos",
-      "CheeseCut4D.maxCoord_lt_nonvacuous",
-      "CheeseCut4D.lintegral_comp_mul_left_pos_nonvacuous",
-      "CheeseCut4D.sanity_diagEnd_pos",
-      "CheeseCut4D.lemmaK_alpha_add_beta_nonvacuous",
-      "CheeseCut4D.sanity_cutCount4_neg",
-      "CheeseCut4D.card_boxLayer3_of_lt_nonvacuous",
-      "CheeseCut4D.lam1_nonneg_nonvacuous",
-      "CheeseCut4D.continuous_lam1_nonvacuous",
-      "CheeseCut4D.sanity_diagLine_neg",
-      "CheeseCut4D.sanity_wHalf_neg",
-      "CheeseCut4D.hasDerivAt_quadRamp_nonvacuous",
-      "CheeseCut4D.dot4_insertNth_nonvacuous",
-      "CheeseCut4D.sanity_LowerBdry_pos",
-      "CheeseCut4D.mem_cutSet4_nonvacuous",
-      "CheeseCut4D.sanity_Ar_pos",
-      "CheeseCut4D.sanity_weightedCount3_pos",
-      "CheeseCut4D.Ar_closed_form_nonvacuous",
-      "CheeseCut4D.lemmaK_four_slabs_nonvacuous",
-      "CheeseCut4D.sanity_unifDensity_pos",
-      "CheeseCut4D.theoremV_bound_3_nonvacuous",
-      "CheeseCut4D.sanity_chordDown_pos",
-      "CheeseCut4D.sanity_vol3Box_pos",
-      "CheeseCut4D.sanity_LowerMissCont_neg",
-      "CheeseCut4D.Ar_compl_nonvacuous",
-      "CheeseCut4D.theoremE_4D_upper_bound_nonvacuous",
-      "CheeseCut4D.sanity_wHalf_pos",
-      "CheeseCut4D.sanity_superlevelRadius_pos",
-      "CheeseCut4D.conv_symm_interval_nonvacuous",
-      "CheeseCut4D.sanity_IsGeneric4_neg",
-      "CheeseCut4D.diagStart_diagEnd_nonvacuous",
-      "CheeseCut4D.sanity_lam1_neg",
-      "CheeseCut4D.sanity_dot4_neg",
-      "CheeseCut4D.theoremV_bound_4_nonvacuous",
-      "CheeseCut4D.diagEnd_diagStart_nonvacuous",
-      "CheeseCut4D.isNormal4_iff_nonvacuous",
-      "CheeseCut4D.sanity_badOffsets4_pos",
-      "CheeseCut4D.sanity_LowerMissCont_pos"
-    ],
-    "nonvacuous_witnesses": 102,
-    "positive_tests": 50,
-    "negative_tests": 50,
-    "errors": []
-  },
-  "declarations_verified": 144,
-  "axioms_stdout_sha256": "77080b224453f0cb612c8c9e1be1b273da08841c6b386ade84a589030c75a9a1",
-  "axioms_out": "CheeseCut4D/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -3447,9 +1919,10 @@
       "CheeseCut4D.weightedCount3 (CheeseCut4D.LemmaG)"
     ],
     "custom_definition_count": 60,
-    "spec_comparator_checked": 195,
+    "spec_comparator_checked": 203,
     "spec_comparator_theorems_checked": 143,
-    "spec_comparator_definitions_checked": 52,
+    "spec_comparator_definitions_checked": 60,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -8776,6 +7249,1532 @@
         "CheeseCut4D.sanity_weightedCount3_neg"
       ]
     }
+  },
+  "target": "CheeseCut4D",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "CheeseCut4D/Sanity.lean",
+  "source_files": 11,
+  "sources_sha256": "a881e021e49346ec0013537ec81bfe4e5435f6567b24979879d38e7aa7bdee51",
+  "per_file_sha256": {
+    "CheeseCut4D.lean": "79dc9aa7ad963d3abddb71e17e87688489ab728794c109cc42a1fdb53a338175",
+    "CheeseCut4D/Defs.lean": "64083857aa33c4b8a620ddca50b8e752449d6593ab6819776d2febfba5f3ae95",
+    "CheeseCut4D/LemmaG.lean": "16bf4181f9a327054393da5cc525a4ebd40c70b88b8560ab1b704907d1c8b5fb",
+    "CheeseCut4D/LowerBound.lean": "5aaad3579ab2db3e46b95cc264aef0c10380799417d3e2a7a7cdd579727f73ee",
+    "CheeseCut4D/RealDefs.lean": "8ad7972ec1233adfe48c7ca879fc3b57e9c61f1de410cc037dd99e25adcb5073",
+    "CheeseCut4D/Sanity.lean": "2efa5571d20f2bdc8f7227b3d72f2c52e3e382632b14392137691ca4303c47e6",
+    "CheeseCut4D/SlabAndDiag.lean": "deb29132f1f1d25152e4f475c3b0f52a2919473715c7e4f54e632a9555e8fbc6",
+    "CheeseCut4D/TheoremV.lean": "5f04ed31c85469b9e1113b577946c699968addc9c0b9bdaf40c8959ade0b8930",
+    "CheeseCut4D/TheoremV1D.lean": "39bd5e30e73d178179946377eeb0c51986b0aa8d303384a0bd157cc9610a64d1",
+    "CheeseCut4D/Verify.lean": "dfba5d4dd5b9408990e3e0641e5337b5d1386d3aa40a7b11b1a4a1c781d6b390",
+    "CheeseCut4D/Window.lean": "8b958ac9f37f8710f7e01a1fc850f794899dcfa695b5df6dd3f666e00f84d733"
+  },
+  "inputs_sha256": {
+    "CheeseCut4D/Verify.lean": "dfba5d4dd5b9408990e3e0641e5337b5d1386d3aa40a7b11b1a4a1c781d6b390",
+    "CheeseCut4D.lean": "79dc9aa7ad963d3abddb71e17e87688489ab728794c109cc42a1fdb53a338175",
+    "CheeseCut4D/Defs.lean": "64083857aa33c4b8a620ddca50b8e752449d6593ab6819776d2febfba5f3ae95",
+    "CheeseCut4D/LemmaG.lean": "16bf4181f9a327054393da5cc525a4ebd40c70b88b8560ab1b704907d1c8b5fb",
+    "CheeseCut4D/LowerBound.lean": "5aaad3579ab2db3e46b95cc264aef0c10380799417d3e2a7a7cdd579727f73ee",
+    "CheeseCut4D/RealDefs.lean": "8ad7972ec1233adfe48c7ca879fc3b57e9c61f1de410cc037dd99e25adcb5073",
+    "CheeseCut4D/SlabAndDiag.lean": "deb29132f1f1d25152e4f475c3b0f52a2919473715c7e4f54e632a9555e8fbc6",
+    "CheeseCut4D/TheoremV.lean": "5f04ed31c85469b9e1113b577946c699968addc9c0b9bdaf40c8959ade0b8930",
+    "CheeseCut4D/TheoremV1D.lean": "39bd5e30e73d178179946377eeb0c51986b0aa8d303384a0bd157cc9610a64d1",
+    "CheeseCut4D/Window.lean": "8b958ac9f37f8710f7e01a1fc850f794899dcfa695b5df6dd3f666e00f84d733",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "32928fb2875b02a47441eea35656ae488b41a2ea02cb573793cc42d35c0b6ae6"
+  },
+  "per_file_code_signatures": {
+    "CheeseCut4D.lean": {
+      "code_sha256": "163bc02869b6bcff0e9f3d6fb062fe2ffca01eefa732a6736f3a1d120ec625f0",
+      "code_lines": 9,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CheeseCut4D/Defs.lean": {
+      "code_sha256": "324f7bdb509ecd276b354ec4744eff2bea049ff4401a0aafb6d96e31b28682ca",
+      "code_lines": 637,
+      "doc_slots": [
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "mod_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "mod_doc"
+        ],
+        [
+          133,
+          false,
+          "mod_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "mod_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          515,
+          false,
+          "mod_doc"
+        ],
+        [
+          532,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CheeseCut4D/LemmaG.lean": {
+      "code_sha256": "bb85815ec4a800f9ed75f491aa04158461b2d8f96b07e0bfd66387ed9a282afb",
+      "code_lines": 1762,
+      "doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "mod_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          489,
+          false,
+          "decl_doc"
+        ],
+        [
+          522,
+          false,
+          "decl_doc"
+        ],
+        [
+          572,
+          false,
+          "decl_doc"
+        ],
+        [
+          674,
+          false,
+          "mod_doc"
+        ],
+        [
+          674,
+          false,
+          "decl_doc"
+        ],
+        [
+          676,
+          false,
+          "decl_doc"
+        ],
+        [
+          681,
+          false,
+          "decl_doc"
+        ],
+        [
+          683,
+          false,
+          "decl_doc"
+        ],
+        [
+          687,
+          false,
+          "decl_doc"
+        ],
+        [
+          693,
+          false,
+          "decl_doc"
+        ],
+        [
+          759,
+          false,
+          "decl_doc"
+        ],
+        [
+          865,
+          false,
+          "mod_doc"
+        ],
+        [
+          868,
+          false,
+          "decl_doc"
+        ],
+        [
+          883,
+          false,
+          "decl_doc"
+        ],
+        [
+          1048,
+          false,
+          "decl_doc"
+        ],
+        [
+          1086,
+          false,
+          "mod_doc"
+        ],
+        [
+          1086,
+          false,
+          "decl_doc"
+        ],
+        [
+          1305,
+          false,
+          "mod_doc"
+        ],
+        [
+          1305,
+          false,
+          "decl_doc"
+        ],
+        [
+          1328,
+          false,
+          "decl_doc"
+        ],
+        [
+          1606,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CheeseCut4D/LowerBound.lean": {
+      "code_sha256": "5d0dfc35bc56c42aabb0395d2cfadf2fc14de9082af521a0138a262f8783e954",
+      "code_lines": 732,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "mod_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          511,
+          false,
+          "decl_doc"
+        ],
+        [
+          519,
+          false,
+          "mod_doc"
+        ],
+        [
+          519,
+          false,
+          "decl_doc"
+        ],
+        [
+          544,
+          false,
+          "decl_doc"
+        ],
+        [
+          598,
+          false,
+          "decl_doc"
+        ],
+        [
+          638,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CheeseCut4D/RealDefs.lean": {
+      "code_sha256": "f9aa09781614afceff9325d081417cceb35a2a2d9eeb235c6a89688f8b4de19c",
+      "code_lines": 44,
+      "doc_slots": [
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CheeseCut4D/Sanity.lean": {
+      "code_sha256": "48eed70b8c55b8a676fb2e53173a12ae217721b568f4fc43eb9b57d322cd714b",
+      "code_lines": 798,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          478,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          483,
+          false,
+          "decl_doc"
+        ],
+        [
+          496,
+          false,
+          "decl_doc"
+        ],
+        [
+          502,
+          false,
+          "decl_doc"
+        ],
+        [
+          518,
+          false,
+          "decl_doc"
+        ],
+        [
+          527,
+          false,
+          "decl_doc"
+        ],
+        [
+          530,
+          false,
+          "decl_doc"
+        ],
+        [
+          534,
+          false,
+          "decl_doc"
+        ],
+        [
+          538,
+          false,
+          "decl_doc"
+        ],
+        [
+          542,
+          false,
+          "decl_doc"
+        ],
+        [
+          546,
+          false,
+          "decl_doc"
+        ],
+        [
+          561,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          569,
+          false,
+          "decl_doc"
+        ],
+        [
+          573,
+          false,
+          "decl_doc"
+        ],
+        [
+          582,
+          false,
+          "decl_doc"
+        ],
+        [
+          590,
+          false,
+          "decl_doc"
+        ],
+        [
+          594,
+          false,
+          "decl_doc"
+        ],
+        [
+          598,
+          false,
+          "decl_doc"
+        ],
+        [
+          600,
+          false,
+          "decl_doc"
+        ],
+        [
+          602,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          610,
+          false,
+          "decl_doc"
+        ],
+        [
+          618,
+          false,
+          "decl_doc"
+        ],
+        [
+          627,
+          false,
+          "decl_doc"
+        ],
+        [
+          636,
+          false,
+          "decl_doc"
+        ],
+        [
+          640,
+          false,
+          "decl_doc"
+        ],
+        [
+          642,
+          false,
+          "decl_doc"
+        ],
+        [
+          644,
+          false,
+          "decl_doc"
+        ],
+        [
+          648,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ],
+        [
+          652,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          658,
+          false,
+          "decl_doc"
+        ],
+        [
+          662,
+          false,
+          "decl_doc"
+        ],
+        [
+          665,
+          false,
+          "decl_doc"
+        ],
+        [
+          669,
+          false,
+          "decl_doc"
+        ],
+        [
+          673,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          714,
+          false,
+          "decl_doc"
+        ],
+        [
+          718,
+          false,
+          "decl_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ],
+        [
+          728,
+          false,
+          "decl_doc"
+        ],
+        [
+          732,
+          false,
+          "decl_doc"
+        ],
+        [
+          760,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ],
+        [
+          773,
+          false,
+          "decl_doc"
+        ],
+        [
+          782,
+          false,
+          "decl_doc"
+        ],
+        [
+          792,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CheeseCut4D/SlabAndDiag.lean": {
+      "code_sha256": "ca363b4c1e55d5e61d65b42f05a557f31bc51626c5b88b4efb9b06a7738fa0db",
+      "code_lines": 819,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "mod_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          412,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "mod_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          494,
+          false,
+          "decl_doc"
+        ],
+        [
+          496,
+          false,
+          "decl_doc"
+        ],
+        [
+          533,
+          false,
+          "decl_doc"
+        ],
+        [
+          535,
+          false,
+          "decl_doc"
+        ],
+        [
+          541,
+          false,
+          "decl_doc"
+        ],
+        [
+          588,
+          false,
+          "decl_doc"
+        ],
+        [
+          645,
+          false,
+          "decl_doc"
+        ],
+        [
+          648,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ],
+        [
+          811,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CheeseCut4D/TheoremV.lean": {
+      "code_sha256": "051ee78246e5e095420d1ed68682a8b565672ea18876821581aabd1a6329a5d1",
+      "code_lines": 1502,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "mod_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          428,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ],
+        [
+          491,
+          false,
+          "decl_doc"
+        ],
+        [
+          557,
+          false,
+          "decl_doc"
+        ],
+        [
+          821,
+          false,
+          "mod_doc"
+        ],
+        [
+          821,
+          false,
+          "decl_doc"
+        ],
+        [
+          977,
+          false,
+          "decl_doc"
+        ],
+        [
+          1034,
+          false,
+          "decl_doc"
+        ],
+        [
+          1266,
+          false,
+          "mod_doc"
+        ],
+        [
+          1266,
+          false,
+          "decl_doc"
+        ],
+        [
+          1274,
+          false,
+          "decl_doc"
+        ],
+        [
+          1294,
+          false,
+          "decl_doc"
+        ],
+        [
+          1309,
+          false,
+          "decl_doc"
+        ],
+        [
+          1314,
+          false,
+          "mod_doc"
+        ],
+        [
+          1314,
+          false,
+          "decl_doc"
+        ],
+        [
+          1388,
+          false,
+          "decl_doc"
+        ],
+        [
+          1487,
+          false,
+          "decl_doc"
+        ],
+        [
+          1492,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CheeseCut4D/TheoremV1D.lean": {
+      "code_sha256": "38ab614a6622970a8f9e02f1b3dda8d341dd9b1d9e62bd0fad5c6997a144e3de",
+      "code_lines": 1484,
+      "doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "mod_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          791,
+          false,
+          "mod_doc"
+        ],
+        [
+          791,
+          false,
+          "decl_doc"
+        ],
+        [
+          808,
+          false,
+          "decl_doc"
+        ],
+        [
+          919,
+          false,
+          "decl_doc"
+        ],
+        [
+          957,
+          false,
+          "mod_doc"
+        ],
+        [
+          957,
+          false,
+          "decl_doc"
+        ],
+        [
+          1133,
+          false,
+          "decl_doc"
+        ],
+        [
+          1214,
+          false,
+          "decl_doc"
+        ],
+        [
+          1298,
+          false,
+          "mod_doc"
+        ],
+        [
+          1298,
+          false,
+          "decl_doc"
+        ],
+        [
+          1301,
+          false,
+          "decl_doc"
+        ],
+        [
+          1306,
+          false,
+          "decl_doc"
+        ],
+        [
+          1353,
+          false,
+          "decl_doc"
+        ],
+        [
+          1401,
+          false,
+          "decl_doc"
+        ],
+        [
+          1416,
+          false,
+          "decl_doc"
+        ],
+        [
+          1431,
+          false,
+          "decl_doc"
+        ],
+        [
+          1448,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CheeseCut4D/Verify.lean": {
+      "code_sha256": "e0376282a2615d4ce55143e65c92f018e7643442306c2d82ff281882ecc98949",
+      "code_lines": 146,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CheeseCut4D/Window.lean": {
+      "code_sha256": "e7ae172c9d100d16b698f7881c2e1aaefd4fc077b02b777e23bf570c1846ed88",
+      "code_lines": 119,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "32928fb2875b02a47441eea35656ae488b41a2ea02cb573793cc42d35c0b6ae6",
+    "lakefile.toml": "6d3785a548919be683595852c540357bf37c5ad43f271b3587939bf4c81f4282"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "CheeseCut4D.sanity_prefixSum4_neg",
+      "CheeseCut4D.transfer_central_le_nonvacuous",
+      "CheeseCut4D.exists_eq_minCoord_nonvacuous",
+      "CheeseCut4D.meets4_iff_nonneg_nonvacuous",
+      "CheeseCut4D.ramp_unit_trap_nonvacuous",
+      "CheeseCut4D.sanity_posSum4_neg",
+      "CheeseCut4D.diag_line_cut_identity_nonvacuous",
+      "CheeseCut4D.sanity_Ar_neg",
+      "CheeseCut4D.chordDown_mono_nonvacuous",
+      "CheeseCut4D.sanity_weightedCount3_neg",
+      "CheeseCut4D.sanity_OpenCube4_pos",
+      "CheeseCut4D.Ar_sub_le_strip_nonvacuous",
+      "CheeseCut4D.sanity_tailCount3_neg",
+      "CheeseCut4D.theoremD_of_density_bound_nonvacuous",
+      "CheeseCut4D.densityList_one_one_nonvacuous",
+      "CheeseCut4D.sanity_maxCoord_neg",
+      "CheeseCut4D.cutCount4_le_maxCutCount4_nonvacuous",
+      "CheeseCut4D.sanity_IsSU_pos",
+      "CheeseCut4D.sanity_dropCoord_pos",
+      "CheeseCut4D.sum_wHalf_eq_trapSum_nonvacuous",
+      "CheeseCut4D.theoremD_4D_upper_bound_nonvacuous",
+      "CheeseCut4D.sanity_quadRamp_neg",
+      "CheeseCut4D.maxCutCount4_le_theoremE_nonvacuous",
+      "CheeseCut4D.exists_eq_maxCoord_nonvacuous",
+      "CheeseCut4D.sanity_F4_pos",
+      "CheeseCut4D.isNormal4_of_nonneg_pos_sum_nonvacuous",
+      "CheeseCut4D.prefixSum4_mono_nonvacuous",
+      "CheeseCut4D.theoremV_4D_far_field_nonvacuous",
+      "CheeseCut4D.sanity_chordLen_neg",
+      "CheeseCut4D.theoremD_counting_step_nonvacuous",
+      "CheeseCut4D.integral_unifDensity_nonvacuous",
+      "CheeseCut4D.card_sum_eq_3_nonvacuous",
+      "CheeseCut4D.not_mem_badOffsets4_iff_nonvacuous",
+      "CheeseCut4D.maxCutCount4_le_of_forall_nonvacuous",
+      "CheeseCut4D.sanity_Meets4_neg",
+      "CheeseCut4D.sanity_secondOrderRatio_neg",
+      "CheeseCut4D.sanity_maxCutCount4_pos",
+      "CheeseCut4D.measurableSet_upperMissCont_nonvacuous",
+      "CheeseCut4D.sanity_dropCoord_neg",
+      "CheeseCut4D.upper_facet_sum_eq_nonvacuous",
+      "CheeseCut4D.sanity_simplexSet_pos",
+      "CheeseCut4D.densityList_perm_nonvacuous",
+      "CheeseCut4D.weightedCount3_perm_nonvacuous",
+      "CheeseCut4D.cutCount4_le_pow4_nonvacuous",
+      "CheeseCut4D.sanity_dot3_pos",
+      "CheeseCut4D.volume_lowerMissCont_nonvacuous",
+      "CheeseCut4D.conv_isSU_nonvacuous",
+      "CheeseCut4D.sanity_CutCont_pos",
+      "CheeseCut4D.vol3Box_eq_measure_nonvacuous",
+      "CheeseCut4D.sanity_chordDown_neg",
+      "CheeseCut4D.densityList_scale_nonvacuous",
+      "CheeseCut4D.meets4_iff_range_nonvacuous",
+      "CheeseCut4D.sanity_cutSet4_pos",
+      "CheeseCut4D.vol_cutCont_sum_eq_nonvacuous",
+      "CheeseCut4D.sanity_cutSet4_neg",
+      "CheeseCut4D.lemmaG_step1_nonvacuous",
+      "CheeseCut4D.sanity_slabCount4_neg",
+      "CheeseCut4D.vol3Box_perm_nonvacuous",
+      "CheeseCut4D.sanity_prefixSum4_pos",
+      "CheeseCut4D.twoWeight_density_eq_nonvacuous",
+      "CheeseCut4D.sanity_IsBddCompact_pos",
+      "CheeseCut4D.Ar_eq_double_integral_nonvacuous",
+      "CheeseCut4D.densityList_le_uniform_nonvacuous",
+      "CheeseCut4D.sanity_tailCount3_pos",
+      "CheeseCut4D.sanity_secondOrderRatio_pos",
+      "CheeseCut4D.conv_assoc_nonvacuous",
+      "CheeseCut4D.sanity_conv_pos",
+      "CheeseCut4D.card_box_sum_eq_4_nonvacuous",
+      "CheeseCut4D.conv_isBddCompact_nonvacuous",
+      "CheeseCut4D.le_maxCoord_nonvacuous",
+      "CheeseCut4D.measurableSet_cutCont_nonvacuous",
+      "CheeseCut4D.sanity_conv_neg",
+      "CheeseCut4D.conv_comm_nonvacuous",
+      "CheeseCut4D.sanity_badOffsets4_neg",
+      "CheeseCut4D.hasDerivAt_Ar_nonvacuous",
+      "CheeseCut4D.card_simplexSet_one_nonvacuous",
+      "CheeseCut4D.sanity_cutCount4_pos",
+      "CheeseCut4D.volume_box_slab_le_nonvacuous",
+      "CheeseCut4D.zo02_4D_sandwich_nonvacuous",
+      "CheeseCut4D.sanity_diagLine_pos",
+      "CheeseCut4D.sanity_IsNormal4_neg",
+      "CheeseCut4D.prefixSum4_last_nonvacuous",
+      "CheeseCut4D.sanity_dot4_pos",
+      "CheeseCut4D.integral_twoWeightDensity_nonvacuous",
+      "CheeseCut4D.sanity_UpperBdry_neg",
+      "CheeseCut4D.sanity_maxCoord_pos",
+      "CheeseCut4D.propositionS_4D_nonvacuous",
+      "CheeseCut4D.lemmaK_tail_form_nonvacuous",
+      "CheeseCut4D.sanity_diagEnd_neg",
+      "CheeseCut4D.sanity_simplexSet_neg",
+      "CheeseCut4D.sum_dropCoord_nonvacuous",
+      "CheeseCut4D.sanity_diagStart_neg",
+      "CheeseCut4D.sanity_IsSU_neg",
+      "CheeseCut4D.exists_pos_generic_ge_nonvacuous",
+      "CheeseCut4D.cutCount4_eq_of_equiv_nonvacuous",
+      "CheeseCut4D.chordDown_bounds_nonvacuous",
+      "CheeseCut4D.card_upperBdry_nonvacuous",
+      "CheeseCut4D.three_dvd_F4_num_nonvacuous",
+      "CheeseCut4D.sanity_IsGeneric4_pos",
+      "CheeseCut4D.sanity_chordLen_pos",
+      "CheeseCut4D.weighted_facets_le_missed_nonvacuous",
+      "CheeseCut4D.sanity_minCoord_pos",
+      "CheeseCut4D.sanity_twoWeightCdf_pos",
+      "CheeseCut4D.sanity_vol3Box_neg",
+      "CheeseCut4D.lintegral_unif_conv_nonvacuous",
+      "CheeseCut4D.prefixSum4_zero_nonvacuous",
+      "CheeseCut4D.sanity_minCoord_neg",
+      "CheeseCut4D.card_lowerBdry_nonvacuous",
+      "CheeseCut4D.maxCutCount4_le_theoremD_nonvacuous",
+      "CheeseCut4D.measurableSet_lowerMissCont_nonvacuous",
+      "CheeseCut4D.sanity_CutCont_neg",
+      "CheeseCut4D.unifDensity_isSU_nonvacuous",
+      "CheeseCut4D.sanity_unifDensity_neg",
+      "CheeseCut4D.sanity_missedUpper_neg",
+      "CheeseCut4D.lintegral_unif_base_nonvacuous",
+      "CheeseCut4D.sanity_superlevelRadius_neg",
+      "CheeseCut4D.superlevelRadius_nonneg_nonvacuous",
+      "CheeseCut4D.unifDensity_isBddCompact_nonvacuous",
+      "CheeseCut4D.sanity_Meets4_pos",
+      "CheeseCut4D.layerCake_real_nonvacuous",
+      "CheeseCut4D.integral_max_linear_nonvacuous",
+      "CheeseCut4D.sanity_dot3_neg",
+      "CheeseCut4D.sanity_OpenCube4_neg",
+      "CheeseCut4D.sanity_lam1_pos",
+      "CheeseCut4D.card_simplexSet_two_nonvacuous",
+      "CheeseCut4D.twoWeightCdf_antitone_nonvacuous",
+      "CheeseCut4D.sanity_UpperBdry_pos",
+      "CheeseCut4D.prefixSum4_succ_nonvacuous",
+      "CheeseCut4D.cutCount4_perm_nonvacuous",
+      "CheeseCut4D.sanity_chordUp_neg",
+      "CheeseCut4D.sanity_twoWeightCdf_neg",
+      "CheeseCut4D.sanity_UpperMissCont_pos",
+      "CheeseCut4D.normal4_pos_sum_nonvacuous",
+      "CheeseCut4D.densityList_isBddCompact_nonvacuous",
+      "CheeseCut4D.sanity_missedLower_pos",
+      "CheeseCut4D.vol_Kprime_le_of_density_bound_nonvacuous",
+      "CheeseCut4D.cutCount4_le_two_cube_of_half_nonvacuous",
+      "CheeseCut4D.three_mul_F4_nonvacuous",
+      "CheeseCut4D.densityList_le_zero_nonvacuous",
+      "CheeseCut4D.isBddCompact_integrable_nonvacuous",
+      "CheeseCut4D.sanity_trapSum_pos",
+      "CheeseCut4D.diagStart_mem_lowerBdry_nonvacuous",
+      "CheeseCut4D.sanity_LowerBdry_neg",
+      "CheeseCut4D.sanity_chordUp_pos",
+      "CheeseCut4D.Ar_symm_nonvacuous",
+      "CheeseCut4D.sanity_missedLower_neg",
+      "CheeseCut4D.lam1_eq_intervalIntegral_nonvacuous",
+      "CheeseCut4D.lam_trap_bound_nonvacuous",
+      "CheeseCut4D.sanity_negSum4_neg",
+      "CheeseCut4D.sanity_missedUpper_pos",
+      "CheeseCut4D.cutCount4_flip_nonvacuous",
+      "CheeseCut4D.lemmaG_ordered_nonvacuous",
+      "CheeseCut4D.cutCount4_le_diag_lines_nonvacuous",
+      "CheeseCut4D.sanity_maxCutCount4_neg",
+      "CheeseCut4D.sanity_densityList_neg",
+      "CheeseCut4D.sanity_boxLayer4_pos",
+      "CheeseCut4D.sanity_boxLayer4_neg",
+      "CheeseCut4D.sanity_IsNormal4_pos",
+      "CheeseCut4D.su_superlevel_ae_nonvacuous",
+      "CheeseCut4D.sanity_IsBddCompact_neg",
+      "CheeseCut4D.volume_unit_cube_slab_le_nonvacuous",
+      "CheeseCut4D.bddAbove_counts4_nonvacuous",
+      "CheeseCut4D.chordUp_mono_nonvacuous",
+      "CheeseCut4D.ramp_trap_bounds_nonvacuous",
+      "CheeseCut4D.continuous_chordLen_nonvacuous",
+      "CheeseCut4D.chordLen_le_nonvacuous",
+      "CheeseCut4D.ar_trap_bound_nonvacuous",
+      "CheeseCut4D.F4_real_eq_nonvacuous",
+      "CheeseCut4D.sanity_posSum4_pos",
+      "CheeseCut4D.sanity_trapSum_neg",
+      "CheeseCut4D.lower_bound_F4_all_n_nonvacuous",
+      "CheeseCut4D.theoremV_bound_2_nonvacuous",
+      "CheeseCut4D.wlog_ordered_nonneg_4_nonvacuous",
+      "CheeseCut4D.three_dvd_F4_num_int_nonvacuous",
+      "CheeseCut4D.conv_scale_nonvacuous",
+      "CheeseCut4D.sanity_UpperMissCont_neg",
+      "CheeseCut4D.minCoord_le_nonvacuous",
+      "CheeseCut4D.densityList_isSU_nonvacuous",
+      "CheeseCut4D.mem_simplexSet_nonvacuous",
+      "CheeseCut4D.sanity_boxLayer3_neg",
+      "CheeseCut4D.sanity_boxLayer3_pos",
+      "CheeseCut4D.sanity_slabCount4_pos",
+      "CheeseCut4D.unifDensity_scale_nonvacuous",
+      "CheeseCut4D.sanity_negSum4_pos",
+      "CheeseCut4D.secondOrderRatio_bounds_nonvacuous",
+      "CheeseCut4D.sanity_F4_neg",
+      "CheeseCut4D.lemmaA_hyperplane_count_nonvacuous",
+      "CheeseCut4D.sanity_quadRamp_pos",
+      "CheeseCut4D.measure_hyperplane3_eq_zero_nonvacuous",
+      "CheeseCut4D.card_sum_eq_4_nonvacuous",
+      "CheeseCut4D.sanity_diagStart_pos",
+      "CheeseCut4D.diag_line_partition_4_nonvacuous",
+      "CheeseCut4D.cutCount4_scale_nonvacuous",
+      "CheeseCut4D.densityList_cons_cons_nonvacuous",
+      "CheeseCut4D.diagEnd_mem_upperBdry_nonvacuous",
+      "CheeseCut4D.lam1_eq_diff_nonvacuous",
+      "CheeseCut4D.sanity_densityList_pos",
+      "CheeseCut4D.maxCoord_lt_nonvacuous",
+      "CheeseCut4D.lintegral_comp_mul_left_pos_nonvacuous",
+      "CheeseCut4D.sanity_diagEnd_pos",
+      "CheeseCut4D.lemmaK_alpha_add_beta_nonvacuous",
+      "CheeseCut4D.sanity_cutCount4_neg",
+      "CheeseCut4D.card_boxLayer3_of_lt_nonvacuous",
+      "CheeseCut4D.lam1_nonneg_nonvacuous",
+      "CheeseCut4D.continuous_lam1_nonvacuous",
+      "CheeseCut4D.sanity_diagLine_neg",
+      "CheeseCut4D.sanity_wHalf_neg",
+      "CheeseCut4D.hasDerivAt_quadRamp_nonvacuous",
+      "CheeseCut4D.dot4_insertNth_nonvacuous",
+      "CheeseCut4D.sanity_LowerBdry_pos",
+      "CheeseCut4D.mem_cutSet4_nonvacuous",
+      "CheeseCut4D.sanity_Ar_pos",
+      "CheeseCut4D.sanity_weightedCount3_pos",
+      "CheeseCut4D.Ar_closed_form_nonvacuous",
+      "CheeseCut4D.lemmaK_four_slabs_nonvacuous",
+      "CheeseCut4D.sanity_unifDensity_pos",
+      "CheeseCut4D.theoremV_bound_3_nonvacuous",
+      "CheeseCut4D.sanity_chordDown_pos",
+      "CheeseCut4D.sanity_vol3Box_pos",
+      "CheeseCut4D.sanity_LowerMissCont_neg",
+      "CheeseCut4D.Ar_compl_nonvacuous",
+      "CheeseCut4D.theoremE_4D_upper_bound_nonvacuous",
+      "CheeseCut4D.sanity_wHalf_pos",
+      "CheeseCut4D.sanity_superlevelRadius_pos",
+      "CheeseCut4D.conv_symm_interval_nonvacuous",
+      "CheeseCut4D.sanity_IsGeneric4_neg",
+      "CheeseCut4D.diagStart_diagEnd_nonvacuous",
+      "CheeseCut4D.sanity_lam1_neg",
+      "CheeseCut4D.sanity_dot4_neg",
+      "CheeseCut4D.theoremV_bound_4_nonvacuous",
+      "CheeseCut4D.diagEnd_diagStart_nonvacuous",
+      "CheeseCut4D.isNormal4_iff_nonvacuous",
+      "CheeseCut4D.sanity_badOffsets4_pos",
+      "CheeseCut4D.sanity_LowerMissCont_pos"
+    ],
+    "nonvacuous_witnesses": 102,
+    "positive_tests": 50,
+    "negative_tests": 50,
+    "errors": []
   },
   "reader_copy_rewrites": {
     "lake-manifest.json": {

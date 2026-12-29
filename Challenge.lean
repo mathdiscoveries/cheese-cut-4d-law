@@ -61,7 +61,7 @@ noncomputable def wHalf (h s : ℕ) : ℝ :=
 /-- Trapezoid rule sum `∑_{s=0}^{h-1} (f(s) + f(s+1)) / 2`. -/
 noncomputable def trapSum (h : ℕ) (f : ℝ → ℝ) : ℝ :=
   ∑ s ∈ Finset.range h, (f (s : ℝ) + f ((s + 1 : ℕ) : ℝ)) / 2
-/-- Quadratic ramp `max(u, 0)² / 2`, smooth with derivative `max(u, 0)`. -/
+/-- Quadratic ramp `max(u, 0)² / 2`, continuously differentiable with derivative `max(u, 0)`. -/
 noncomputable def quadRamp (u : ℝ) : ℝ :=
   (max u 0) ^ 2 / 2
 /-- Density of `a U` (`U ~ Unif[-1/2, 1/2]`) for `a > 0`: `(1 / a) 1_{[-a/2, a/2]}`. -/
@@ -191,9 +191,9 @@ theorem wlog_ordered_nonneg_4 (n : ℕ) (v : Fin 4 → ℝ) (t : ℝ) (hv : IsNo
       cutCount4 n v t = cutCount4 n v' t' := by sorry
 
 /-! ### Open perturbation to strictly positive normal and generic offset -/
-/-- **Open perturbation (`exists_pos_generic_ge`):** For any nonzero hyperplane `(v, t)` and
-any finite forbidden offset set `Bad : Finset ℝ` (depending on the perturbed normal `v'`),
-there exist `v'` with `0 < v' 0 ≤ v' 1 ≤ v' 2 ≤ v' 3`, `∑ i, v' i = 1`, and `t' ∉ Bad v'`
+/-- **Open perturbation (`exists_pos_generic_ge`):** For any `n : ℕ`, nonzero normal `v`,
+offset `t : ℝ` and function `Bad : (Fin 4 → ℝ) → Finset ℝ` assigning forbidden offsets to
+each normal, there exist `v'` and `t'` with `0 < v' 0 ≤ v' 1 ≤ v' 2 ≤ v' 3`, `∑ i, v' i = 1`, and `t' ∉ Bad v'`
 such that `cutCount4 n v t ≤ cutCount4 n v' t'`. -/
 theorem exists_pos_generic_ge (n : ℕ) (v : Fin 4 → ℝ) (t : ℝ) (hv : IsNormal4 v)
     (Bad : (Fin 4 → ℝ) → Finset ℝ) :
@@ -371,10 +371,10 @@ theorem card_simplexSet_two (s : ℕ) : (simplexSet 2 s).card = s + 1 := by sorr
 theorem card_sum_eq_3 (s : ℕ) : (simplexSet 3 s).card = Nat.choose (s + 2) 2 := by sorry
 /-- Exact formula `#{z : Fin 4 → ℕ | ∑ i, z i = s} = Nat.choose (s + 3) 3`. -/
 theorem card_sum_eq_4 (s : ℕ) : (simplexSet 4 s).card = Nat.choose (s + 3) 3 := by sorry
-/-- Number of cells `z : Fin 4 → Fin n` with coordinate sum `s`. -/
+/-- Finite set of cells `z : Fin 4 → Fin n` with coordinate sum `s`. -/
 def boxLayer4 (n s : ℕ) : Finset (Fin 4 → Fin n) :=
   (Finset.univ : Finset (Fin 4 → Fin n)).filter (fun z => ∑ i : Fin 4, (z i : ℕ) = s)
-/-- Number of triples `z : Fin 3 → Fin n` with coordinate sum `s`. -/
+/-- Finite set of triples `z : Fin 3 → Fin n` with coordinate sum `s`. -/
 def boxLayer3 (n s : ℕ) : Finset (Fin 3 → Fin n) :=
   (Finset.univ : Finset (Fin 3 → Fin n)).filter (fun z => ∑ i : Fin 3, (z i : ℕ) = s)
 theorem card_boxLayer3_of_lt {n s : ℕ} (hs : s < n) :
@@ -506,7 +506,8 @@ theorem ramp_unit_trap {α β : ℝ} (hβ : 0 < β) (s : ℕ) :
     0 ≤ (r (s : ℝ) + r ((s + 1 : ℕ) : ℝ)) / 2 - ∫ x in (s : ℝ)..((s + 1 : ℕ) : ℝ), r x ∧
     (r (s : ℝ) + r ((s + 1 : ℕ) : ℝ)) / 2 - ∫ x in (s : ℝ)..((s + 1 : ℕ) : ℝ), r x ≤
       if (s : ℝ) < α / β ∧ α / β < (s : ℝ) + 1 then β / 8 else 0 := by sorry
-/-- Global trapezoid bounds for a linear ramp `r(x) = max (α - β x) 0` on `[0, h]`:
+/-- For `h : ℕ` and `α, β : ℝ` with `β > 0`, the linear ramp `r(x) = max (α - β x) 0`
+on `[0, h]` satisfies
 `0 ≤ trapSum h r - ∫_0^h r(x) dx ≤ β / 8`. -/
 theorem ramp_trap_bounds (h : ℕ) {α β : ℝ} (hβ : 0 < β) :
     let r : ℝ → ℝ := fun x => max (α - β * x) 0
@@ -572,7 +573,8 @@ theorem lemmaG_ordered (h : ℕ) {p_o p_m p_i : ℝ} (hpo : 0 < p_o) (hpm : 0 < 
       weightedCount3 h ![p_o, p_m, p_i] c := by sorry
 
 /-! ### 3D Lebesgue Volume Identification and Permutation Symmetry of `vol3Box` -/
-/-- For `p1 > 0` and `p2 > 0`, `Ar h p1 p2 c` equals the iterated integral of the 2D box indicator. -/
+/-- For `h : ℕ`, `p1, p2 > 0` and `c : ℝ`, `Ar h p1 p2 c` equals the iterated integral
+of the indicator of `p1 * x1 + p2 * x2 < c` over `[0, h]²`. -/
 theorem Ar_eq_double_integral {h : ℕ} {p1 p2 : ℝ} (_hp1 : 0 < p1) (hp2 : 0 < p2) (c : ℝ) :
     Ar h p1 p2 c =
       ∫ x1 in (0 : ℝ)..(h : ℝ), ∫ x2 in (0 : ℝ)..(h : ℝ),
@@ -681,7 +683,8 @@ theorem densityList_scale {c : ℝ} (hc : 0 < c) :
 /-- Layer-cake identity: for `0 ≤ v ≤ M`, `v = ∫ lam in Ioc 0 M, 1[lam < v]`. -/
 theorem layerCake_real {v M : ℝ} (hv0 : 0 ≤ v) (hvM : v ≤ M) :
     v = ∫ lam in Set.Ioc (0 : ℝ) M, (if lam < v then (1 : ℝ) else 0) := by sorry
-/-- Half-length of the superlevel set `{x | lam < g x}` for an SU compactly supported `g`. -/
+/-- Real supremum of the nonnegative `x` with `lam < g x`. For compactly supported
+symmetric unimodal `g` and `lam > 0`, this is the half-length of the superlevel set. -/
 noncomputable def superlevelRadius (g : ℝ → ℝ) (lam : ℝ) : ℝ :=
   sSup {x : ℝ | 0 ≤ x ∧ lam < g x}
 theorem superlevelRadius_nonneg {g : ℝ → ℝ} {R : ℝ} (hR : 0 ≤ R) (hsupp : ∀ x, R < |x| → g x = 0)
@@ -820,7 +823,7 @@ theorem upper_facet_sum_eq (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i) (
     ∑ m : Fin 4, ENNReal.ofReal (vol3Box h (dropCoord m v) (t - W - (h : ℝ) * v m)) =
       ∑ l : Fin 4, volume (UpperMissCont h v t l) := by sorry
 
-/-! ### Part 3: Partition of `(0, h)³` and Diagonal Shear Bound (`vol_Kprime_le_of_density_bound`) -/
+/-! ### Part 3: Almost-everywhere partition of `(0, h)³` and Diagonal Shear Bound (`vol_Kprime_le_of_density_bound`) -/
 /-- For positive normal `v` (`∀ i, 0 < v i`), exact volume identity
 `∑ l, (volume (CutCont h v t l)).toReal = 4 * h³ - volUL`. -/
 theorem vol_cutCont_sum_eq (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i) (t : ℝ) :
@@ -843,7 +846,8 @@ theorem vol_Kprime_le_of_density_bound (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i
 
 /-! ### Part 4: Unconditional Theorem D (`N⁴(n) ≤ (8/3) n³ + 6 n² - 8 n + 3`) -/
 /-- **Theorem D (for positive generic hyperplanes, parameterized by density bound `C`):**
-If `v > 0`, `t` is generic, and `∀ y, densityList [v 0, v 1, v 2, v 3] y ≤ C / ∑ v`, then
+If `∀ i, 0 < v i`, `IsGeneric4 (h + 1) v t`, `C ≥ 0`, and
+`∀ y, densityList [v 0, v 1, v 2, v 3] y ≤ C / ∑ v`, then
 `cutCount4 (h + 1) v t ≤ C * (h + 1)³ + 6 h² + 4 h + 1`. -/
 theorem theoremD_of_density_bound (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i) {t : ℝ}
     (hgen : IsGeneric4 (h + 1) v t)

@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/cheese-cut-4d-law"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. Lean proves the eleven numbered results in the paper and supplies the three analytic arguments deferred in Section 3 for symmetric unimodality under convolution, the non-increase of P(|b U₁ + c U₂| ≤ x) as b − c increases for fixed x ≥ 0 and fixed b + c, with b ≥ c > 0 and independent U₁, U₂ uniform on [−1/2, 1/2], and the weighted trapezoid estimate. The comparison also covers supporting results absent from the paper, including lemmaK_four_slabs. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Cells in the box and a hyperplane"
     authors:
       - "Imre Bárány"
@@ -31,18 +31,18 @@ sources:
     id: "https://arxiv.org/abs/2004.12306"
     type: paper
     location: "Journal of the European Mathematical Society 25 (2023), 2863–2877"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Recounts the 3D cheese-cut origin and defines N^d(n) and V_d in the introduction; Theorem 1.1 establishes N^d(n) = V_d n^{d-1}(1+o(1)) using lattice-basis well-positioning (Theorem 2.2, after Bárány and Vershik)."
+    note: "Section 1 poses the higher-dimensional question, credits Bárány and Frankl's companion paper with the three-dimensional asymptotic, and defines N^d(n) and V_d. Theorem 1.1 establishes N^d(n) = V_d n^{d-1}(1+o(1)) using lattice-basis well-positioning (Theorem 2.2, after Bárány and Vershik). In dimension four, asymptotic_window sharpens the leading asymptotic of Theorem 1.1 to N^4(n) = (8/3)n^3 + O(n^2) using the independent bounds in zo02_4D_sandwich."
   - title: "On the volume of hyperplane sections of a d-cube"
     authors:
       - "Iskander Aliev"
     id: "https://arxiv.org/abs/2004.00873"
     type: paper
     location: "Acta Mathematica Hungarica 163 (2021), 547–551"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1 confirms Bárány and Frankl's conjecture that the diagonal normal attains V_d, via Busemann's theorem on the intersection body of the cube (Lemma 4) and a planar projection argument."
+    note: "Theorem 1 confirms Bárány and Frankl's conjecture that the diagonal normal attains V_d, via Busemann's theorem on the intersection body of the cube (Lemma 4) and a planar projection argument. For d ≥ 2 strictly positive weights summing to one, densityList_le_uniform independently proves the convolution-density version by one-dimensional integration and transfers. The density at any real argument is at most the density for equal weights at zero. Theorems theoremV_val_2, theoremV_val_3 and theoremV_val_4 evaluate the latter density for d = 2, 3 and 4."
   - title: "Convexity properties of sections of 1-symmetric bodies and Rademacher sums"
     authors:
       - "Joseph Kalarickal"
@@ -61,9 +61,9 @@ sources:
     id: "https://doi.org/10.1214/aoms/1177699798"
     type: paper
     location: "The Annals of Mathematical Statistics 36 (1965), no. 6, 1703–1706"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Classical probabilistic antecedent establishing peakedness inequalities for convex combinations of independent, identically distributed symmetric log-concave random variables (bibliographic metadata verified via Crossref). Theorem V's Robin Hood transfer and uniform-weight density maximality results specialize that peakedness phenomenon to uniform convolutions via a self-contained pure-kernel Lean 4 proof in this package, distinct from Proschan's earlier classical result."
+    note: "Classical probabilistic antecedent establishing peakedness inequalities for convex combinations of independent, identically distributed symmetric log-concave random variables (bibliographic metadata verified via Crossref). For two independent uniforms on [−1/2, 1/2], integral_twoWeightDensity and twoWeightCdf_antitone prove the central probability comparison directly for radii x ≥ 0 and weights b ≥ c > 0 with fixed sum. The proof uses this comparison in transfer_central_le and then derives densityList_le_uniform."
   - title: "How (Not) to Cut Your Cheese"
     authors:
       - "Imre Bárány"
@@ -82,7 +82,7 @@ sources:
     location: "In Discrete Geometry (hybrid meeting), Oberwolfach Reports 17 (2020), Report No. 30/2020, pp. 1477–1480, edited by Karim A. Adiprasito, Xavier Goaoc, and Günter Rote, doi:10.4171/OWR/2020/30"
     relationship: background
     author_endorsement: not-contacted
-    note: "Extended abstract by Imre Bárány (reporting joint work with Péter Frankl) inside the Oberwolfach Report 30/2020 volume edited by K. A. Adiprasito, X. Goaoc, and G. Rote; summarizes N^3(n) = (9/4)n^2 + O(n), leading asymptotics of N^d(n) for d > 3, and exact values for d = 3, without d = 4 exact values or second-order terms."
+    note: "Extended abstract by Imre Bárány (reporting joint work with Péter Frankl) inside the Oberwolfach Report 30/2020 volume edited by K. A. Adiprasito, X. Goaoc, and G. Rote; summarizes N^3(n) = (9/4)n^2 + O(n), leading asymptotics of N^d(n) for d > 3, and exact values for d = 3, without d = 4 exact values or second-order terms. The journal article by Imre Bárány and Péter Frankl is a different work of the same title."
 
 related_formalizations: []
 
@@ -97,14 +97,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel and independent Palomar Comparator verification runs after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -156,7 +156,7 @@ alignment:
     - name: "wlog_ordered_nonneg_4"
       informal: "**Symmetry reduction (`wlog_ordered_nonneg_4`):** Every nonzero hyperplane `(v, t)` in `ℝ⁴` has the same `cutCount4` as some `(v', t')` with `0 ≤ v' 0 ≤ v' 1 ≤ v' 2 ≤ v' 3` and `∑ i, v' i = 1`."
     - name: "exists_pos_generic_ge"
-      informal: "**Open perturbation (`exists_pos_generic_ge`):** For any nonzero hyperplane `(v, t)` and any finite forbidden offset set `Bad : Finset ℝ` (depending on the perturbed normal `v'`), there exist `v'` with `0 < v' 0 ≤ v' 1 ≤ v' 2 ≤ v' 3`, `∑ i, v' i = 1`, and `t' ∉ Bad v'` such that `cutCount4 n v t ≤ cutCount4 n v' t'`."
+      informal: "**Open perturbation (`exists_pos_generic_ge`):** For any `n : ℕ`, nonzero normal `v`, offset `t : ℝ` and function `Bad : (Fin 4 → ℝ) → Finset ℝ` assigning forbidden offsets to each normal, there exist `v'` and `t'` with `0 < v' 0 ≤ v' 1 ≤ v' 2 ≤ v' 3`, `∑ i, v' i = 1`, and `t' ∉ Bad v'` such that `cutCount4 n v t ≤ cutCount4 n v' t'`."
     - name: "sum_wHalf_eq_trapSum"
       informal: "Identity `∑_{s=0}^h w_h(s) f(s) = trapSum h f + f(0) / 2`."
     - name: "hasDerivAt_quadRamp"
@@ -194,7 +194,7 @@ alignment:
     - name: "ramp_unit_trap"
       informal: "Exact unit-interval trapezoid error for a linear ramp `r(x) = max (α - β x) 0` (`β > 0`): `0 ≤ (r(s) + r(s+1))/2 - ∫_s^{s+1} r(x) dx ≤ if s < α/β < s+1 then β/8 else 0`."
     - name: "ramp_trap_bounds"
-      informal: "Global trapezoid bounds for a linear ramp `r(x) = max (α - β x) 0` on `[0, h]`: `0 ≤ trapSum h r - ∫_0^h r(x) dx ≤ β / 8`."
+      informal: "For `h : ℕ` and `α, β : ℝ` with `β > 0`, the linear ramp `r(x) = max (α - β x) 0` on `[0, h]` satisfies `0 ≤ trapSum h r - ∫_0^h r(x) dx ≤ β / 8`."
     - name: "lam_trap_bound"
       informal: "Trapezoid lower bound for `f(x) = lam1 h p_i (c - p_m * x)` with `p_m, p_i > 0`: `trapSum h f ≥ ∫_0^h f - p_m / (8 * p_i)`."
     - name: "ar_trap_bound"
@@ -204,7 +204,7 @@ alignment:
     - name: "lemmaG_ordered"
       informal: "**Lemma G (`lemmaG_ordered`):** For positive weights `(p_o, p_m, p_i)` (outer, middle, inner), integer `h ≥ 0`, and real `c`: `S((p_o, p_m, p_i), c) ≥ vol3Box h ![p_o, p_m, p_i] c + Ar h p_m p_i c / 2 + Ar h p_o p_i c / 2 - E`, where `E = (h/8) p_o / max(p_m, p_i) + p_o / (16 p_i) + ((2h + 1) / 16) p_m / p_i`."
     - name: "Ar_eq_double_integral"
-      informal: "For `p1, p2 > 0`, `Ar h p1 p2 c` equals the iterated integral of the 2D box indicator."
+      informal: "For `h : ℕ`, `p1, p2 > 0` and `c : ℝ`, `Ar h p1 p2 c` equals the iterated integral of the indicator of `p1 * x1 + p2 * x2 < c` over `[0, h]²`."
     - name: "vol3Box_eq_measure"
       informal: "For positive weights `p` (`∀ j, 0 < p j`), `vol3Box h p c` equals the 3D Lebesgue volume of `{x ∈ (0, h)³ | ∑ j, p j * x j < c}`."
     - name: "vol3Box_perm"
@@ -320,7 +320,7 @@ alignment:
     - name: "vol_Kprime_le_of_density_bound"
       informal: "**Main 4D Section Volume Inequality (`vol_Kprime_le_of_density_bound`):** If `v > 0` with `W = ∑ v` and `densityList [v 0, v 1, v 2, v 3] y ≤ C / W` (`C ≥ 0`) for all `y`, then `4 * h³ - volUL ≤ C * (h + 1)³` for every `h : ℕ`."
     - name: "theoremD_of_density_bound"
-      informal: "**Theorem D (for positive generic hyperplanes, parameterized by density bound `C`):** If `v > 0`, `t` is generic, and `∀ y, densityList [v 0, v 1, v 2, v 3] y ≤ C / ∑ v`, then `cutCount4 (h + 1) v t ≤ C * (h + 1)³ + 6 h² + 4 h + 1`."
+      informal: "**Theorem D (for positive generic hyperplanes, parameterized by density bound `C`):** If `∀ i, 0 < v i`, `IsGeneric4 (h + 1) v t`, `C ≥ 0`, and `∀ y, densityList [v 0, v 1, v 2, v 3] y ≤ C / ∑ v`, then `cutCount4 (h + 1) v t ≤ C * (h + 1)³ + 6 h² + 4 h + 1`."
     - name: "theoremD_4D_upper_bound"
       informal: "**Unconditional Theorem D (`theoremD_4D_upper_bound`):** For EVERY `n ≥ 1`, EVERY nonzero normal `v : Fin 4 → ℝ`, and EVERY `t : ℝ`: `cutCount4 n v t ≤ (8 / 3) n³ + 6 n² - 8 n + 3`."
     - name: "maxCutCount4_le_theoremD"

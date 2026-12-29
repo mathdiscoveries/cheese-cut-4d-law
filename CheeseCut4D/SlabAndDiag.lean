@@ -22,9 +22,10 @@ import Mathlib.Tactic.SplitIfs
 Proves unconditionally over `ℝ⁴`:
 * `lemmaK_four_slabs`: for every `n ≥ 1`, strictly positive normal `v > 0`, and generic
   offset `t`, `cutCount4 n v t = ∑ k : Fin 4, slabCount4 n v k (t - prefixSum4 v k.castSucc)`.
-* `lemmaK_tail_form`: the complementary tail-count identity
-  `cutCount4 n v t + ∑ k, (tailCount3 n (dropCoord k v) α_k + tailCount3 n (dropCoord k v) β_k) = 4 n³`
-  with `α_k + β_k = (n - 1) W - (2n - 1) v_k` independent of `t`.
+* For `n ≥ 1`, `∀ i, 0 < v i` and `IsGeneric4 n v t`, `lemmaK_tail_form` gives
+  `cutCount4 n v t + ∑ k, (tailCount3 n (dropCoord k v) α_k + tailCount3 n (dropCoord k v) β_k) = 4 n³`.
+  For `n ≥ 1` and arbitrary `v, t`, `lemmaK_alpha_add_beta` gives
+  `α_k + β_k = (n - 1) W - (2n - 1) v_k`.
 * `diag_line_partition_4`: for any `n : ℕ`, partition of `(Fin 4 → Fin n)` into
   `n⁴ - (n - 1)⁴` diagonal lines parallel to `(1, 1, 1, 1)` (in `ℕ` subtraction: `0` at
   `n = 0`, and `4n³ - 6n² + 4n - 1` for `n ≥ 1`); for any coordinatewise nonnegative normal

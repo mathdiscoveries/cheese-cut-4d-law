@@ -24,9 +24,9 @@ exact small values over `ℝ⁴`:
 * `card_box_sum_eq_4`: for `n ≤ s < 2 * n`,
   `(boxLayer4 n s).card + 4 * Nat.choose (s - n + 3) 3 = Nat.choose (s + 3) 3`
   (i.e. `#{z : Fin 4 → Fin n | ∑ i, (z i : ℕ) = s} = Nat.choose (s + 3) 3 - 4 * Nat.choose (s - n + 3) 3`).
-  Separately, for `s < n`, every `z : Fin 4 → ℕ` with `∑ i, z i = s` satisfies `z i < n`, so
-  the 4D box layer count reduces to the unrestricted simplex count `Nat.choose (s + 3) 3` from
-  `card_sum_eq_4` (a consequence used in `lemmaA_hyperplane_count`, not part of `card_box_sum_eq_4`).
+  For `n ≥ 4`, `lemmaA_hyperplane_count` uses `card_box_sum_eq_4` for the four full layers
+  with sums `2n - 4` through `2n - 1`. It counts the two exceptional pieces using
+  `card_boxLayer3_of_lt` at sums `n - 4` and `n - 3`, reflecting the upper piece first.
 * `lemmaA_hyperplane_count`: for every `n ≥ 4`, the explicit hyperplane
   `v = ![(n - 1 : ℝ), (n - 1 : ℝ), (n - 1 : ℝ), (n : ℝ)]`, `t = 2 * n * (n - 1) + 1 / 2`
   meets exact `F4 n` open unit 4-cubes of `[0, n]⁴`.
@@ -156,11 +156,11 @@ theorem card_sum_eq_4 (s : ℕ) : (simplexSet 4 s).card = Nat.choose (s + 3) 3 :
     have heq : m + 1 + 3 = m + 4 := by omega
     rw [heq, Nat.choose_succ_succ (m + 3) 2]
 
-/-- Number of cells `z : Fin 4 → Fin n` with coordinate sum `s`. -/
+/-- Finite set of cells `z : Fin 4 → Fin n` with coordinate sum `s`. -/
 def boxLayer4 (n s : ℕ) : Finset (Fin 4 → Fin n) :=
   (Finset.univ : Finset (Fin 4 → Fin n)).filter (fun z => ∑ i : Fin 4, (z i : ℕ) = s)
 
-/-- Number of triples `z : Fin 3 → Fin n` with coordinate sum `s`. -/
+/-- Finite set of triples `z : Fin 3 → Fin n` with coordinate sum `s`. -/
 def boxLayer3 (n s : ℕ) : Finset (Fin 3 → Fin n) :=
   (Finset.univ : Finset (Fin 3 → Fin n)).filter (fun z => ∑ i : Fin 3, (z i : ℕ) = s)
 

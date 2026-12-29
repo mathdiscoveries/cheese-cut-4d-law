@@ -43,7 +43,8 @@ Proves unconditionally over `ℝ`:
   `∑ i, v i = 1`.
 * `exists_pos_generic_ge`: open perturbation reducing any nonzero hyperplane to a strictly
   positive ordered normalized normal `0 < v 0 ≤ v 1 ≤ v 2 ≤ v 3`, `∑ i, v i = 1`, and an
-  offset `t` avoiding any finite set `Bad : Finset ℝ`, without decreasing `cutCount4`.
+  offset `t` avoiding the finite set `Bad v` for any given `Bad : (Fin 4 → ℝ) → Finset ℝ`,
+  without decreasing `cutCount4`.
 * `three_dvd_F4_num_int`, `three_dvd_F4_num`, `three_mul_F4`, and exact small values
   `F4 2 = 15`, `F4 3 = 62`, `F4 4 = 159`, `F4 5 = 322`, `F4 6 = 567`, `F4 7 = 910`.
 -/
@@ -648,9 +649,9 @@ private lemma exists_real_in_Ioo_not_mem (a b : ℝ) (hab : a < b) (S : Finset �
     intro hmem
     exact hne ⟨(a + b) / 2, Finset.mem_filter.2 ⟨hmem, by linarith, by linarith⟩⟩
 
-/-- **Open perturbation (`exists_pos_generic_ge`):** For any nonzero hyperplane `(v, t)` and
-any finite forbidden offset set `Bad : Finset ℝ` (depending on the perturbed normal `v'`),
-there exist `v'` with `0 < v' 0 ≤ v' 1 ≤ v' 2 ≤ v' 3`, `∑ i, v' i = 1`, and `t' ∉ Bad v'`
+/-- **Open perturbation (`exists_pos_generic_ge`):** For any `n : ℕ`, nonzero normal `v`,
+offset `t : ℝ` and function `Bad : (Fin 4 → ℝ) → Finset ℝ` assigning forbidden offsets to
+each normal, there exist `v'` and `t'` with `0 < v' 0 ≤ v' 1 ≤ v' 2 ≤ v' 3`, `∑ i, v' i = 1`, and `t' ∉ Bad v'`
 such that `cutCount4 n v t ≤ cutCount4 n v' t'`. -/
 theorem exists_pos_generic_ge (n : ℕ) (v : Fin 4 → ℝ) (t : ℝ) (hv : IsNormal4 v)
     (Bad : (Fin 4 → ℝ) → Finset ℝ) :

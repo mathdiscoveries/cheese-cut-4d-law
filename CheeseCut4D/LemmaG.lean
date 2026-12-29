@@ -42,10 +42,12 @@ machinery required):
   and symmetry under coordinate permutations for positive weights (`∀ j, 0 < p j`).
 * `theoremD_counting_step`: `#A ≥ vol(U')` and `#A' ≥ vol(L')` (covering step of Theorem D, for
   positive normal `v`).
-* `propositionS_4D`: **Proposition S**, pairing the 16 lower/upper facet `Ar` terms (weighted
-  by `1 / 2`) across the ordered pairs `(0, 2)`, `(0, 3)`, `(1, 2)`, `(1, 3)` and their
-  reversals `(2, 0)`, `(3, 0)`, `(2, 1)`, `(3, 1)` via `Ar_compl`, `Ar_sub_le_strip`, and
-  `Ar_symm` (bounding each pair below by `h² - W * h / max(v_i, v_k)`).
+* For `h ≥ 1`, `0 < v 0 ≤ v 1 ≤ v 2 ≤ v 3` and `IsGeneric4 (h + 1) v t`, `propositionS_4D`
+  pairs the 16 facet terms across `(0, 2)`, `(0, 3)`, `(1, 2)`, `(1, 3)` and their reversals.
+  With `W = ∑ i, v i` and `i, k` the two remaining coordinates, `Ar_compl` and
+  `Ar_sub_le_strip` give the lower bound `h² - W * h / max(v_i, v_k)` for each unweighted
+  sum of two areas. The proof uses `Ar_symm` to match the terms and halves the bound
+  for each pair's weighted contribution.
 -/
 
 @[expose] public section
@@ -544,7 +546,8 @@ lemma ramp_unit_trap {α β : ℝ} (hβ : 0 < β) (s : ℕ) :
           exact hstr ⟨lt_of_le_of_ne h0 (Ne.symm hne.1), lt_of_le_of_ne h1 hne.2⟩
         rcases hor with heq | heq <;> rw [heq] <;> simp
 
-/-- Global trapezoid bounds for a linear ramp `r(x) = max (α - β x) 0` on `[0, h]`:
+/-- For `h : ℕ` and `α, β : ℝ` with `β > 0`, the linear ramp `r(x) = max (α - β x) 0`
+on `[0, h]` satisfies
 `0 ≤ trapSum h r - ∫_0^h r(x) dx ≤ β / 8`. -/
 theorem ramp_trap_bounds (h : ℕ) {α β : ℝ} (hβ : 0 < β) :
     let r : ℝ → ℝ := fun x => max (α - β * x) 0
@@ -1011,7 +1014,8 @@ private lemma integral_Ioc_eq_intervalIntegral {a b : ℝ} (hab : a ≤ b) (f : 
     ∫ x in Set.Ioc a b, f x = ∫ x in a..b, f x :=
   (intervalIntegral.integral_of_le hab).symm
 
-/-- For `p1 > 0` and `p2 > 0`, `Ar h p1 p2 c` equals the iterated integral of the 2D box indicator. -/
+/-- For `h : ℕ`, `p1, p2 > 0` and `c : ℝ`, `Ar h p1 p2 c` equals the iterated integral
+of the indicator of `p1 * x1 + p2 * x2 < c` over `[0, h]²`. -/
 lemma Ar_eq_double_integral {h : ℕ} {p1 p2 : ℝ} (_hp1 : 0 < p1) (hp2 : 0 < p2) (c : ℝ) :
     Ar h p1 p2 c =
       ∫ x1 in (0 : ℝ)..(h : ℝ), ∫ x2 in (0 : ℝ)..(h : ℝ),

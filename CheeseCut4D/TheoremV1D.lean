@@ -28,9 +28,7 @@ import Mathlib.Tactic.SplitIfs
 # Theorem V (1D Convolution-Density Formulation of Aliev's Constants `V₂ = 2, V₃ = 9/4, V₄ = 8/3`)
 
 Formalizes the 1D convolution-density maximality bounds for strictly positive weights (`∀ i, 0 < v i`)
-from Section 3.1 of the companion analysis completely from scratch over `ℝ` (distinct from Aliev's
-full geometric hyperplane-section theorem, which also identifies the density with normalized
-hyperplane-section measure and includes normals with zero coordinates), with
+from Section 3.1 of the companion analysis completely from scratch over `ℝ`, with
 ZERO Brunn–Minkowski or Busemann intersection-body input — only 1D Lebesgue integration
 and convolution of symmetric unimodal densities:
 
@@ -389,7 +387,8 @@ lemma layerCake_real {v M : ℝ} (hv0 : 0 ≤ v) (hvM : v ≤ M) :
     exact ite_eq_right (not_lt.2 hI.1.le)
   rw [h1, h2, add_zero]
 
-/-- Half-length of the superlevel set `{x | lam < g x}` for an SU compactly supported `g`. -/
+/-- Real supremum of the nonnegative `x` with `lam < g x`. For compactly supported
+symmetric unimodal `g` and `lam > 0`, this is the half-length of the superlevel set. -/
 noncomputable def superlevelRadius (g : ℝ → ℝ) (lam : ℝ) : ℝ :=
   sSup {x : ℝ | 0 ≤ x ∧ lam < g x}
 
@@ -752,7 +751,7 @@ theorem conv_isSU {g k : ℝ → ℝ} (hg_su : IsSU g) (hk_su : IsSU k)
             (superlevelRadius g lam + superlevelRadius k mu - |z|))))
           (Set.Ioc (0 : ℝ) Mg) volume := by
       intro z
-      -- Use the fact that this function equals ∫ t, 1[lam < g t] * k (x - t), which is measurable and bounded by 2 * Rg * Mk
+      -- At z, rewrite the inner integral as ∫ t, 1[lam < g t] * k (z - t) to prove integrability in lam.
       have hae_eq : ∀ lam ∈ Set.Ioc (0 : ℝ) Mg,
           (∫ mu in Set.Ioc (0 : ℝ) Mk, max 0 (min (2 * superlevelRadius g lam)
             (min (2 * superlevelRadius k mu)

@@ -336,7 +336,8 @@ theorem volume_unit_cube_slab_le {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i)
     _ = ENNReal.ofReal ((β - α) * M) := by rw [← ENNReal.ofReal_mul hM, mul_comm]
 
 /-- **Scaled & centered cube-slab volume bound (`volume_box_slab_le`):**
-For any center `c : ℝ`, side length `L > 0`, and density bound `M ≥ 0`:
+For `∀ i, 0 < v i`, center `c : ℝ`, side length `L > 0` and `M ≥ 0` bounding
+`densityList [v 0, v 1, v 2, v 3]` from above at every real argument,
 `volume {x ∈ [c - L/2, c + L/2]⁴ | α < v·x < β} ≤ ENNReal.ofReal (L³ * (β - α) * M)`. -/
 theorem volume_box_slab_le {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i)
     {M : ℝ} (hM : 0 ≤ M) (hbd : ∀ y : ℝ, densityList [v 0, v 1, v 2, v 3] y ≤ M)
@@ -911,7 +912,7 @@ theorem upper_facet_sum_eq (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i) (
   symm
   exact Fintype.sum_equiv pairEquiv _ _ (fun p => hsec_eq p.1 p.2)
 
-/-! ### Part 3: Partition of `(0, h)³` and Diagonal Shear Bound (`vol_Kprime_le_of_density_bound`) -/
+/-! ### Part 3: Almost-everywhere partition of `(0, h)³` and Diagonal Shear Bound (`vol_Kprime_le_of_density_bound`) -/
 
 /-- For positive normal `v` (`∀ i, 0 < v i`), exact volume identity
 `∑ l, (volume (CutCont h v t l)).toReal = 4 * h³ - volUL`. -/
@@ -1390,7 +1391,8 @@ private lemma exists_maxCutCount4 (n : ℕ) :
   exact hmem
 
 /-- **Theorem D (for positive generic hyperplanes, parameterized by density bound `C`):**
-If `v > 0`, `t` is generic, and `∀ y, densityList [v 0, v 1, v 2, v 3] y ≤ C / ∑ v`, then
+If `∀ i, 0 < v i`, `IsGeneric4 (h + 1) v t`, `C ≥ 0`, and
+`∀ y, densityList [v 0, v 1, v 2, v 3] y ≤ C / ∑ v`, then
 `cutCount4 (h + 1) v t ≤ C * (h + 1)³ + 6 h² + 4 h + 1`. -/
 theorem theoremD_of_density_bound (h : ℕ) {v : Fin 4 → ℝ} (hv : ∀ i, 0 < v i) {t : ℝ}
     (hgen : IsGeneric4 (h + 1) v t)

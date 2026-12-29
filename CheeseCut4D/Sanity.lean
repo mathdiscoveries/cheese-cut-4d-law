@@ -24,8 +24,8 @@ set_option linter.unusedVariables false
 /-! # Sanity checks for `CheeseCut4D`
 
 `NonVacuityWitnesses`: concrete instances satisfying the hypotheses of each
-Challenge theorem. `DefinitionTests`: one affirmative and one negative small
-fact per library definition.
+Challenge theorem. `DefinitionTests` gives one affirmative and one negative fact for
+each of 50 public definitions. It omits `hyperplane4`.
 -/
 
 section NonVacuityWitnesses
