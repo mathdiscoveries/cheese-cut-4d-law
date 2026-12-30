@@ -1,4 +1,4 @@
-# Explicit Two-Sided Bounds for the 4D Cheese-Cut Count N^4(n)
+# 4D Cheese-Cut Law: N^4(n) = (8/3)n^3 + O(n^2) for All n>=1
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
